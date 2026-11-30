@@ -11,6 +11,7 @@ requires. Update it **at the end of every AI session**.
 | Claude Code (VS Code extension) | Claude Opus 5.5 (`claude-opus-5-5`) | Personal Anthropic account (claude.ai) | Mahsa Mohajeri | Job endpoint and dispatcher design, implementation and tests; PostgreSQL integration tests |
 | Claude (claude.ai app, chat) | Claude Opus 5.5 | Personal Anthropic account (claude.ai) | Rob Stott | Generating the V2 migration, the delete resource endpoint and its tests, and resolving its merge conflicts |
 | Claude Code | Claude Opus 5.5 | Personal Anthropic account (claude.ai) | Leila Erhili | Review fixes for the job queue (busy-resource check, RESOURCES_IN_USE), running the dispatcher before building the queue, and their tests |
+| Claude Code | Claude Opus 5.5 | Personal Anthropic account (claude.ai) | Nicholas Keung | Code and database setup script, endpoint documentation, resource service test cases, and GCP deployment setup | 
 
 Add a row for any other tool (ChatGPT, Copilot, Cursor, Gemini, etc.).
 
@@ -524,3 +525,42 @@ violations.
 parent folder `~/Projects/dream-team`, so `./scripts/ai-token-usage.sh`
 doesn't find it; these counts use the script's formula on that folder's
 session log.)
+
+### 2026-10-17 — Nicholas Keung — Claude Code / Claude Opus 5.5
+**Purpose:** Generate database setup script for reproducibility
+**Requests (summary):**
+- Review database setup process and write script to make setup reproducible for others
+**What the AI did:**
+- Reviewed necessary project dependencies and required Postgres version
+- Set checks to ensure hidden environment variables
+**Files generated / modified by AI:** <paths, and whether whole file or part>
+- `scripts/setup-db.sh`: new, whole file
+**How we used/checked the output:** Verified script matches expectations. Deleted original database 
+and re-ran to double check results.
+
+### 2026-10-22 — Nicholas Keung — Claude Code / Claude Opus 5.5
+**Purpose:** Extend existing endpoint documentation for all endpoints
+**Requests (summary):**
+- Review existing documentation for the currently described endpoints
+- Maintain the same documentation format for the remaining endpoints that have not yet been documented
+**What the AI did:**
+- Wrote explanation of each endpoint, including calculations, request formats, and response formats, expected HTTP responses,
+and example requests/responses
+**Files generated / modified by AI:** 
+- `README.md`: (part)
+**How we used/checked the output:** Double checked generated documentation against existing endpoints and DTOs, tried each example request
+on Postman
+
+### 2026-10-25 — Nicholas Keung — Claude Code / Claude Opus 5.5
+**Purpose:** Correct concurrency issue where automatic dispatches prevent updates to resources, test fix
+**Requests (summary):**
+- Verify existing locks and updates fix concurrency issue, identify potential edge cases missed
+- Write API tests of newly created methods implemented for this fix
+**What the AI did:**
+- Confirmed concurrency bug and verified patch
+- Noted an incorrect exception thrown for missing resource (InvalidRequestException rather than NotFoundException)
+- Wrote tests of the job queue logic at the API level
+**Files generated / modified by AI:** <paths, and whether whole file or part>
+- `src/test/java/com/resourceallocator/controller/ResourceAndJobQueueApiTest.java`: three test methods
+**How we used/checked the output:** Reviewed each generated test, checked for missed equivalence classes, 
+and ran `./mvnw verify` with successfully passed tests
