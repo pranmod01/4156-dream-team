@@ -108,6 +108,13 @@ cp target/checkstyle-result.xml target/pmd.xml reports/
 cp target/spotbugsXml.xml reports/spotbugs.xml
 ```
 
+## Cloud Deployment on GCP
+This service was deployed on Google Cloud Platform using Cloud Run and a connected Cloud SQL instance running PostgreSQL. Google Cloud's Buildpacks create a container image of the service, following `project.toml` which pins each build to Java 17. The Cloud SQL Java Connector allows the Java image to securely connect to the deployed database. 
+
+As of December 2026, API requests can be sent to https://resource-allocator-869898224303.us-east4.run.app.
+
+For more information, see [DEPLOY.md](DEPLOY.md)
+
 ## Using the API
 
 ### Authentication
