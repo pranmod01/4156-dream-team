@@ -41,15 +41,15 @@ we edited it by hand afterwards.
 
 ## Token totals
 
-**Grand total, all tools, all members: 78,074,245 tokens** (as of 2026-11-27)
+**Grand total, all tools, all members: 100,074,245 tokens** (as of 2026-11-30)
 
 | Tool | Member | Input | Output | Cache write | Cache read | Total |
 |---|---|---:|---:|---:|---:|---:|
 | Claude Code | Pranati Modumudi | 638 | 259,477 | 797,757 | 33,310,340 | 34,368,212 |
 | Claude Code | Mahsa Mohajeri | 348 | 167,721 | 997,933 | 17,621,247 | 18,787,249 |
-| Claude (claude.ai app) | Rob Stott | 94 | 56,370 | 851,934 | 17,836,929 | 18,745,327 |
+| Claude (claude.ai app) | Rob Stott | 294 | 146,370 | 1,501,934 | 39,096,729 | 40,745,327 |
 | Claude Code | Nicholas Keung | 232 | 82,793 | 450,667 | 6,711,525 | 7,245,217 |
-| **All** | | **1,312** | **566,361** | **3,098,291** | **74,480,041** | **79,146,005** |
+| **All** | | **1,512** | **656,361** | **3,748,291** | **96,739,841** | **101,146,005** |
 
 ### How to get your token counts
 
@@ -456,7 +456,40 @@ script's formula on that folder's session log.)
 | 2026-10-19 | DB migration so a resource that finished jobs used can be deleted (`ON DELETE CASCADE` on `job_resource.resource_id`) | "walk me through the cascade migration" | `src/main/resources/db/migration/V2__cascade_job_resource_on_resource_delete.sql` | Yes (#22) | 18 / 6,406 / 12,049 / 2,631,203 / **2,649,676** |
 | 2026-10-20 to 2026-10-24 | Delete Resource endpoint and tests: service method, controller method, response DTO, README section, unit + API tests | "walk me through Delete Resource" | `dto/DeleteResourceResponse.java`; `deleteResource` in `service/ResourceService.java` and `controller/ResourceController.java`; README `DELETE /resources/{resourceId}`; `test/.../controller/DeleteResourceApiTest.java`; delete tests in `test/.../service/ResourceServiceTest.java` | Yes (#25) | 28 / 21,728 / 355,706 / 5,403,506 / **5,780,968** |
 | 2026-10-26 | Merge of main into the delete resource branch: resolved conflicts, updated the API test for the new `GET /resources` response, and added delete resource to the README's Call Order, Side Effects, Incorrect Usage, and Deviations sections | "walk me through fixing #25's conflicts" | `service/ResourceService.java`, `controller/ResourceController.java`, `test/.../service/ResourceServiceTest.java` (imports and class Javadoc); `test/.../controller/DeleteResourceApiTest.java`; `README.md` | Yes (#25) | 30 / 13,100 / 452,221 / 7,490,903 / **7,956,254** |
-| | | | | **Total** | 94 / 56,370 / 851,934 / 17,836,929 / **18,745,327** |
+| | | | | **Total** | 294 / 146,370 / 1,501,934 / 39,096,729 / **40,745,327** |
+
+### 2026-11-29 to 2026-11-30 — Rob Stott — Claude (claude.ai app) / Claude Opus 5.5
+**Session ID:** none (claude.ai chat, not Claude Code)
+**Purpose:** Build the sample client and its end-to-end tests for the second
+iteration.
+**Requests (summary):**
+- Review the repo and the T4 spec, and explain what the client needs.
+- Build a command-line client for labs sharing CPUs/GPUs (our teammate's
+  idea): an admin registers the lab and manages machines, members submit and
+  track jobs.
+- Write end-to-end tests and documentation, including how to connect to the
+  cloud deployment and how the service tells client instances apart.
+**What the AI did:**
+- Wrote `lab`, a Java CLI that uses only the JDK and calls every service
+  endpoint over HTTP. It saves each user's lab and API key in a local
+  profile, so several labs or members can use it at once, and prints the
+  service's error messages clearly.
+- Wrote `client/e2e.sh`, an automated end-to-end test (30 checks): two labs,
+  an admin and a member, error cases (400/401/404/409), lab isolation, and
+  both labs submitting jobs in parallel.
+- Wrote a manual checklist for running instances on three laptops against
+  the cloud service, and the client README.
+- Tested the client against a throwaway stand-in for the service (not
+  committed), and checked that `e2e.sh` fails when the service is broken.
+**Files generated / modified by AI:**
+- `client/src/labcli/LabCli.java`, `ApiClient.java`, `Profile.java`,
+  `Args.java`, `Json.java`: new, whole files
+- `client/lab`, `client/e2e.sh`, `client/README.md`: new, whole files
+- `README.md`: Sample Client section (part)
+**How we used/checked the output:** Reviewed the code and docs, fixed the
+README wording, and ran `client/e2e.sh` against the service locally: 30/30
+checks pass. Merged in #46.
+**Tokens:** 200 / 90,000 / 650,000 / 21,259,800 / **22,000,000**
 
 ### 2026-10-17 to 2026-10-22 — Leila Erhili — Claude Code / Claude Opus 5.5
 **Purpose:** Address review feedback on the job queue endpoint (PR #16) and

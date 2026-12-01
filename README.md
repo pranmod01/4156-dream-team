@@ -518,6 +518,20 @@ When the request body fails validation, the response also includes an `errors` l
     - `409 Conflict` -- The resource is held by a running job and cannot be deleted.
 
 
+<!-- BEGIN AI-generated (Claude, Claude Opus 5.5), reviewed by Rob -->
+## Sample Client
+`client/` holds `lab`, a command-line tool for research labs that share CPUs and GPUs through this service. The lab admin registers the lab, adds its machines and sets its limits. Lab members join with the lab's API key, then submit, track and cancel jobs. It needs only a JDK and talks to the service over HTTP, like any outside client.
+
+```
+client/lab help
+client/lab register my-lab --max-cpus 4 --max-gpus 1
+```
+
+Each lab is a separate client of the service, identified by its API key, so several labs can run the client at the same time, from different machines, without seeing each other's machines or jobs. Members of one lab share the lab's key, and with it the lab's machines and queue. `client/e2e.sh` is an end-to-end test of the client and service together, including two labs submitting jobs in parallel.
+
+See [client/README.md](client/README.md) for every command, how the service tells clients apart, and how to run the end-to-end test and demo.
+<!-- END AI-generated -->
+
 ## Deviations from the Proposal
 - **Get Resource Status (`GET /resources`)** does not report current utilization, free time slots, or a `RESERVED` status, and does not take a time window. These depend on reservations of future time, which we did not build: a job either runs as soon as resources are free or waits in the queue. Everything else in the proposal is supported: filters by ID, type, and minimum specs; per-resource status and the job using it; and the organization's usage against its limits.
 - **Get Job Status (`GET /jobs/{jobId}`)** returns `404 Not Found` for an unknown job instead of the proposed `400 Bad Request`, to match Delete Job and Update Resource.
