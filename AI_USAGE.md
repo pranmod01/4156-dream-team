@@ -48,8 +48,8 @@ we edited it by hand afterwards.
 | Claude Code | Pranati Modumudi | 638 | 259,477 | 797,757 | 33,310,340 | 34,368,212 |
 | Claude Code | Mahsa Mohajeri | 348 | 167,721 | 997,933 | 17,621,247 | 18,787,249 |
 | Claude (claude.ai app) | Rob Stott | 94 | 56,370 | 851,934 | 17,836,929 | 18,745,327 |
-| Claude Code | Nicholas Keung | 196 | 71,161 | 315,766 | 5,786,334 | 6,173,457 |
-| **All** | | **1,276** | **554,729** | **2,963,390** | **74,554,850** | **78,074,245** |
+| Claude Code | Nicholas Keung | 232 | 82,793 | 450,667 | 6,711,525 | 7,245,217 |
+| **All** | | **1,312** | **566,361** | **3,098,291** | **74,480,041** | **79,146,005** |
 
 ### How to get your token counts
 
@@ -564,3 +564,23 @@ on Postman
 - `src/test/java/com/resourceallocator/controller/ResourceAndJobQueueApiTest.java`: three test methods
 **How we used/checked the output:** Reviewed each generated test, checked for missed equivalence classes, 
 and ran `./mvnw verify` with successfully passed tests
+
+### 2026-11-29 — Nicholas Keung — Claude Code / Claude Opus 5.5
+**Session ID:** e2c26aca-d254-4a1f-99e3-76fc1e31a8d2
+**Purpose:** Handle GCP deployment and verify the configuration works with our service
+**Requests (summary):**
+- Identify GCP products that work best with our needs without blocking future features
+- Look through GCP documentation for proper setup instructions
+- Clarify and debug issues with IAM management, deployment, etc
+**What the AI did:**
+- Looked through multiple GCP setup guides for the most relevant information and clarified important deviations
+- Weighed various connections methods between Cloud Run and Cloud SQL
+- Identified socket connector dependency needed for `pom.xml` file
+- Planned continuous deployment using GCP console, parsed error logs
+**Files generated / modified by AI:** 
+No files were directly modified by AI. Changes to the following files were suggested or are relevant to this PR.
+- `project.toml`: new, added to pin Java version on deployment
+- `src/main/resources/application.yaml`: explicitly set default port for our service
+- `pom.xml`: Adding Cloud SQL socket connector
+**How we used/checked the output:** The service was deployed on GCP, and failed builds could be tracked on the console. The deployed service was tested using Postman, testing each endpoint and verifying the outputs. The code still builds successfully using `./mvnw verify` with all passed tests.
+**Tokens:** 36 / 11632 / 134901 / 925191 / 1071760
