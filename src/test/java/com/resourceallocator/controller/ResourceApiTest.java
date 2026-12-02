@@ -107,7 +107,7 @@ class ResourceApiTest {
         }
 
         @Test
-        void addResourceCreatesResource() throws Exception {
+        void addResourceCreatesCpuResource() throws Exception {
             mockMvc.perform(post("/resources")
                     .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
                     .contentType(MediaType.APPLICATION_JSON)
@@ -123,6 +123,30 @@ class ResourceApiTest {
         }
 
         @Test
+        void addResourceCreatesGpuResource() throws Exception {
+            mockMvc.perform(post("/resources")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(gpuBody()))
+                    .andExpect(status().isCreated())
+                    .andExpect(jsonPath("$.id").isNumber())
+                    .andExpect(jsonPath("$.resourceType").value("GPU"))
+                    .andExpect(jsonPath("$.memoryGb").value(32))
+                    .andExpect(jsonPath("$.online").value(true))
+                    .andExpect(header().string("Location",
+                            matchesPattern(".*/resources/\\d+$")));
+        }
+
+        @Test
+        void addResourceRejectsGpuWithCores() throws Exception {
+            mockMvc.perform(post("/resources")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"resourceType\": \"GPU\", \"memoryGb\": 32, \"cores\": 1, \"online\": true}"))
+                    .andExpect(status().isBadRequest());
+        }
+        
+        @Test
         void addResourceRejectsMissingFields() throws Exception {
             mockMvc.perform(post("/resources")
                     .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
@@ -132,6 +156,25 @@ class ResourceApiTest {
                     .andExpect(jsonPath("$.errors", hasSize(2)));
         }
 
+        @Test 
+        void addResourceRejectsZeroMemory() throws Exception {
+            mockMvc.perform(post("/resources")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"resourceType\": \"GPU\", \"memoryGb\": 0, \"online\": true}"))
+                    .andExpect(status().isBadRequest());
+        }
+
+        @Test
+        void addResourceRejectsCpuWithZeroCores() throws Exception {
+            mockMvc.perform(post("/resources")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"resourceType\": \"CPU\", "
+                            + "\"memoryGb\": 32, \"cores\": 0 \"online\": true}"))
+                    .andExpect(status().isBadRequest());
+        }
+        
         @Test
         void addResourceRejectsCpuWithoutCores() throws Exception {
             mockMvc.perform(post("/resources")
@@ -255,6 +298,17 @@ class ResourceApiTest {
         }
 
         @Test
+        void updateResourceRejectsUnknownResource() throws Exception {
+            long invalidId = 4L;
+
+            mockMvc.perform(patch("/resources/" + invalidId)
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"online\": true}"))
+                    .andExpect(status().isNotFound());
+        }
+        
+        @Test
         void updateResourceWithoutApiKeyIsUnauthorized() throws Exception {
             mockMvc.perform(patch("/resources/1")
                     .contentType(MediaType.APPLICATION_JSON)
@@ -376,6 +430,22 @@ class ResourceApiTest {
                     .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
                     .param("minCores", "0"))
                     .andExpect(status().isBadRequest());
+            mockMvc.perform(get("/resources")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .param("minMemoryGb", "0"))
+                    .andExpect(status().isBadRequest());
+        }
+
+        @Test 
+        void listResourcesAcceptsMinimumFilterValues() throws Exception {
+            mockMvc.perform(get("/resources")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .param("minCores", "1"))
+                    .andExpect(status().isOk());
+            mockMvc.perform(get("/resources")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .param("minMemoryGb", "1"))
+                    .andExpect(status().isOk());
         }
 
         @Test
@@ -535,5 +605,10 @@ class ResourceApiTest {
     private static String cpuBody() {
         return "{\"resourceType\": \"CPU\", \"memoryGb\": 32, "
                 + "\"cores\": 8, \"online\": true}";
+    }
+
+    private static String gpuBody() {
+        return "{\"resourceType\": \"GPU\", \"memoryGb\": 32, "
+                + "\"online\": true}";
     }
 }

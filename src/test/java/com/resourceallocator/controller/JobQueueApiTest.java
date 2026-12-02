@@ -138,6 +138,15 @@ class JobQueueApiTest {
         }
 
         @Test
+        void jobQueueAcceptsWindowSameStartAndEnd() throws Exception {
+            mockMvc.perform(get("/jobs/queue")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .param("start", "2026-10-13T12:00:00Z")
+                    .param("end", "2026-10-13T12:00:00Z"))
+                    .andExpect(status().isOk());
+        }
+
+        @Test
         void jobQueueAcceptsLowercaseFilters() throws Exception {
             jobRepository.save(new Job(
                     organization.getId(), ResourceType.GPU, 1, 40, null, 2));
@@ -193,6 +202,22 @@ class JobQueueApiTest {
                     .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
                     .param("status", "PAUSED"))
                     .andExpect(status().isBadRequest());
+        }
+
+        @Test
+        void jobQueueRejectsLimitZero() throws Exception {
+            mockMvc.perform(get("/jobs/queue")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .param("limit", "0"))
+                    .andExpect(status().isBadRequest());
+        }
+
+        @Test
+        void jobQueueAcceptsLimitOne() throws Exception {
+            mockMvc.perform(get("/jobs/queue")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .param("limit", "1"))
+                    .andExpect(status().isOk());
         }
     }
 

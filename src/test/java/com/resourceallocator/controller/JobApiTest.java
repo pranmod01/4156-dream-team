@@ -173,11 +173,25 @@ class JobApiTest {
         }
 
         @Test
+        void addJobRejectsGpuJobWithCores() throws Exception {
+            addJob(API_KEY, "{\"resourceType\": \"GPU\", \"unitsRequested\": 1, "
+                    + "\"minMemoryGb\": 32, \"minCores\": 8 \"maxDurationHours\": 1}")
+                    .andExpect(status().isBadRequest());
+        }
+
+        @Test
         void addJobRejectsRequestOverTheUsageLimit() throws Exception {
             addJob(API_KEY, "{\"resourceType\": \"GPU\", \"unitsRequested\": 3, "
                     + "\"minMemoryGb\": 40, \"maxDurationHours\": 1}")
                     .andExpect(status().isBadRequest());
             assertThat(jobRepository.findAll()).isEmpty();
+        }
+
+        @Test
+        void addJobAcceptsRequestExactlyAtUsageLimit() throws Exception {
+            addJob(API_KEY, "{\"resourceType\": \"GPU\", \"unitsRequested\": 2, "
+                    + "\"minMemoryGb\": 40, \"maxDurationHours\": 1}")
+                    .andExpect(status().isCreated());
         }
     }
 

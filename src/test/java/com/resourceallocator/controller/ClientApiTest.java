@@ -41,6 +41,8 @@ class ClientApiTest {
 
     private static final String API_KEY = "test-api-key";
 
+    private static final String OTHER_API_KEY = "other-api-key";
+
     /** Longest organization name the API accepts. */
     private static final int MAX_ORG_NAME_LENGTH = 255;
 
@@ -115,13 +117,34 @@ class ClientApiTest {
         }
 
         @Test
-        void createClientRejectsBlankNameAndNegativeLimits() throws Exception {
+        void createClientRejectsBlankName() throws Exception {
             mockMvc.perform(post("/clients")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content("{\"orgName\": \"  \", "
+                            + "\"maxCpus\": 1, \"maxGpus\": 1}"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.errors", hasSize(1)));
+        }
+
+        @Test
+        void createClientRejectsNegativeLimits() throws Exception {
+            mockMvc.perform(post("/clients")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"orgName\": \"new-org\", "
                             + "\"maxCpus\": -1, \"maxGpus\": -1}"))
                     .andExpect(status().isBadRequest())
-                    .andExpect(jsonPath("$.errors", hasSize(3)));
+                    .andExpect(jsonPath("$.errors", hasSize(2)));
+        }
+
+        @Test
+        void createClientAcceptsZeroLimit() throws Exception {
+            mockMvc.perform(post("/clients")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"orgName\": \"new-org\", "
+                            + "\"maxCpus\": 0, \"maxGpus\": 0}"))
+                    .andExpect(status().isCreated())
+                    .andExpect(jsonPath("$.maxCpus").value(0))
+                    .andExpect(jsonPath("$.maxGpus").value(0));
         }
 
         @Test
@@ -148,6 +171,15 @@ class ClientApiTest {
     @Nested
     @DisplayName("PATCH /clients/me")
     class UpdateLimits {
+
+        @Test
+        void updateLimitsRejectsInvalidApiKey() throws Exception {
+            mockMvc.perform(patch("/clients/me")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, OTHER_API_KEY)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"maxCpus\": 8}"))
+                    .andExpect(status().isUnauthorized());
+        }
 
         // BEGIN AI-generated (Claude Code, Claude Opus 5.5)
         @Test
@@ -177,6 +209,21 @@ class ClientApiTest {
         void updateLimitsRejectsEmptyBody() throws Exception {
             mockMvc.perform(updateLimits("{}"))
                     .andExpect(status().isBadRequest());
+        }
+
+        @Test
+        void updateLimitsAcceptsZero() throws Exception {
+            mockMvc.perform(updateLimits("{\"maxCpus\": 0}"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.orgName").value("test-org"))
+                    .andExpect(jsonPath("$.maxCpus").value(0))
+                    .andExpect(jsonPath("$.maxGpus").value(2))
+                    .andExpect(jsonPath("$.apiKey").doesNotExist());
+
+            mockMvc.perform(get("/resources")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY))
+                    .andExpect(jsonPath("$.summary.cpu.limit").value(0))
+                    .andExpect(jsonPath("$.summary.gpu.limit").value(2));
         }
 
         @Test

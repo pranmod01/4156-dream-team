@@ -24,7 +24,7 @@ Every endpoint except `POST /clients` needs an API key.
 | Input | Partition | Type | Expected | Tests |
 |---|---|---|---|---|
 | header | missing | I | 401 | `ClientApiTest.updateLimitsWithoutApiKeyIsUnauthorized`, `ResourceApiTest.addResourceWithoutApiKeyIsUnauthorized`, `ResourceApiTest.updateResourceWithoutApiKeyIsUnauthorized`, `ResourceApiTest.listResourcesWithoutApiKeyIsUnauthorized`, `ResourceApiTest.deleteResourceWithoutApiKeyIsUnauthorized`, `JobApiTest.addJobWithoutApiKeyIsUnauthorized`, `JobApiTest.getJobStatusWithoutApiKeyIsUnauthorized`, `JobApiTest.deleteJobWithoutApiKeyIsUnauthorized`, `JobQueueApiTest.jobQueueWithoutApiKeyIsUnauthorized` |
-| header | unknown key | I | 401 | `ResourceApiTest.addResourceWithUnknownApiKeyIsUnauthorized` |
+| header | unknown key | I | 401 | `ClientApiTest.updateLimitsRejectsInvalidApiKey`, `ResourceApiTest.addResourceWithUnknownApiKeyIsUnauthorized` |
 | header | unknown key and invalid body | I | 401, checked before the body is validated | `ResourceApiTest.invalidApiKeyIsRejectedBeforeBodyValidation` |
 | header | key issued by `POST /clients` | V | accepted | `ClientApiTest.issuedApiKeyAuthenticatesTheNewClient` |
 
@@ -39,12 +39,13 @@ No API key needed. Fixture: an organization named `test-org` already exists.
 | Input | Partition | Type | Expected | Tests |
 |---|---|---|---|---|
 | whole body | all fields valid | V | 201 with id, limits, createdAt, apiKey | `createClientNeedsNoApiKeyAndReturnsKey` |
-| `orgName` | blank (`"  "`) | I | 400 | `createClientRejectsBlankNameAndNegativeLimits` |
+| `orgName` | blank (`"  "`) | I | 400 | `createClientRejectsBlankName` |
 | `orgName` | exactly 255 characters | B | 201 | `createClientAcceptsNameAtMaxLength` |
 | `orgName` | 256 characters | B/I | 400 (1 error) | `createClientRejectsNameOverMaxLength` |
 | `orgName` | already used | I | 409 | `createClientRejectsDuplicateName` |
 | `maxCpus`, `maxGpus` | missing | I | 400 (2 errors) | `createClientRejectsMissingFields` |
-| `maxCpus`, `maxGpus` | negative (-1) | B/I | 400 | `createClientRejectsBlankNameAndNegativeLimits` |
+| `maxCpus`, `maxGpus` | negative | B/I | 400 | `createClientRejectsNegativeLimits` |
+| `maxCpus`, `maxGpus` | zero | B/V | 201 | `createClientAcceptsZeroLimit` |
 | `maxCpus`, `maxGpus` | positive (8, 2) | V | 201 | `createClientNeedsNoApiKeyAndReturnsKey` |
 
 ### PATCH /clients/me
@@ -56,6 +57,7 @@ Fixture: the caller's limits are 4 CPUs and 2 GPUs.
 | body | only one limit given | V | 200; the other limit is unchanged | `updateLimitsChangesOnlyTheGivenLimit` |
 | body | `{}` (no limit given) | I | 400 | `updateLimitsRejectsEmptyBody` |
 | `maxCpus`, `maxGpus` | negative (-1) | B/I | 400 (2 errors) | `updateLimitsRejectsNegativeLimits` |
+| `maxCpus`, `maxGpus` | zero | B/V | 200 | `updateLimitsAcceptsZero` |
 | `maxGpus` | below what a queued job needs (1 < 2) | I | 409 | `updateLimitsRejectsLimitBelowAQueuedJob` |
 | `maxGpus` | exactly what a queued job needs (2) | B | 200 | `updateLimitsRejectsLimitBelowAQueuedJob` |
 | `maxGpus` | lowered below current running usage | V | 200; running job keeps going, new job waits | `loweringLimitKeepsRunningJobsAndHoldsNewOnes` |
@@ -68,11 +70,14 @@ Fixture: the caller's limits are 4 CPUs and 2 GPUs.
 
 | Input | Partition | Type | Expected | Tests |
 |---|---|---|---|---|
-| whole body | valid CPU with cores | V | 201 with Location header | `addResourceCreatesResource` |
-| whole body | valid GPU without cores | V | 201 | `ClientApiTest.addGpu` helper (used by `PATCH /clients/me` tests) |
+| whole body | valid CPU with cores | V | 201 with Location header | `addResourceCreatesCpuResource` |
+| whole body | valid GPU without cores | V | 201 | `addResourceCreatesGpuResource` |
 | `resourceType` | unknown value (`TPU`) | I | 400 | `addResourceRejectsUnknownResourceType` |
 | `memoryGb`, `online` | missing | I | 400 (2 errors) | `addResourceRejectsMissingFields` |
+| `memoryGb` | zero | B/I | 400 | `addResourceRejectsZeroMemory` |
+| `cores` | zero | B/I | 400 | `addResourceRejectsCpuWithZeroCores` |
 | `cores` | missing for a CPU | I | 400 | `addResourceRejectsCpuWithoutCores` |
+| `cores` | included for a GPU | I | 400 | `addResourceRejectsGpuWithCores` |
 
 ### PATCH /resources/{id}
 
@@ -83,6 +88,7 @@ Fixture: the caller's limits are 4 CPUs and 2 GPUs.
 | `online` | missing | I | 400 | `updateResourceRequiresOnlineFlag` |
 | `online` | `false` while held by a running job | I | 409; the resource stays online | `updateResourceHeldByRunningJobIsConflict` |
 | `online` | `false` while held by a job whose lease ended | B | 200; the job is marked DONE | `updateResourceHeldByExpiredJobGoesOffline` |
+| `{id}` | an unknown resource | I | 404 | `updateResourceRejectsUnknownResource` |
 | `{id}` | another organization's resource | I | 404 | `updateResourceOfAnotherOrganizationIsNotFound` |
 
 ### GET /resources
@@ -94,6 +100,9 @@ Fixture: the caller's limits are 4 CPUs and 2 GPUs.
 | `resourceType` + `minMemoryGb` | lowercase type, memory filter | V | 200; only matching resources | `listResourcesAppliesCaseInsensitiveTypeAndMemoryFilters` |
 | `resourceType` | unknown value (`tpu`) | I | 400 | `listResourcesRejectsInvalidFilters` |
 | `minCores` | 0 | B/I | 400 | `listResourcesRejectsInvalidFilters` |
+| `minCores` | 1 | B/V | 200 | `listResourcesAcceptsMinimumFilterValues` |
+| `minMemoryGb` | 0 | B/I | 400 | `listResourcesRejectsInvalidFilters` |
+| `minMemoryGb` | 1 | B/V | 200 | `listResourcesAcceptsMinimumFilterValues` |
 | `id` | caller's resource | V | 200; that resource only | `listResourcesById` |
 | `id` | another organization's resource | I | 404 | `listResourcesByAnotherOrganizationsIdIsNotFound` |
 
@@ -123,10 +132,12 @@ Fixture: the caller's limits are 4 CPUs and 2 GPUs.
 | whole body | only offline or other organizations' resources match | V | 201 QUEUED | `addJobDoesNotUseOfflineOrOtherOrganizationsResources` |
 | `minCores` | CPU job, resource has enough cores | V | 201 RUNNING | `addCpuJobStartsOnCpuWithEnoughCores` |
 | `minCores` | missing for a CPU job | I | 400 | `addJobRejectsCpuJobWithoutCores` |
+| `minCores` | included for a GPU job | I | 400 | `addJobRejectsGpuJobWithCores` |
 | `unitsRequested`, `minMemoryGb`, `maxDurationHours` | missing | I | 400 (3 errors) | `addJobRejectsMissingFields` |
 | `unitsRequested`, `maxDurationHours` | 0 | B/I | 400 | `addJobRejectsNonPositiveValues` |
 | `minMemoryGb` | -1 | I | 400 | `addJobRejectsNonPositiveValues` |
 | `unitsRequested` | above the usage limit (3 > 2) | B/I | 400; no job saved | `addJobRejectsRequestOverTheUsageLimit` |
+| `unitsRequested` | at the usage limit (2) | B/V | 201 | `addJobAcceptsRequestExactlyAtUsageLimit` |
 
 ### GET /jobs/{id}
 
@@ -156,9 +167,12 @@ Fixture: the caller's limits are 4 CPUs and 2 GPUs.
 |---|---|---|---|---|
 | no filters | caller and another org each have a job | V | 200; only the caller's job, with summary counts | `jobQueueListsOnlyCallersJobs` |
 | no filters | a queued job can start | V | 200; listed as RUNNING | `jobQueueStartsJobThatCanRunBeforeListingIt` |
+| `limit` | zero | B/I | 400 | `jobQueueRejectsLimitZero` |
+| `limit` | one | B/V | 200 | `jobQueueAcceptsLimitOne` |
 | `status` + `resourceType` | lowercase values | V | 200; only matching jobs | `jobQueueAcceptsLowercaseFilters` |
 | `status` | unknown value (`PAUSED`) | I | 400 | `jobQueueRejectsUnknownStatus` |
 | `start`, `end` | end before start | I | 400 | `jobQueueRejectsWindowEndingBeforeStart` |
+| `start`, `end` | identical start and end | B | 200 | `jobQueueAcceptsWindowSameStartAndEnd` |
 | `status=queued` | job's only resource is held by a running job | V | 200; `blocked` with `RESOURCES_IN_USE` | `jobQueueFlagsJobWhoseOnlyResourceIsHeldByRunningJob` |
 | `status=queued` | job is over the usage limit | V | 200; `blockedReason` `EXCEEDS_USAGE_LIMIT` | `ClientApiTest.loweringLimitKeepsRunningJobsAndHoldsNewOnes` |
 
