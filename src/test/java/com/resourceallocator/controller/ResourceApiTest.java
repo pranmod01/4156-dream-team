@@ -194,6 +194,15 @@ class ResourceApiTest {
                             + "\"memoryGb\": 32, \"online\": true}"))
                     .andExpect(status().isBadRequest());
         }
+
+        @Test
+        void addResourceRejectsMissingResourceType() throws Exception {
+            mockMvc.perform(post("/resources")
+                    .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"memoryGb\": 32, \"online\": true}"))
+                    .andExpect(status().isBadRequest());
+        }
     }
 
     @Nested

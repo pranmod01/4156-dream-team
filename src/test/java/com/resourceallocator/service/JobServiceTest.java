@@ -205,6 +205,40 @@ class JobServiceTest {
                 .isInstanceOf(NotFoundException.class);
     }
 
+    // BEGIN AI-generated (Claude Code, Claude Opus 5.5)
+    @Test
+    void addJobAcceptsCpuRequestAtExactlyTheCpuLimit() {
+        when(jobRepository.saveAndFlush(any(Job.class)))
+                .thenAnswer(invocation -> withId(invocation.getArgument(0),
+                        7L));
+
+        service.addJob(organization,
+                new AddJobRequest(ResourceType.CPU, 4, 16, 4, 1));
+
+        verify(jobDispatcher).dispatch(ORG_ID);
+    }
+
+    @Test
+    void addJobRejectsCpuRequestOverTheCpuLimit() {
+        assertThatThrownBy(() -> service.addJob(organization,
+                new AddJobRequest(ResourceType.CPU, 5, 16, 4, 1)))
+                .isInstanceOf(InvalidRequestException.class)
+                .hasMessageContaining("limit of 4");
+        verify(jobRepository, never()).saveAndFlush(any());
+    }
+
+    @Test
+    void addJobOfMissingOrganizationIsNotFound() {
+        when(organizationRepository.findByIdForUpdate(ORG_ID))
+                .thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.addJob(organization,
+                new AddJobRequest(ResourceType.GPU, 1, 40, null, 1)))
+                .isInstanceOf(NotFoundException.class);
+        verify(jobRepository, never()).saveAndFlush(any());
+    }
+    // END AI-generated
+
     private static Job gpuJob() {
         return new Job(ORG_ID, ResourceType.GPU, 1, 40, null, 2);
     }

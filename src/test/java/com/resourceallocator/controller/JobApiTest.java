@@ -158,6 +158,23 @@ class JobApiTest {
         }
 
         @Test
+        void addJobRejectsMissingType() throws Exception {
+            addJob(API_KEY, "{\"unitsRequested\": 1, "
+                    + "\"minMemoryGb\": 32, \"minCores\": 8, "
+                    + "\"maxDurationHours\": 1}")
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.errors", hasSize(1)));
+        }
+
+        @Test
+        void addJobRejectsZeroMemory() throws Exception {
+            addJob(API_KEY, "{\"resourceType\": \"GPU\", \"unitsRequested\": 1, "
+                    + "\"minMemoryGb\": 0, \"maxDurationHours\": 1}")
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.errors", hasSize(1)));
+        }
+        
+        @Test
         void addJobRejectsNonPositiveValues() throws Exception {
             addJob(API_KEY, "{\"resourceType\": \"GPU\", \"unitsRequested\": 0, "
                     + "\"minMemoryGb\": -1, \"maxDurationHours\": 0}")
@@ -169,6 +186,20 @@ class JobApiTest {
         void addJobRejectsCpuJobWithoutCores() throws Exception {
             addJob(API_KEY, "{\"resourceType\": \"CPU\", \"unitsRequested\": 1, "
                     + "\"minMemoryGb\": 32, \"maxDurationHours\": 1}")
+                    .andExpect(status().isBadRequest());
+        }
+
+        @Test
+        void addJobRejectsCpuJobWithZeroCores() throws Exception {
+            addJob(API_KEY, "{\"resourceType\": \"CPU\", \"unitsRequested\": 1, "
+                    + "\"cores\": 0, \"minMemoryGb\": 32, \"maxDurationHours\": 1}")
+                    .andExpect(status().isBadRequest());
+        }
+
+        @Test
+        void addJobRejectsCpuJobWithNegativeCores() throws Exception {
+            addJob(API_KEY, "{\"resourceType\": \"CPU\", \"unitsRequested\": 1, "
+                    + "\"cores\": -1, \"minMemoryGb\": 32, \"maxDurationHours\": 1}")
                     .andExpect(status().isBadRequest());
         }
 

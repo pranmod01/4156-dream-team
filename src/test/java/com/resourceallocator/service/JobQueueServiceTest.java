@@ -284,6 +284,104 @@ class JobQueueServiceTest {
     }
     // END AI-generated
 
+    // BEGIN AI-generated (Claude Code, Claude Opus 5.5)
+    @Test
+    void limitOfOneReturnsOnlyTheFirstJob() {
+        givenJobs(queued(1L, gpuJob(1), 1), queued(2L, gpuJob(1), 2));
+        givenOnlineResources(gpu(80));
+
+        JobQueueResponse response = service.getJobQueue(organization,
+                new JobQueueFilter(null, null, null, null, 1));
+
+        assertThat(response.jobs()).extracting(JobQueueEntry::jobId)
+                .containsExactly(1L);
+    }
+
+    @Test
+    void limitAboveNumberOfJobsReturnsEveryJob() {
+        givenJobs(queued(1L, gpuJob(1), 1), queued(2L, gpuJob(1), 2));
+        givenOnlineResources(gpu(80));
+
+        JobQueueResponse response = service.getJobQueue(organization,
+                new JobQueueFilter(null, null, null, null, 5));
+
+        assertThat(response.jobs()).extracting(JobQueueEntry::jobId)
+                .containsExactly(1L, 2L);
+    }
+
+    @Test
+    void windowWithEqualStartAndEndIsAllowed() {
+        givenJobs(done(1L, gpuJob(1), 0, 1), running(2L, gpuJob(1), 5, 10));
+        givenOnlineResources(gpu(80));
+        Instant instant = T0.plus(hours(5));
+
+        JobQueueResponse response = service.getJobQueue(organization,
+                new JobQueueFilter(null, null, instant, instant, null));
+
+        assertThat(response.jobs()).extracting(JobQueueEntry::jobId)
+                .containsExactly(2L);
+    }
+
+    @Test
+    void windowIncludesJobsTouchingItsEdges() {
+        // Window 4h-8h. Job 1's lease ends at 4h and job 3 starts at 8h;
+        // job 2's lease ends at 3h, before the window.
+        givenJobs(done(1L, gpuJob(1), 0, 4), done(2L, gpuJob(1), 0, 3),
+                running(3L, gpuJob(1), 8, 12));
+        givenOnlineResources(gpu(80));
+
+        JobQueueResponse response = service.getJobQueue(organization,
+                new JobQueueFilter(null, null, T0.plus(hours(4)),
+                        T0.plus(hours(8)), null));
+
+        assertThat(response.jobs()).extracting(JobQueueEntry::jobId)
+                .containsExactly(1L, 3L);
+    }
+
+    @Test
+    void windowWithOnlyStartLeavesTheEndOpen() {
+        givenJobs(done(1L, gpuJob(1), 0, 1), running(2L, gpuJob(1), 5, 10));
+        givenOnlineResources(gpu(80));
+
+        JobQueueResponse response = service.getJobQueue(organization,
+                new JobQueueFilter(null, null, T0.plus(hours(4)), null,
+                        null));
+
+        assertThat(response.jobs()).extracting(JobQueueEntry::jobId)
+                .containsExactly(2L);
+    }
+
+    @Test
+    void windowWithOnlyEndLeavesTheStartOpen() {
+        givenJobs(done(1L, gpuJob(1), 0, 1), running(2L, gpuJob(1), 5, 10));
+        givenOnlineResources(gpu(80));
+
+        JobQueueResponse response = service.getJobQueue(organization,
+                new JobQueueFilter(null, null, null, T0.plus(hours(4)),
+                        null));
+
+        assertThat(response.jobs()).extracting(JobQueueEntry::jobId)
+                .containsExactly(1L);
+    }
+
+    @Test
+    void statusFilterKeepsOnlyQueuedOrOnlyRunningJobs() {
+        givenJobs(done(1L, gpuJob(1), 0, 1), running(2L, gpuJob(1), 2, 10),
+                queued(3L, gpuJob(1), 3));
+        givenOnlineResources(gpu(80));
+
+        JobQueueResponse queuedOnly = service.getJobQueue(organization,
+                new JobQueueFilter(JobStatus.QUEUED, null, null, null, null));
+        JobQueueResponse runningOnly = service.getJobQueue(organization,
+                new JobQueueFilter(JobStatus.RUNNING, null, null, null, null));
+
+        assertThat(queuedOnly.jobs()).extracting(JobQueueEntry::jobId)
+                .containsExactly(3L);
+        assertThat(runningOnly.jobs()).extracting(JobQueueEntry::jobId)
+                .containsExactly(2L);
+    }
+    // END AI-generated
+
     private void givenJobs(final Job... jobs) {
         when(jobRepository.findByOrganizationIdOrderBySubmittedAtAscIdAsc(
                 ORG_ID)).thenReturn(List.of(jobs));
