@@ -11,6 +11,7 @@ requires. Update it **at the end of every AI session**.
 | Claude Code (VS Code extension) | Claude Opus 5.5 (`claude-opus-5-5`) | Personal Anthropic account (claude.ai) | Mahsa Mohajeri | Job endpoint and dispatcher design, implementation and tests; PostgreSQL integration tests |
 | Claude (claude.ai app, chat) | Claude Opus 5.5 | Personal Anthropic account (claude.ai) | Rob Stott | Generating the V2 migration, the delete resource endpoint and its tests, and resolving its merge conflicts |
 | Claude Code | Claude Opus 5.5 | Personal Anthropic account (claude.ai) | Leila Erhili | Review fixes for the job queue (busy-resource check, RESOURCES_IN_USE), running the dispatcher before building the queue, and their tests |
+| Claude Code | Claude Opus 5.5 | Personal Anthropic account (claude.ai) | Nicholas Keung | Code and database setup script, endpoint documentation, resource service test cases, and GCP deployment setup | 
 
 Add a row for any other tool (ChatGPT, Copilot, Cursor, Gemini, etc.).
 
@@ -47,8 +48,8 @@ we edited it by hand afterwards.
 | Claude Code | Pranati Modumudi | 638 | 259,477 | 797,757 | 33,310,340 | 34,368,212 |
 | Claude Code | Mahsa Mohajeri | 348 | 167,721 | 997,933 | 17,621,247 | 18,787,249 |
 | Claude (claude.ai app) | Rob Stott | 294 | 146,370 | 1,501,934 | 39,096,729 | 40,745,327 |
-| Claude Code | Nicholas Keung | 196 | 71,161 | 315,766 | 5,786,334 | 6,173,457 |
-| **All** | | **1,476** | **644,729** | **3,613,390** | **95,814,650** | **100,074,245** |
+| Claude Code | Nicholas Keung | 232 | 82,793 | 450,667 | 6,711,525 | 7,245,217 |
+| **All** | | **1,512** | **656,361** | **3,748,291** | **96,739,841** | **101,146,005** |
 
 ### How to get your token counts
 
@@ -557,3 +558,62 @@ violations.
 parent folder `~/Projects/dream-team`, so `./scripts/ai-token-usage.sh`
 doesn't find it; these counts use the script's formula on that folder's
 session log.)
+
+### 2026-10-17 — Nicholas Keung — Claude Code / Claude Opus 5.5
+**Purpose:** Generate database setup script for reproducibility
+**Requests (summary):**
+- Review database setup process and write script to make setup reproducible for others
+**What the AI did:**
+- Reviewed necessary project dependencies and required Postgres version
+- Set checks to ensure hidden environment variables
+**Files generated / modified by AI:** <paths, and whether whole file or part>
+- `scripts/setup-db.sh`: new, whole file
+**How we used/checked the output:** Verified script matches expectations. Deleted original database 
+and re-ran to double check results.
+
+### 2026-10-22 — Nicholas Keung — Claude Code / Claude Opus 5.5
+**Purpose:** Extend existing endpoint documentation for all endpoints
+**Requests (summary):**
+- Review existing documentation for the currently described endpoints
+- Maintain the same documentation format for the remaining endpoints that have not yet been documented
+**What the AI did:**
+- Wrote explanation of each endpoint, including calculations, request formats, and response formats, expected HTTP responses,
+and example requests/responses
+**Files generated / modified by AI:** 
+- `README.md`: (part)
+**How we used/checked the output:** Double checked generated documentation against existing endpoints and DTOs, tried each example request
+on Postman
+
+### 2026-10-25 — Nicholas Keung — Claude Code / Claude Opus 5.5
+**Purpose:** Correct concurrency issue where automatic dispatches prevent updates to resources, test fix
+**Requests (summary):**
+- Verify existing locks and updates fix concurrency issue, identify potential edge cases missed
+- Write API tests of newly created methods implemented for this fix
+**What the AI did:**
+- Confirmed concurrency bug and verified patch
+- Noted an incorrect exception thrown for missing resource (InvalidRequestException rather than NotFoundException)
+- Wrote tests of the job queue logic at the API level
+**Files generated / modified by AI:** <paths, and whether whole file or part>
+- `src/test/java/com/resourceallocator/controller/ResourceAndJobQueueApiTest.java`: three test methods
+**How we used/checked the output:** Reviewed each generated test, checked for missed equivalence classes, 
+and ran `./mvnw verify` with successfully passed tests
+
+### 2026-11-29 — Nicholas Keung — Claude Code / Claude Opus 5.5
+**Session ID:** e2c26aca-d254-4a1f-99e3-76fc1e31a8d2
+**Purpose:** Handle GCP deployment and verify the configuration works with our service
+**Requests (summary):**
+- Identify GCP products that work best with our needs without blocking future features
+- Look through GCP documentation for proper setup instructions
+- Clarify and debug issues with IAM management, deployment, etc
+**What the AI did:**
+- Looked through multiple GCP setup guides for the most relevant information and clarified important deviations
+- Weighed various connections methods between Cloud Run and Cloud SQL
+- Identified socket connector dependency needed for `pom.xml` file
+- Planned continuous deployment using GCP console, parsed error logs
+**Files generated / modified by AI:** 
+No files were directly modified by AI. Changes to the following files were suggested or are relevant to this PR.
+- `project.toml`: new, added to pin Java version on deployment
+- `src/main/resources/application.yaml`: explicitly set default port for our service
+- `pom.xml`: Adding Cloud SQL socket connector
+**How we used/checked the output:** The service was deployed on GCP, and failed builds could be tracked on the console. The deployed service was tested using Postman, testing each endpoint and verifying the outputs. The code still builds successfully using `./mvnw verify` with all passed tests.
+**Tokens:** 36 / 11632 / 134901 / 925191 / 1071760
