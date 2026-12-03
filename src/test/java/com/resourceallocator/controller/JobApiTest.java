@@ -267,6 +267,42 @@ class JobApiTest {
                 .isEmpty();
     }
 
+    // BEGIN AI-generated (Claude, Claude Opus 5.5)
+    @Test
+    void deleteQueuedJobThatCouldNowStartDeletesIt() throws Exception {
+        // Queued with no GPU, then a free GPU appears. Adding a resource
+        // does not dispatch, so the job is still queued but could start.
+        long jobId = createdJobId(GPU_JOB);
+        Resource freeGpu = gpu(80);
+
+        mockMvc.perform(delete("/jobs/" + jobId)
+                        .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.deletedJobId").value(jobId));
+        assertThat(jobRepository.findById(jobId)).isEmpty();
+        jobRepository.flush();
+        assertThat(jobRepository.findResourceIdsHeldByRunningJobs(
+                organization.getId())).doesNotContain(freeGpu.getId());
+    }
+
+    @Test
+    void deleteJobWithExpiredLeaseDeletesIt() throws Exception {
+        Resource gpu = gpu(80);
+        Job expired = new Job(organization.getId(), ResourceType.GPU, 1, 40,
+                null, 1);
+        expired.setStatus(JobStatus.RUNNING);
+        expired.setStartedAt(Instant.now().minusSeconds(7200));
+        expired.setLeaseEnd(Instant.now().minusSeconds(3600));
+        expired = jobRepository.saveAndFlush(expired);
+        jobRepository.assignResource(expired.getId(), gpu.getId());
+
+        mockMvc.perform(delete("/jobs/" + expired.getId())
+                        .header(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY))
+                .andExpect(status().isOk());
+        assertThat(jobRepository.findById(expired.getId())).isEmpty();
+    }
+    // END AI-generated
+
     @Test
     void deleteRunningJobIsConflict() throws Exception {
         gpu(80);

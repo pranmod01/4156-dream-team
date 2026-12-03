@@ -17,9 +17,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Submits, looks up, and deletes jobs. Each operation first runs the
- * {@link JobDispatcher} so the job states it sees and returns are
- * current.
+ * Submits, looks up, and deletes jobs. Submitting and looking up run the
+ * {@link JobDispatcher} so the job states they see and return are
+ * current. Deleting only finishes expired leases, so it never starts the
+ * job it is about to delete.
  */
 @Service
 public class JobService {
@@ -117,8 +118,11 @@ public class JobService {
      * Permanently deletes one of the organization's jobs that is not
      * running. Any resource assignments of the job are deleted with it.
      *
-     * <p>The dispatcher runs first, so a job that was queued can start
-     * during this call; it is then running and the delete is refused.
+     * <p>Expired leases are finished first, so a job whose lease has
+     * ended counts as done and can be deleted. No queued job is started
+     * by this call, so a queued job is always deletable. The organization
+     * stays locked until the delete commits, so a concurrent dispatch
+     * cannot start the job in the meantime.
      *
      * @param organization the authenticated organization
      * @param jobId identifier of the job
@@ -130,7 +134,9 @@ public class JobService {
     @Transactional
     public DeleteJobResponse deleteJob(final Organization organization,
             final Long jobId) {
-        jobDispatcher.dispatch(organization.getId());
+        // AI-edited (Claude, Claude Opus 5.5): issue #37, finish expired
+        // leases instead of dispatching, so the job cannot start here.
+        jobDispatcher.lockAndFinishExpiredLeases(organization.getId());
         Job job = jobRepository
                 .findByIdAndOrganizationId(jobId, organization.getId())
                 .orElseThrow(() -> new NotFoundException(
