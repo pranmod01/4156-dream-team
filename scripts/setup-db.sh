@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# AI-generated (Claude Code, Claude Opus 5.5) with human review
 # One-time local database setup for resource-allocator.
 # Creates the app's Postgres user and database if they don't already exist.
 # Run from the repo root: ./scripts/setup-db.sh
