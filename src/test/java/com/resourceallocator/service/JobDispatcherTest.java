@@ -249,6 +249,17 @@ class JobDispatcherTest {
     }
     
     @Test
+    void lockAndFinishExpiredLeasesKeepsUnexpiredLeasesRunning() {
+        Job running = running(1L, gpuJob(1, 40),
+                Instant.now().plusSeconds(3600));
+        givenRunning(running);
+
+        dispatcher.lockAndFinishExpiredLeases(ORG_ID);
+
+        assertThat(running.getStatus()).isEqualTo(JobStatus.RUNNING);
+    }
+
+    @Test
     void startsJobOnResourceExactlyAtItsMinimums() {
         Job job = queued(1L, cpuJob(1, 32, 8));
         givenRunning();
