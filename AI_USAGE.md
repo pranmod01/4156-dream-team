@@ -661,5 +661,5 @@ they run in CI on the PR.
 **Files generated / modified by AI:**
 - Whole file, later edited by us: `docs/INTEGRATION_TESTS.md`, `docs/API_TESTS.md`, `docs/UNIT_TESTS.md`
 - Part (new tests): `ApiExceptionHandlerTest`, `ClientServiceTest`, `ResourceServiceTest`, `JobServiceTest`, `JobQueueServiceTest`, `JobDispatcherTest`
-**How we used/checked the output:** Worked in small steps and reviewed the changes. Chose which suggested API tests to add and wrote those ourselves, along with the `ApiKeyAuthInterceptor` and `ApiKeyHasher` tests and most of the `ApiExceptionHandler` tests. Edited the generated docs. The API tests and unit tests passed after the gaps were addressed.
+**How we used/checked the output:** Worked in small steps and reviewed the changes. Chose which suggested API tests to add and wrote those ourselves, along with the `ApiKeyAuthInterceptor` and `ApiKeyHasher` tests and most of the `ApiExceptionHandler` tests. Edited the generated docs. The API tests and unit tests passed after the gaps were addressed. All 229 tests passed.
 **Tokens:** 162 / 67434 / 743434 / 10806471 / 11617501
