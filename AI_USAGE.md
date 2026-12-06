@@ -12,6 +12,7 @@ requires. Update it **at the end of every AI session**.
 | Claude (claude.ai app, chat) | Claude Opus 5.5 | Personal Anthropic account (claude.ai) | Rob Stott | Generating the V2 migration, the delete resource endpoint and its tests, and resolving its merge conflicts |
 | Claude Code | Claude Opus 5.5 | Personal Anthropic account (claude.ai) | Leila Erhili | Review fixes for the job queue (busy-resource check, RESOURCES_IN_USE), running the dispatcher before building the queue, and their tests |
 | Claude Code | Claude Opus 5.5 | Personal Anthropic account (claude.ai) | Nicholas Keung | Code and database setup script, endpoint documentation, resource service test cases, and GCP deployment setup | 
+| Claude (claude.ai app, agent workspace) | Claude Opus 5.5 | Personal Anthropic account (claude.ai) | Leila Erhili | Issue #37: delete job no longer dispatches, its tests, README, and this log entry |
 
 Add a row for any other tool (ChatGPT, Copilot, Cursor, Gemini, etc.).
 
@@ -617,3 +618,30 @@ No files were directly modified by AI. Changes to the following files were sugge
 - `pom.xml`: Adding Cloud SQL socket connector
 **How we used/checked the output:** The service was deployed on GCP, and failed builds could be tracked on the console. The deployed service was tested using Postman, testing each endpoint and verifying the outputs. The code still builds successfully using `./mvnw verify` with all passed tests.
 **Tokens:** 36 / 11632 / 134901 / 925191 / 1071760
+
+### 2026-12-01 to 2026-12-02 — Leila Erhili — Claude (claude.ai app) / Claude Opus 5.5
+**Session ID:** `session_01RuHeXDUQa5P5kt5ciWAusD`
+**Purpose:** Fix issue #37 (deleting a job could start the job instead of
+deleting it).
+
+**Requests (summary):**
+- Help fix issue #37 and write tests for it.
+- Help review PR #47 and fill in this AI usage entry.
+
+**What the AI did:**
+- Code fix for the delete-job behaviour and accompanying tests.
+- Updated the README to describe the new behaviour.
+- Helped review PR #47 and suggested review comments.
+
+**Files generated / modified by AI (as marked in the code):**
+- `JobDispatcher.java`, `JobService.java` (part)
+- `JobServiceTest.java`, `JobDispatcherTest.java`, `JobApiTest.java`,
+  `JobLifecycleIT.java` (part)
+- `README.md` (part)
+
+**How we used/checked the output:** I reviewed the changes and ran
+`./mvnw clean verify -DskipITs` locally: 159/159 unit and API tests pass,
+0 Checkstyle/PMD/SpotBugs findings. The integration tests need Docker, so
+they run in CI on the PR.
+**Tokens (estimate):** ~40,000 / ~10,000 / 0 / 0 / **~50,000**
+(the claude.ai app doesn't report tokens; estimated as characters ÷ 4)

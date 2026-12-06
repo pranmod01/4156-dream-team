@@ -231,6 +231,27 @@ class JobDispatcherTest {
 
     // End AI-generated
 
+    // BEGIN AI-generated (Claude, Claude Opus 5.5)
+    @Test
+    void lockAndFinishExpiredLeasesFinishesLeasesButStartsNothing() {
+        Job expired = running(1L, gpuJob(1, 40),
+                Instant.now().minusSeconds(60));
+        givenRunning(expired);
+
+        dispatcher.lockAndFinishExpiredLeases(ORG_ID);
+
+        verify(organizationRepository).findByIdForUpdate(ORG_ID);
+        assertThat(expired.getStatus()).isEqualTo(JobStatus.DONE);
+        // Never looks at queued jobs or resources, so nothing can start.
+        verify(jobRepository, never())
+                .findByOrganizationIdAndStatusOrderBySubmittedAtAscIdAsc(
+                        ORG_ID, JobStatus.QUEUED);
+        verify(jobRepository, never()).assignResource(anyLong(), anyLong());
+        verify(resourceRepository, never())
+                .findByOrganizationIdAndOnlineTrue(anyLong());
+    }
+    // END AI-generated
+
     private void givenRunning(final Job... jobs) {
         when(jobRepository
                 .findByOrganizationIdAndStatusOrderBySubmittedAtAscIdAsc(
