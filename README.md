@@ -113,7 +113,7 @@ This service was deployed on Google Cloud Platform using Cloud Run and a connect
 
 As of December 2026, API requests can be sent to https://resource-allocator-869898224303.us-east4.run.app.
 
-For more information, see [DEPLOY.md](DEPLOY.md)
+For more information, see [DEPLOY.md](docs/DEPLOY.md)
 
 ## Using the API
 
