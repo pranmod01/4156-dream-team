@@ -158,6 +158,27 @@ public class JobDispatcher {
                 .contains(resourceId);
     }
 
+    // BEGIN AI-generated (Claude, Claude Opus 5.5)
+    /**
+     * Locks the organization and finishes its expired leases without
+     * starting any queued job. Must run inside the caller's transaction,
+     * so the lock is held until the caller commits and no dispatch can
+     * start one of the organization's jobs before then.
+     *
+     * <p>Used where a request must see current job statuses but must not
+     * change which jobs run, such as deleting a queued job that would
+     * otherwise be started by the dispatch meant to refresh it.
+     *
+     * @param organizationId the organization whose leases to finish
+     */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void lockAndFinishExpiredLeases(final Long organizationId) {
+        // Holds lock on organization, preventing other dispatches
+        organizationRepository.findByIdForUpdate(organizationId);
+        finishExpiredLeases(organizationId, Instant.now());
+    }
+    // END AI-generated
+
     // Marks running jobs whose lease has ended as done, and returns the
     // units still held by the remaining running jobs, per resource type.
     private Map<ResourceType, Integer> finishExpiredLeases(

@@ -131,13 +131,13 @@ Each organization sees and uses only its own resources and jobs. Asking for anot
 
 ### Side Effects and Scheduling
 - **The dispatcher** moves jobs through `QUEUED` → `RUNNING` → `DONE`. It ends running jobs whose lease (`maxDurationHours`) has expired, then starts queued jobs that have enough free online resources and fit within the usage limit.
-- It runs at the start of every `/jobs` request (`POST /jobs`, `GET /jobs/{jobId}`, `DELETE /jobs/{jobId}`, `GET /jobs/queue`) and of `GET /resources`, so their responses are always current.
+- It runs at the start of `POST /jobs`, `GET /jobs/{jobId}`, `GET /jobs/queue`, and `GET /resources`, so their responses are always current.
 - It also runs in the background every 30 seconds for each organization with unfinished jobs (set with `dispatcher.interval-ms`).
 - `POST /resources`, `PATCH /resources/{resourceId}`, and `DELETE /resources/{resourceId}` do **not** start queued jobs. A newly added or re-enabled resource is picked up on the next `/jobs` request or background run. When taking a resource offline or deleting it, the server first locks the organization (so no dispatch can assign the resource meanwhile) and marks jobs whose lease has expired as `DONE`, so a resource whose job just finished can be taken offline or deleted.
 - **Usage limits:** `maxCpus`/`maxGpus` cap the units an organization's *running* jobs hold at once. A job asking for more than the limit is rejected with `400`. A job within the limit that would push the running total over it waits in the queue (`blockedReason: EXCEEDS_USAGE_LIMIT`).
 - **Changing limits** (`PATCH /clients/me`) locks the organization the same way a dispatch does, so it never takes effect halfway through one. Running jobs are never stopped: after a limit is lowered, jobs already running keep their resources until their leases end, and no new job of that type starts until usage drops below the new limit. A raised limit takes effect at once, since the dispatcher runs as part of the request.
 - **Queue order:** queued jobs are tried oldest first, but scheduling is not strict first-come-first-served. If the oldest job can't start, a newer job that fits may start ahead of it.
-- **Deleting a job** also deletes its resource assignments.
+- **Deleting a job** also deletes its resource assignments. `DELETE /jobs/{jobId}` does **not** start queued jobs: it locks the organization and only marks jobs whose lease has expired as `DONE`, so a queued job can always be deleted (it can't be started by the request that deletes it), and a job whose lease just ended counts as finished.
 - **Deleting a resource** also deletes its assignments to finished jobs. A resource held by a running job can't be deleted.
 
 ### Example: Correct Usage
@@ -332,6 +332,7 @@ When the request body fails validation, the response also includes an `errors` l
 ### DELETE /jobs/{jobId}
 - Permanently deletes a job that is not currently running (i.e., `QUEUED` or `DONE`), along with any of its resource assignments.
 - Running jobs cannot be deleted.
+- Before deleting, the server marks jobs whose lease has expired as `DONE` but does not start any queued job, so a queued job is never started (and then refused) by the request deleting it.
 - Authentication: required
 - Path Parameters:
     - jobId (integer, required): The ID of the job to delete.

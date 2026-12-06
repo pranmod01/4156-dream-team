@@ -16,8 +16,6 @@ import org.springframework.http.HttpMethod;
  * runs jobs entirely through the HTTP API, with the controllers, services,
  * dispatcher, repositories and PostgreSQL all real. Each test checks that
  * what one endpoint does is seen correctly by the others.
- *
- * <p>Deleting a job is left out until issue #37 settles its behaviour.
  */
 class JobLifecycleIT extends PostgresIntegrationTest {
 
@@ -169,4 +167,54 @@ class JobLifecycleIT extends PostgresIntegrationTest {
         assertThat(job.<List<Integer>>at("$.resourceIds"))
                 .containsExactly((int) gpuId);
     }
+
+    // BEGIN AI-generated (Claude, Claude Opus 5.5)
+    @Test
+    void queuedJobIsDeletedEvenWhenItCouldNowStart() {
+        Client client = createClient("acme", 0, 2);
+        long firstGpu = addGpu(client.apiKey(), 80);
+        submitGpuJob(client.apiKey(), 1, 40);
+        long waitingId = submitGpuJob(client.apiKey(), 1, 40)
+                .longAt("$.jobId");
+        // A second GPU arrives. Adding it does not dispatch, so the
+        // waiting job is still queued, though it could start now.
+        long secondGpu = addGpu(client.apiKey(), 80);
+
+        ApiResponse deleted = call(HttpMethod.DELETE, "/jobs/" + waitingId,
+                client.apiKey(), null);
+
+        assertThat(deleted.status()).as(deleted.body()).isEqualTo(200);
+        assertThat(deleted.longAt("$.deletedJobId")).isEqualTo(waitingId);
+        assertThat(call(HttpMethod.GET, "/jobs/" + waitingId,
+                client.apiKey(), null).status()).isEqualTo(404);
+        // The new GPU was never given to the deleted job.
+        ApiResponse resources = call(HttpMethod.GET, "/resources?id="
+                + secondGpu, client.apiKey(), null);
+        assertThat(resources.stringAt("$.resources[0].status"))
+                .isEqualTo("AVAILABLE");
+        assertThat(call(HttpMethod.GET, "/resources?id=" + firstGpu,
+                client.apiKey(), null).stringAt("$.resources[0].status"))
+                .isEqualTo("IN_USE");
+    }
+
+    @Test
+    void runningJobCannotBeDeletedUntilItsLeaseEnds() {
+        Client client = createClient("acme", 0, 1);
+        addGpu(client.apiKey(), 80);
+        long jobId = submitGpuJob(client.apiKey(), 1, 40).longAt("$.jobId");
+
+        ApiResponse refused = call(HttpMethod.DELETE, "/jobs/" + jobId,
+                client.apiKey(), null);
+        assertThat(refused.status()).isEqualTo(409);
+
+        jobDispatcher.dispatch(client.id(),
+                Instant.now().plus(Duration.ofHours(3)));
+        ApiResponse deleted = call(HttpMethod.DELETE, "/jobs/" + jobId,
+                client.apiKey(), null);
+
+        assertThat(deleted.status()).as(deleted.body()).isEqualTo(200);
+        assertThat(call(HttpMethod.GET, "/jobs/" + jobId, client.apiKey(),
+                null).status()).isEqualTo(404);
+    }
+    // END AI-generated
 }

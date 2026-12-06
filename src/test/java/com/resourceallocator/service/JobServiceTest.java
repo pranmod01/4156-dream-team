@@ -196,6 +196,20 @@ class JobServiceTest {
         verify(jobRepository, never()).delete(any());
     }
 
+    // BEGIN AI-generated (Claude, Claude Opus 5.5)
+    @Test
+    void deleteJobFinishesExpiredLeasesWithoutDispatching() {
+        Job job = withId(gpuJob(), 7L);
+        when(jobRepository.findByIdAndOrganizationId(7L, ORG_ID))
+                .thenReturn(Optional.of(job));
+
+        service.deleteJob(organization, 7L);
+
+        verify(jobDispatcher).lockAndFinishExpiredLeases(ORG_ID);
+        verify(jobDispatcher, never()).dispatch(any());
+    }
+    // END AI-generated
+
     @Test
     void deleteJobOfUnknownJobIsNotFound() {
         when(jobRepository.findByIdAndOrganizationId(7L, ORG_ID))
