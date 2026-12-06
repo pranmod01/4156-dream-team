@@ -141,6 +141,7 @@ Fixture: the locked organization row has limits 8 CPUs and 2 GPUs.
 | Input | Partition | Type | Expected | Tests |
 |---|---|---|---|---|
 | `jobId` | queued job | `V` | deleted, id returned | `deleteJobDeletesQueuedJob` |
+| `jobId` | queued job | `V` | expired leases finished, no dispatch | `deleteJobFinishesExpiredLeasesWithoutDispatching` |
 | `jobId` | done job | `V` | deleted | `deleteJobDeletesDoneJob` |
 | `jobId` | running job | `I` | `ConflictException`, not deleted | `deleteJobRejectsRunningJob` |
 | `jobId` | unknown or another organization's | `I` | `NotFoundException` | `deleteJobOfUnknownJobIsNotFound` |
@@ -202,6 +203,13 @@ Fixture: the locked organization row has limits 8 CPUs and 2 GPUs.
 | `resourceId` | not held | `V` | `false` | `lockAndCheckResourceInUseLocksAndReportsHeldResource` |
 | `resourceId` | held by a job whose lease ended | `B` | job marked DONE, returns `false` | `lockAndCheckResourceInUseFinishesExpiredLeasesFirst` |
 
+### lockAndFinishExpiredLeases
+
+| Input | Partition | Type | Expected | Tests |
+|---|---|---|---|---|
+| running job | lease has ended | `V` | organization locked, job DONE, nothing started | `lockAndFinishExpiredLeasesFinishesLeasesButStartsNothing` |
+| running job | lease has not ended | `V` | stays RUNNING | `lockAndFinishExpiredLeasesKeepsUnexpiredLeasesRunning` |
+
 ## JobDispatchScheduler
 
 ### dispatchAll
@@ -250,6 +258,7 @@ unmodifiable copy of the list it was built from.
 | Input | Partition | Type | Expected | Tests |
 |---|---|---|---|---|
 | `apiKey` | string | `V` | consistent 64-char hash digest, different from raw value | `hashReturnsLowercaseHexadecimal`, `hashReturnsConsistentResult`, `hashDifferentFromRaw` |
+| `apiKey` | two different strings | `V` | different hashes | `hashDifferentWithDifferentKeys` |
 | `apiKey` | empty string | `V` | valid 64-char hash digest | `hashHandlesEmptyString` |
 | `apiKey` | null | `I` | throws NullPointerException | `hashRejectsNullString` |
 
@@ -278,3 +287,22 @@ Each handler turns an exception into an RFC 9457 problem detail.
 | field errors | one | `V` | status 400, fixed detail, `errors` lists `field: message` | `invalidBodyReturns400WithFixedDetail`, `invalidBodyListsOneFieldError` |
 | field errors | several | `V` | `errors` lists each one, in order | `invalidBodyListsEveryFieldErrorInOrder` |
 | field errors | none | `B` | status 400, `errors` is empty | `invalidBodyWithNoFieldErrorsListsNone` |
+
+## Classes without their own unit tests
+
+The models and most DTOs have no test class of their own, because none has
+multiple non-trivial units:
+
+- **Models** (`Job`, `Organization`, `Resource`) only store data, through
+  constructors, getters and setters. `JobStatus` and `ResourceType` are plain
+  enums. The service tests use all of them as real objects, not mocks.
+- **Request DTOs and filters** are records with no logic. Spring enforces the
+  request DTOs' bean validation, so the [API tests](API_TESTS.md) cover it.
+  The services check the filter values, so the service tests above cover
+  those.
+- **Response DTOs** are records, some with a `from` or `of` method that copies
+  fields from a model. The only one that branches is
+  `ResourceStatusEntry.from`, which picks the resource's status.
+  `listResourcesReportsStatusOfEachResource` covers all three outcomes. The
+  list copying in three response DTOs is tested under
+  [Response DTOs](#response-dtos).

@@ -76,7 +76,9 @@ Fixture: the caller's limits are 4 CPUs and 2 GPUs.
 | `resourceType` | missing | `I` | 400 | `addResourceRejectsMissingResourceType` |
 | `memoryGb`, `online` | missing | `I` | 400 (2 errors) | `addResourceRejectsMissingFields` |
 | `memoryGb` | zero | `B/I` | 400 | `addResourceRejectsZeroMemory` |
+| `memoryGb` | one | `B/V` | 201 | `addResourceAcceptsMinimumMemory` |
 | `cores` | zero | `B/I` | 400 | `addResourceRejectsCpuWithZeroCores` |
+| `cores` | one | `B/V` | 201 | `addResourceAcceptsMinimumCores` |
 | `cores` | missing for a CPU | `I` | 400 | `addResourceRejectsCpuWithoutCores` |
 | `cores` | included for a GPU | `I` | 400 | `addResourceRejectsGpuWithCores` |
 
@@ -159,8 +161,10 @@ Fixture: the caller's limits are 4 CPUs and 2 GPUs.
 
 | Input | Partition | Type | Expected | Tests |
 |---|---|---|---|---|
-| `{id}` | queued job | `V` | 200 with `deletedJobId`; removed | `deleteJobRemovesQueuedJob` |
 | `{id}` | done job | `V` | 200; its resource assignments are removed | `deleteJobRemovesDoneJobAndItsAssignments` |
+| `{id}` | queued job | `V` | 200 with `deletedJobId`; removed | `deleteJobRemovesQueuedJob` |
+| `{id}` | queued job that could now start | `V` | 200; removed without being started | `deleteQueuedJobThatCouldNowStartDeletesIt` |
+| `{id}` | running job whose lease has ended | `V` | 200; removed | `deleteJobWithExpiredLeaseDeletesIt` |
 | `{id}` | running job | `I` | 409; not removed | `deleteRunningJobIsConflict` |
 | `{id}` | does not exist | `I` | 404 | `deleteUnknownJobIsNotFound` |
 | `{id}` | another organization's job | `I` | 404; not removed | `deleteOtherOrganizationsJobIsNotFound` |
