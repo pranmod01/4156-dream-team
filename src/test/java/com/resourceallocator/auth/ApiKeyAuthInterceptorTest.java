@@ -35,10 +35,6 @@ class ApiKeyAuthInterceptorTest {
     
     private Object handler;
 
-    private static final String API_KEY_HEADER = "X-API-Key";
-
-    public static final String ORGANIZATION_ATTRIBUTE = "authenticatedOrganization";
-
     private static final String API_KEY = "job-api-key";
 
     private static final String OTHER_API_KEY = "other-job-api-key";
@@ -57,7 +53,7 @@ class ApiKeyAuthInterceptorTest {
 
     @Test 
     void preHandleAuthenticatesValidKey() throws Exception {
-        request.addHeader(API_KEY_HEADER, API_KEY);
+        request.addHeader(ApiKeyAuthInterceptor.API_KEY_HEADER, API_KEY);
 
         when(organizationRepository.findByApiKeyHash(ApiKeyHasher.hash(API_KEY)))
             .thenReturn(Optional.of(organization));
@@ -66,12 +62,12 @@ class ApiKeyAuthInterceptorTest {
 
         assertThat(result).isTrue();
         verify(organizationRepository).findByApiKeyHash(ApiKeyHasher.hash(API_KEY));
-        assertThat(request.getAttribute(ORGANIZATION_ATTRIBUTE)).isEqualTo(organization);
+        assertThat(request.getAttribute(ApiKeyAuthInterceptor.ORGANIZATION_ATTRIBUTE)).isEqualTo(organization);
     }
 
     @Test 
     void preHandleRejectsUnrecognizedKey() throws Exception {
-        request.addHeader(API_KEY_HEADER, OTHER_API_KEY);
+        request.addHeader(ApiKeyAuthInterceptor.API_KEY_HEADER, OTHER_API_KEY);
 
         when(organizationRepository.findByApiKeyHash(ApiKeyHasher.hash(OTHER_API_KEY)))
             .thenReturn(Optional.empty());
@@ -81,31 +77,31 @@ class ApiKeyAuthInterceptorTest {
             .hasMessage("Invalid API key.");
 
         verify(organizationRepository).findByApiKeyHash(ApiKeyHasher.hash(OTHER_API_KEY));
-        assertThat(request.getAttribute(ORGANIZATION_ATTRIBUTE)).isNull();
+        assertThat(request.getAttribute(ApiKeyAuthInterceptor.ORGANIZATION_ATTRIBUTE)).isNull();
     }
 
     @Test 
     void preHandleRejectsEmptyString() throws Exception {
-        request.addHeader(API_KEY_HEADER, "");
+        request.addHeader(ApiKeyAuthInterceptor.API_KEY_HEADER, "");
 
         assertThatThrownBy(() -> authInterceptor.preHandle(request, response, handler))
             .isInstanceOf(UnauthorizedException.class)
-            .hasMessage("Missing " + API_KEY_HEADER + " header.");
+            .hasMessage("Missing " + ApiKeyAuthInterceptor.API_KEY_HEADER + " header.");
 
         verify(organizationRepository, never()).findByApiKeyHash(anyString());
-        assertThat(request.getAttribute(ORGANIZATION_ATTRIBUTE)).isNull();
+        assertThat(request.getAttribute(ApiKeyAuthInterceptor.ORGANIZATION_ATTRIBUTE)).isNull();
     }
 
     @Test 
     void preHandleRejectsWhitespaceString() throws Exception {
-        request.addHeader(API_KEY_HEADER, "     ");
+        request.addHeader(ApiKeyAuthInterceptor.API_KEY_HEADER, "     ");
 
         assertThatThrownBy(() -> authInterceptor.preHandle(request, response, handler))
             .isInstanceOf(UnauthorizedException.class)
-            .hasMessage("Missing " + API_KEY_HEADER + " header.");
+            .hasMessage("Missing " + ApiKeyAuthInterceptor.API_KEY_HEADER + " header.");
 
         verify(organizationRepository, never()).findByApiKeyHash(anyString());
-        assertThat(request.getAttribute(ORGANIZATION_ATTRIBUTE)).isNull();
+        assertThat(request.getAttribute(ApiKeyAuthInterceptor.ORGANIZATION_ATTRIBUTE)).isNull();
     }
 
     @Test 
@@ -114,9 +110,9 @@ class ApiKeyAuthInterceptorTest {
 
         assertThatThrownBy(() -> authInterceptor.preHandle(request, response, handler))
             .isInstanceOf(UnauthorizedException.class)
-            .hasMessage("Missing " + API_KEY_HEADER + " header.");
+            .hasMessage("Missing " + ApiKeyAuthInterceptor.API_KEY_HEADER + " header.");
 
         verify(organizationRepository, never()).findByApiKeyHash(anyString());
-        assertThat(request.getAttribute(ORGANIZATION_ATTRIBUTE)).isNull();
+        assertThat(request.getAttribute(ApiKeyAuthInterceptor.ORGANIZATION_ATTRIBUTE)).isNull();
     }
 }
