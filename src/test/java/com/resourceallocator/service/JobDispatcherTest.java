@@ -229,9 +229,6 @@ class JobDispatcherTest {
         assertThat(expired.getStatus()).isEqualTo(JobStatus.DONE);
     }
 
-    // End AI-generated
-
-    // BEGIN AI-generated (Claude, Claude Opus 5.5)
     @Test
     void lockAndFinishExpiredLeasesFinishesLeasesButStartsNothing() {
         Job expired = running(1L, gpuJob(1, 40),
@@ -249,6 +246,55 @@ class JobDispatcherTest {
         verify(jobRepository, never()).assignResource(anyLong(), anyLong());
         verify(resourceRepository, never())
                 .findByOrganizationIdAndOnlineTrue(anyLong());
+    }
+    
+    @Test
+    void lockAndFinishExpiredLeasesKeepsUnexpiredLeasesRunning() {
+        Job running = running(1L, gpuJob(1, 40),
+                Instant.now().plusSeconds(3600));
+        givenRunning(running);
+
+        dispatcher.lockAndFinishExpiredLeases(ORG_ID);
+
+        assertThat(running.getStatus()).isEqualTo(JobStatus.RUNNING);
+    }
+
+    @Test
+    void startsJobOnResourceExactlyAtItsMinimums() {
+        Job job = queued(1L, cpuJob(1, 32, 8));
+        givenRunning();
+        givenQueued(job);
+        givenOnlineResources(cpu(32, 8));
+
+        dispatcher.dispatch(ORG_ID, NOW);
+
+        assertThat(job.getStatus()).isEqualTo(JobStatus.RUNNING);
+    }
+
+    @Test
+    void startsJobThatBringsUsageExactlyToTheLimit() {
+        // The organization may use 2 GPUs and already runs one.
+        Job job = queued(1L, gpuJob(1, 40));
+        givenRunning(running(9L, gpuJob(1, 40), NOW.plusSeconds(3600)));
+        givenQueued(job);
+        givenOnlineResources(gpu(80), gpu(80));
+
+        dispatcher.dispatch(ORG_ID, NOW);
+
+        assertThat(job.getStatus()).isEqualTo(JobStatus.RUNNING);
+    }
+
+    @Test
+    void runningGpuJobsDoNotCountAgainstTheCpuLimit() {
+        // The GPU limit of 2 is used up; the CPU limit is untouched.
+        Job job = queued(1L, cpuJob(1, 32, 4));
+        givenRunning(running(9L, gpuJob(2, 40), NOW.plusSeconds(3600)));
+        givenQueued(job);
+        givenOnlineResources(cpu(64, 8));
+
+        dispatcher.dispatch(ORG_ID, NOW);
+
+        assertThat(job.getStatus()).isEqualTo(JobStatus.RUNNING);
     }
     // END AI-generated
 

@@ -19,6 +19,7 @@ import com.resourceallocator.dto.CreateClientResponse;
 import com.resourceallocator.dto.UpdateClientLimitsRequest;
 import com.resourceallocator.exception.ConflictException;
 import com.resourceallocator.exception.InvalidRequestException;
+import com.resourceallocator.exception.NotFoundException;
 import com.resourceallocator.model.JobStatus;
 import com.resourceallocator.model.Organization;
 import com.resourceallocator.model.ResourceType;
@@ -179,7 +180,7 @@ class ClientServiceTest {
     }
 
     @Test
-    void updateLimitsRejectsLimitBelowAQueuedJob() {
+    void updateLimitsRejectsGpuLimitBelowAQueuedJob() {
         Organization locked = lockedOrganization(8, 2);
         when(jobRepository.existsWithMoreUnitsThan(eq(3L),
                 eq(JobStatus.QUEUED), any(ResourceType.class), anyInt()))
@@ -209,6 +210,60 @@ class ClientServiceTest {
         verify(jobRepository).existsWithMoreUnitsThan(
                 eq(3L), eq(JobStatus.QUEUED), eq(ResourceType.GPU), anyInt());
     }
+
+    @Test
+    void updateLimitsRejectsCpuLimitBelowAQueuedJob() {
+        Organization locked = lockedOrganization(8, 2);
+        when(jobRepository.existsWithMoreUnitsThan(
+                3L, JobStatus.QUEUED, ResourceType.CPU, 2)).thenReturn(true);
+        UpdateClientLimitsRequest request =
+                new UpdateClientLimitsRequest(2, null);
+
+        assertThatThrownBy(() ->
+                clientService.updateLimits(detachedCopy(), request))
+                .isInstanceOf(ConflictException.class)
+                .hasMessageContaining("CPU");
+        assertThat(locked.getMaxCpus()).isEqualTo(8);
+        verify(jobDispatcher, never()).dispatch(anyLong());
+    }
+
+    @Test
+    void updateLimitsAcceptsLimitEqualToTheLargestQueuedJob() {
+        lockedOrganization(8, 5);
+
+        ClientResponse response = clientService.updateLimits(
+                detachedCopy(), new UpdateClientLimitsRequest(null, 2));
+
+        verify(jobRepository).existsWithMoreUnitsThan(
+                3L, JobStatus.QUEUED, ResourceType.GPU, 2);
+        assertThat(response.maxGpus()).isEqualTo(2);
+    }
+
+    @Test
+    void updateLimitsAcceptsZeroLimits() {
+        Organization locked = lockedOrganization(8, 2);
+
+        ClientResponse response = clientService.updateLimits(
+                detachedCopy(), new UpdateClientLimitsRequest(0, 0));
+
+        assertThat(response.maxCpus()).isZero();
+        assertThat(response.maxGpus()).isZero();
+        assertThat(locked.getMaxCpus()).isZero();
+    }
+
+    @Test
+    void updateLimitsOfMissingOrganizationIsNotFound() {
+        when(organizationRepository.findByIdForUpdate(3L))
+                .thenReturn(Optional.empty());
+        UpdateClientLimitsRequest request =
+                new UpdateClientLimitsRequest(1, null);
+
+        assertThatThrownBy(() ->
+                clientService.updateLimits(detachedCopy(), request))
+                .isInstanceOf(NotFoundException.class);
+        verify(jobDispatcher, never()).dispatch(anyLong());
+    }
+    // END AI-generated
 
     // The row that findByIdForUpdate returns, with the given limits.
     private Organization lockedOrganization(final int maxCpus,

@@ -51,9 +51,9 @@ CI (`.github/workflows/ci.yml`) runs `./mvnw verify` on JDK 17 for every push an
 
 ### Tests
 Tests use JUnit 5 and run through Maven Surefire with `./mvnw test`.
-- **Unit tests** (`src/test/java/com/resourceallocator/service/`) test each service on its own, using Mockito mocks for the repositories and the dispatcher.
-- **API tests** (`src/test/java/com/resourceallocator/controller/`) send HTTP requests to every endpoint through Spring MockMvc, running against the full application with an in-memory H2 database.
-- **Integration tests** (`src/test/java/com/resourceallocator/integration/`, classes named `*IT`) start the whole application on a real port against a real PostgreSQL 16 database, which Testcontainers runs in Docker, and nothing is mocked. They run through Maven Failsafe in `./mvnw verify`; to run only them, use `./mvnw verify -Dtest=NoSuchTest -Dsurefire.failIfNoSpecifiedTests=false`. Docker must be running locally (CI's runners already have it).
+- **Unit tests** (`src/test/java/com/resourceallocator/service/`) test each service on its own, using Mockito mocks for the repositories and the dispatcher. See [UNIT_TESTS.md](docs/UNIT_TESTS.md) for more detailed information.
+- **API tests** (`src/test/java/com/resourceallocator/controller/`) send HTTP requests to every endpoint through Spring MockMvc, running against the full application with an in-memory H2 database. See [API_TESTS.md](docs/API_TESTS.md) for more detailed information.
+- **Integration tests** (`src/test/java/com/resourceallocator/integration/`, classes named `*IT`) start the whole application on a real port against a real PostgreSQL 16 database, which Testcontainers runs in Docker, and nothing is mocked. They run through Maven Failsafe in `./mvnw verify`; to run only them, use `./mvnw verify -Dtest=NoSuchTest -Dsurefire.failIfNoSpecifiedTests=false`. Docker must be running locally (CI's runners already have it). See [INTEGRATION_TESTS.md](docs/INTEGRATION_TESTS.md) for more detailed information.
     - *External integration with PostgreSQL* (`PostgresSchemaIT`): the Flyway migrations apply on PostgreSQL, the schema's check and foreign-key constraints are enforced, and the V2 cascade removes a deleted resource's job assignments.
     - *Internal integration, end to end* (`JobLifecycleIT`, `ClientIsolationIT`): a client registers, adds resources and runs jobs through the HTTP API, and each endpoint sees the others' effects (job placement and queueing, blocked reasons, usage limits, resources taken offline, and jobs starting when leases end). The API key issued by `POST /clients` works on every endpoint, only for its own organization.
     - *Concurrency* (`ConcurrencyIT`): parallel requests rely on PostgreSQL row locks, which H2 does not reproduce. Parallel job submissions never double-book a resource or exceed the usage limit, taking a GPU offline while a job is submitted never leaves the job on an offline GPU, and parallel registrations of one name create one organization.
@@ -113,7 +113,7 @@ This service was deployed on Google Cloud Platform using Cloud Run and a connect
 
 As of December 2026, API requests can be sent to https://resource-allocator-869898224303.us-east4.run.app.
 
-For more information, see [DEPLOY.md](DEPLOY.md)
+For more information, see [DEPLOY.md](docs/DEPLOY.md)
 
 ## Using the API
 

@@ -8,6 +8,18 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
+
 import com.resourceallocator.dto.AddResourceRequest;
 import com.resourceallocator.dto.DeleteResourceResponse;
 import com.resourceallocator.dto.ResourceFilter;
@@ -28,16 +40,6 @@ import com.resourceallocator.model.Resource;
 import com.resourceallocator.model.ResourceType;
 import com.resourceallocator.repository.JobRepository;
 import com.resourceallocator.repository.ResourceRepository;
-import java.util.List;
-import java.util.Optional;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
-import org.mockito.InOrder;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.test.util.ReflectionTestUtils;
 
 @ExtendWith(MockitoExtension.class)
 class ResourceServiceTest {
@@ -75,8 +77,7 @@ class ResourceServiceTest {
                 organization,
                 new AddResourceRequest(ResourceType.CPU, 32, 8, true));
 
-        ArgumentCaptor<Resource> saved =
-                ArgumentCaptor.forClass(Resource.class);
+        ArgumentCaptor<Resource> saved = ArgumentCaptor.forClass(Resource.class);
         verify(resourceRepository).save(saved.capture());
         assertThat(saved.getValue().getOrganizationId()).isEqualTo(ORG_ID);
         assertThat(response).isEqualTo(new ResourceResponse(
@@ -99,11 +100,9 @@ class ResourceServiceTest {
 
     @Test
     void addResourceRejectsCpuWithoutCores() {
-        AddResourceRequest request =
-                new AddResourceRequest(ResourceType.CPU, 32, null, true);
+        AddResourceRequest request = new AddResourceRequest(ResourceType.CPU, 32, null, true);
 
-        assertThatThrownBy(() ->
-                resourceService.addResource(organization, request))
+        assertThatThrownBy(() -> resourceService.addResource(organization, request))
                 .isInstanceOf(InvalidRequestException.class)
                 .hasMessageContaining("cores");
         verify(resourceRepository, never()).save(any());
@@ -111,11 +110,9 @@ class ResourceServiceTest {
 
     @Test
     void addResourceRejectsGpuWithCores() {
-        AddResourceRequest request =
-                new AddResourceRequest(ResourceType.GPU, 80, 4, true);
+        AddResourceRequest request = new AddResourceRequest(ResourceType.GPU, 80, 4, true);
 
-        assertThatThrownBy(() ->
-                resourceService.addResource(organization, request))
+        assertThatThrownBy(() -> resourceService.addResource(organization, request))
                 .isInstanceOf(InvalidRequestException.class)
                 .hasMessageContaining("cores");
         verify(resourceRepository, never()).save(any());
@@ -157,16 +154,15 @@ class ResourceServiceTest {
         when(jobDispatcher.lockAndCheckResourceInUse(ORG_ID, 5L))
                 .thenReturn(true);
 
-        assertThatThrownBy(() ->
-                resourceService.updateResource(
-                        organization, 5L, new UpdateResourceRequest(false)))
+        assertThatThrownBy(() -> resourceService.updateResource(
+                organization, 5L, new UpdateResourceRequest(false)))
                 .isInstanceOf(ConflictException.class)
                 .hasMessageContaining("in use");
         assertThat(resource.isOnline()).isTrue();
     }
 
     @Test
-    void updateResourceDoesNotCallJobDispatcherWhenSettingOnline() {
+    void updateResourceDoesNotCheckDispatcherWhenSettingOnline() {
         Resource resource = withId(
                 new Resource(ORG_ID, ResourceType.GPU, 80, null, true), 5L);
         when(resourceRepository.findByIdAndOrganizationId(5L, ORG_ID))
@@ -184,7 +180,7 @@ class ResourceServiceTest {
     void listResourcesReportsStatusOfEachResource() {
         givenResources(cpu(1L, 32, 8, true), gpu(2L, 80, true),
                 gpu(3L, 80, false));
-        givenRunning(runningJob(ResourceType.GPU, 1), new Object[] {2L, 9L});
+        givenRunning(runningJob(ResourceType.GPU, 1), new Object[] { 2L, 9L });
 
         ResourceListResponse response = resourceService.listResources(
                 organization, noFilter());
@@ -228,8 +224,7 @@ class ResourceServiceTest {
         givenResources(cpu(1L, 32, 8, true));
         ResourceFilter filter = new ResourceFilter(99L, null, null, null);
 
-        assertThatThrownBy(() ->
-                resourceService.listResources(organization, filter))
+        assertThatThrownBy(() -> resourceService.listResources(organization, filter))
                 .isInstanceOf(NotFoundException.class)
                 .hasMessageContaining("99");
     }
@@ -266,12 +261,10 @@ class ResourceServiceTest {
         ResourceFilter memory = new ResourceFilter(null, null, 0, null);
         ResourceFilter cores = new ResourceFilter(null, null, null, -1);
 
-        assertThatThrownBy(() ->
-                resourceService.listResources(organization, memory))
+        assertThatThrownBy(() -> resourceService.listResources(organization, memory))
                 .isInstanceOf(InvalidRequestException.class)
                 .hasMessageContaining("minMemoryGb");
-        assertThatThrownBy(() ->
-                resourceService.listResources(organization, cores))
+        assertThatThrownBy(() -> resourceService.listResources(organization, cores))
                 .isInstanceOf(InvalidRequestException.class)
                 .hasMessageContaining("minCores");
         verify(jobDispatcher, never()).dispatch(ORG_ID);
@@ -285,7 +278,7 @@ class ResourceServiceTest {
                 gpu(3L, 80, true), gpu(4L, 80, true), gpu(5L, 80, true),
                 gpu(6L, 80, true));
         givenRunning(runningJob(ResourceType.GPU, 2),
-                new Object[] {3L, 9L}, new Object[] {4L, 9L});
+                new Object[] { 3L, 9L }, new Object[] { 4L, 9L });
 
         ResourceListResponse response = resourceService.listResources(
                 organization, noFilter());
@@ -305,6 +298,105 @@ class ResourceServiceTest {
                 new ResourceFilter(null, ResourceType.CPU, null, null));
 
         assertThat(response.summary().gpu().freeResources()).isEqualTo(1);
+    }
+
+    // BEGIN AI-generated (Claude Code, Claude Opus 5.5)
+    @Test
+    void listResourcesAcceptsSmallestPositiveMinimums() {
+        givenResources(cpu(1L, 32, 1, true), gpu(2L, 80, true));
+        givenRunning();
+
+        ResourceListResponse response = resourceService.listResources(
+                organization, new ResourceFilter(null, null, 1, 1));
+
+        // A core filter leaves out every GPU.
+        assertThat(response.resources()).extracting(ResourceStatusEntry::id)
+                .containsExactly(1L);
+    }
+
+    @Test
+    void listResourcesKeepsResourceExactlyAtTheMinimums() {
+        givenResources(cpu(1L, 32, 8, true), cpu(2L, 31, 8, true),
+                cpu(3L, 32, 7, true));
+        givenRunning();
+
+        ResourceListResponse response = resourceService.listResources(
+                organization, new ResourceFilter(null, null, 32, 8));
+
+        assertThat(response.resources()).extracting(ResourceStatusEntry::id)
+                .containsExactly(1L);
+    }
+
+    @Test
+    void listResourcesRejectsNegativeMemoryAndZeroCores() {
+        ResourceFilter memory = new ResourceFilter(null, null, -1, null);
+        ResourceFilter cores = new ResourceFilter(null, null, null, 0);
+
+        assertThatThrownBy(() -> resourceService.listResources(organization, memory))
+                .isInstanceOf(InvalidRequestException.class)
+                .hasMessageContaining("minMemoryGb");
+        assertThatThrownBy(() -> resourceService.listResources(organization, cores))
+                .isInstanceOf(InvalidRequestException.class)
+                .hasMessageContaining("minCores");
+    }
+    // END AI-generated
+
+    // BEGIN AI-generated (Claude, Claude Opus 5.5), reviewed by Rob
+    @Test
+    void deleteResourceDeletesFreeResource() {
+        Resource resource = withId(
+                new Resource(ORG_ID, ResourceType.GPU, 80, null, true), 5L);
+        when(resourceRepository.findByIdAndOrganizationId(5L, ORG_ID))
+                .thenReturn(Optional.of(resource));
+        when(jobDispatcher.lockAndCheckResourceInUse(ORG_ID, 5L))
+                .thenReturn(false);
+
+        DeleteResourceResponse response = resourceService.deleteResource(organization, 5L);
+
+        assertThat(response.deletedResourceId()).isEqualTo(5L);
+        verify(resourceRepository).delete(resource);
+    }
+
+    @Test
+    void deleteResourceRejectsResourceInUse() {
+        Resource resource = withId(
+                new Resource(ORG_ID, ResourceType.GPU, 80, null, true), 5L);
+        when(resourceRepository.findByIdAndOrganizationId(5L, ORG_ID))
+                .thenReturn(Optional.of(resource));
+        when(jobDispatcher.lockAndCheckResourceInUse(ORG_ID, 5L))
+                .thenReturn(true);
+
+        assertThatThrownBy(() -> resourceService.deleteResource(organization, 5L))
+                .isInstanceOf(ConflictException.class)
+                .hasMessageContaining("5");
+        verify(resourceRepository, never()).delete(any(Resource.class));
+    }
+
+    @Test
+    void deleteResourceRejectsUnknownOrForeignResource() {
+        when(resourceRepository.findByIdAndOrganizationId(99L, ORG_ID))
+                .thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> resourceService.deleteResource(organization, 99L))
+                .isInstanceOf(NotFoundException.class)
+                .hasMessageContaining("99");
+        verify(resourceRepository, never()).delete(any(Resource.class));
+    }
+
+    @Test
+    void deleteResourceLocksBeforeLookingUpTheResource() {
+        Resource resource = withId(
+                new Resource(ORG_ID, ResourceType.GPU, 80, null, true), 5L);
+        when(resourceRepository.findByIdAndOrganizationId(5L, ORG_ID))
+                .thenReturn(Optional.of(resource));
+
+        resourceService.deleteResource(organization, 5L);
+
+        InOrder order = inOrder(jobDispatcher, resourceRepository);
+        order.verify(jobDispatcher).lockAndCheckResourceInUse(ORG_ID, 5L);
+        order.verify(resourceRepository)
+                .findByIdAndOrganizationId(5L, ORG_ID);
+        order.verify(resourceRepository).delete(resource);
     }
 
     private void givenResources(final Resource... resources) {
@@ -354,68 +446,7 @@ class ResourceServiceTest {
         return withId(new Resource(ORG_ID, ResourceType.GPU, memoryGb,
                 null, online), id);
     }
-    // END AI-generated
 
-    // BEGIN AI-generated (Claude, Claude Opus 5.5), reviewed by Rob
-    @Test
-    void deleteResourceDeletesFreeResource() {
-        Resource resource = withId(
-                new Resource(ORG_ID, ResourceType.GPU, 80, null, true), 5L);
-        when(resourceRepository.findByIdAndOrganizationId(5L, ORG_ID))
-                .thenReturn(Optional.of(resource));
-        when(jobDispatcher.lockAndCheckResourceInUse(ORG_ID, 5L))
-                .thenReturn(false);
-
-        DeleteResourceResponse response =
-                resourceService.deleteResource(organization, 5L);
-
-        assertThat(response.deletedResourceId()).isEqualTo(5L);
-        verify(resourceRepository).delete(resource);
-    }
-
-    @Test
-    void deleteResourceRejectsResourceInUse() {
-        Resource resource = withId(
-                new Resource(ORG_ID, ResourceType.GPU, 80, null, true), 5L);
-        when(resourceRepository.findByIdAndOrganizationId(5L, ORG_ID))
-                .thenReturn(Optional.of(resource));
-        when(jobDispatcher.lockAndCheckResourceInUse(ORG_ID, 5L))
-                .thenReturn(true);
-
-        assertThatThrownBy(() ->
-                resourceService.deleteResource(organization, 5L))
-                .isInstanceOf(ConflictException.class)
-                .hasMessageContaining("5");
-        verify(resourceRepository, never()).delete(any(Resource.class));
-    }
-
-    @Test
-    void deleteResourceRejectsUnknownOrForeignResource() {
-        when(resourceRepository.findByIdAndOrganizationId(99L, ORG_ID))
-                .thenReturn(Optional.empty());
-
-        assertThatThrownBy(() ->
-                resourceService.deleteResource(organization, 99L))
-                .isInstanceOf(NotFoundException.class)
-                .hasMessageContaining("99");
-        verify(resourceRepository, never()).delete(any(Resource.class));
-    }
-
-    @Test
-    void deleteResourceLocksBeforeLookingUpTheResource() {
-        Resource resource = withId(
-                new Resource(ORG_ID, ResourceType.GPU, 80, null, true), 5L);
-        when(resourceRepository.findByIdAndOrganizationId(5L, ORG_ID))
-                .thenReturn(Optional.of(resource));
-
-        resourceService.deleteResource(organization, 5L);
-
-        InOrder order = inOrder(jobDispatcher, resourceRepository);
-        order.verify(jobDispatcher).lockAndCheckResourceInUse(ORG_ID, 5L);
-        order.verify(resourceRepository)
-                .findByIdAndOrganizationId(5L, ORG_ID);
-        order.verify(resourceRepository).delete(resource);
-    }
     // END AI-generated
 
     private static Resource withId(final Resource resource, final long id) {

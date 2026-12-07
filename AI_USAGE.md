@@ -49,8 +49,9 @@ we edited it by hand afterwards.
 | Claude Code | Pranati Modumudi | 638 | 259,477 | 797,757 | 33,310,340 | 34,368,212 |
 | Claude Code | Mahsa Mohajeri | 348 | 167,721 | 997,933 | 17,621,247 | 18,787,249 |
 | Claude (claude.ai app) | Rob Stott | 294 | 146,370 | 1,501,934 | 39,096,729 | 40,745,327 |
-| Claude Code | Nicholas Keung | 232 | 82,793 | 450,667 | 6,711,525 | 7,245,217 |
-| **All** | | **1,512** | **656,361** | **3,748,291** | **96,739,841** | **101,146,005** |
+| Claude Code | Nicholas Keung | 394 | 150,227 | 1,194,101 | 17,517,996 | 18,862,718 |
+| **All** | | **1,674** | **723,795** | **4,491,725** | **107,546,312** | **112,763,506** |
+
 
 ### How to get your token counts
 
@@ -567,7 +568,7 @@ session log.)
 **What the AI did:**
 - Reviewed necessary project dependencies and required Postgres version
 - Set checks to ensure hidden environment variables
-**Files generated / modified by AI:** <paths, and whether whole file or part>
+**Files generated / modified by AI:**
 - `scripts/setup-db.sh`: new, whole file
 **How we used/checked the output:** Verified script matches expectations. Deleted original database 
 and re-ran to double check results.
@@ -594,7 +595,7 @@ on Postman
 - Confirmed concurrency bug and verified patch
 - Noted an incorrect exception thrown for missing resource (InvalidRequestException rather than NotFoundException)
 - Wrote tests of the job queue logic at the API level
-**Files generated / modified by AI:** <paths, and whether whole file or part>
+**Files generated / modified by AI:**
 - `src/test/java/com/resourceallocator/controller/ResourceAndJobQueueApiTest.java`: three test methods
 **How we used/checked the output:** Reviewed each generated test, checked for missed equivalence classes, 
 and ran `./mvnw verify` with successfully passed tests
@@ -645,3 +646,20 @@ deleting it).
 they run in CI on the PR.
 **Tokens (estimate):** ~40,000 / ~10,000 / 0 / 0 / **~50,000**
 (the claude.ai app doesn't report tokens; estimated as characters ÷ 4)
+
+### 2026-12-01 to 2026-12-06 — Nicholas Keung — Claude Code / Claude Opus 5.5
+**Session ID:** 2e7c53d4-7821-498b-899a-4686e5aed0d8
+**Purpose:** Expand the unit and API tests across equivalence partitions and boundaries, and document what each test covers.
+**Requests (summary):**
+- Audit the API and unit tests for missing equivalence partitions and boundaries, identify any gaps
+- Document the partitions and the tests that cover them
+**What the AI did:**
+- Wrote the unit, API and integration test docs, along with links to them in the README file
+- Listed missing partitions and boundaries to address
+- Wrote unit tests across multiple different services
+- Caught and identified mistakes in existing API tests
+**Files generated / modified by AI:**
+- Whole file, later edited by us: `docs/INTEGRATION_TESTS.md`, `docs/API_TESTS.md`, `docs/UNIT_TESTS.md`
+- Part (new tests): `ApiExceptionHandlerTest`, `ClientServiceTest`, `ResourceServiceTest`, `JobServiceTest`, `JobQueueServiceTest`, `JobDispatcherTest`
+**How we used/checked the output:** Worked in small steps and reviewed the changes. Chose which suggested API tests to add and wrote those ourselves, along with the `ApiKeyAuthInterceptor` and `ApiKeyHasher` tests and most of the `ApiExceptionHandler` tests. Edited the generated docs. The API tests and unit tests passed after the gaps were addressed. All 229 tests passed.
+**Tokens:** 162 / 67434 / 743434 / 10806471 / 11617501
