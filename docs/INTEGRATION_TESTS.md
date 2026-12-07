@@ -1,7 +1,7 @@
 # Integration Tests
 
 This page explains what each integration test integrates with and what it
-checks. The 20 tests are in four `*IT` classes in
+checks. The 21 tests are in four `*IT` classes in
 `src/test/java/com/resourceallocator/integration/`. For tests of single
 classes and endpoints, see [UNIT_TESTS.md](UNIT_TESTS.md) and
 [API_TESTS.md](API_TESTS.md).
@@ -13,7 +13,7 @@ classes and endpoints, see [UNIT_TESTS.md](UNIT_TESTS.md) and
 | Test class | Kind | Focus | Tests |
 |---|---|---|---|
 | `ClientIsolationIT` | Internal | Registration, API keys and keeping clients' data apart | 5 |
-| `JobLifecycleIT` | Internal | Resources, jobs and dispatching, from submission to deletion | 7 |
+| `JobLifecycleIT` | Internal | Resources, jobs, usage limits and dispatching, from submission to deletion | 8 |
 | `ConcurrencyIT` | Internal and external | Parallel requests and PostgreSQL's locks and unique constraint | 4 |
 | `PostgresSchemaIT` | External | Flyway migrations, constraints and cascading deletes | 4 |
 
@@ -63,6 +63,7 @@ All four classes extend `PostgresIntegrationTest`, which provides:
 | `bringingResourceBackOnlineDispatchesWaitingJob` | `ResourceService`, `JobService`, `JobDispatcher` | A waiting job starts once its GPU is back online and the job is next read |
 | `queuedJobIsDeletedEvenWhenItCouldNowStart` | `JobService`, `JobDispatcher`, `ResourceService` | Deleting a queued job doesn't start it first, and the free GPU stays available |
 | `runningJobCannotBeDeletedUntilItsLeaseEnds` | `JobService`, `JobDispatcher` | Deleting a running job gets 409. After its lease ends, the job is deleted |
+| `changedLimitsApplyToQueuedJobsButNeverStopRunningOnes` | `ClientService`, `JobService`, `JobDispatcher`, `JobQueueService`, `JobRepository` | Raising the GPU limit through `PATCH /clients/me` starts a waiting job in the same request. A limit below a queued job's request gets 409 and the stored limit is unchanged. Lowering the limit keeps running jobs running, and the next job waits with `EXCEEDS_USAGE_LIMIT` |
 
 ## ConcurrencyIT (internal and external)
 
@@ -88,9 +89,10 @@ test releases its requests at the same moment from separate threads.
 
 ## Not covered by integration tests
 
-- **Changing limits.** No test calls `PATCH /clients/me`, so its queued-job
-  query and its locking against simultaneous job submissions are never run
-  on PostgreSQL. The API tests cover the endpoint on H2.
+- **Changing limits at the same time as job submissions.**
+  `PATCH /clients/me` and `POST /jobs` both lock the organization's row, but
+  no test sends them in parallel on PostgreSQL. Which request wins changes
+  how many jobs start, so there is no single expected outcome to check.
 - **The background scheduler.** It is effectively turned off here, so
   `JobDispatchScheduler` calling the real `JobDispatcher` is untested. Its
   unit tests use mocks.
