@@ -671,3 +671,23 @@ they run in CI on the PR.
 - Part (new tests): `ApiExceptionHandlerTest`, `ClientServiceTest`, `ResourceServiceTest`, `JobServiceTest`, `JobQueueServiceTest`, `JobDispatcherTest`
 **How we used/checked the output:** Worked in small steps and reviewed the changes. Chose which suggested API tests to add and wrote those ourselves, along with the `ApiKeyAuthInterceptor` and `ApiKeyHasher` tests and most of the `ApiExceptionHandler` tests. Edited the generated docs. The API tests and unit tests passed after the gaps were addressed. All 229 tests passed.
 **Tokens:** 162 / 67434 / 743434 / 10806471 / 11617501
+
+### 2026-12-07 — Pranati Modumudi — Claude Code / Claude Opus 5.5
+**Session ID:** aa53fed2-3d95-4232-8f41-856c8a24b81c
+**Purpose:** Check the repo against the second-iteration rubric, review PR #49, document test reuse, and update the README's deviations.
+**Requests (summary):**
+- Compare main and the other branches against the rubric and list what is left
+- Help review PR #49 (equivalence-partition tests and docs)
+- Document how the class and integration tests reuse the unit and API tests
+- Update the README's Deviations from the Proposal for the GCP deployment
+**What the AI did:**
+- Listed the remaining rubric gaps (unmerged PRs, missing CI reports, stale reports, no second-iteration tag, token totals)
+- Cross-checked every test named in PR #49's docs against the test code, and drafted review comments (broken links after moving `DEPLOY.md`, token totals, a merged AI-marker block)
+- Merged PR #49 and PR #50 into this branch and resolved the README conflict
+- Wrote `docs/TEST_REUSE.md`, mapping each class test and integration test to the unit or API tests it was built from
+**Files generated / modified by AI:**
+- `docs/TEST_REUSE.md`: new, whole file
+- `README.md` (part): Deviations from the Proposal, test reuse bullet, merge conflict
+- `docs/INTEGRATION_TESTS.md` (part): link to `TEST_REUSE.md`
+**How we used/checked the output:** Checked that every test named in `TEST_REUSE.md` exists, and read the tests behind the pairings that weren't obvious from their names.
+**Tokens:** 82 / 30,515 / 97,345 / 3,058,756 / **3,186,698** (from `./scripts/ai-token-usage.sh aa53fed2-3d95-4232-8f41-856c8a24b81c`; the session continued slightly after this count)
