@@ -94,12 +94,13 @@ Both run in `./mvnw verify`, so CI fails on any new finding.
 Tests for the fixes: `RequestParamsTest`, `ResponseListCopyTest`, and a cause check in `ClientServiceTest.createClientTurnsUniqueViolationIntoConflict`.
 
 ### Committed Reports
-Reports from the last `./mvnw clean verify` are committed in `reports/`:
-- `reports/jacoco/index.html`: coverage report (open in a browser). Branch coverage: 94.1% (190 of 202 branches).
+Reports from the last `./mvnw clean verify` are committed in `reports/`. The current ones come from the CI run saved in `reports/ci/2026-12-08-main-5a576f5/`:
+- `reports/jacoco/index.html`: coverage report (open in a browser). Branch coverage: 97.5% (197 of 202 branches).
 - `reports/checkstyle-result.xml`: Checkstyle report. No `<error>` entries means clean.
 - `reports/pmd.xml`: PMD report. No `<violation>` entries means clean.
 - `reports/spotbugs.xml`: SpotBugs report. No `<BugInstance>` entries means clean.
 - `reports/static-analysis/`: before/after bug-finder reports (see [Static Analysis](#static-analysis)).
+- `reports/ci/`: saved CI runs (summary and full log); see [reports/ci/README.md](reports/ci/README.md).
 
 To refresh them after `./mvnw clean verify`:
 ```
