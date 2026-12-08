@@ -229,6 +229,10 @@ class JobDispatcherTest {
         assertThat(expired.getStatus()).isEqualTo(JobStatus.DONE);
     }
 
+    // End AI-generated
+
+    // BEGIN AI-generated (Claude, Claude Opus 5.5)
+
     @Test
     void lockAndFinishExpiredLeasesFinishesLeasesButStartsNothing() {
         Job expired = running(1L, gpuJob(1, 40),
@@ -247,6 +251,10 @@ class JobDispatcherTest {
         verify(resourceRepository, never())
                 .findByOrganizationIdAndOnlineTrue(anyLong());
     }
+
+    // END AI-generated
+
+    // BEGIN AI-generated (Claude Code, Claude Opus 5.5)
     
     @Test
     void lockAndFinishExpiredLeasesKeepsUnexpiredLeasesRunning() {
@@ -296,6 +304,7 @@ class JobDispatcherTest {
 
         assertThat(job.getStatus()).isEqualTo(JobStatus.RUNNING);
     }
+    
     // END AI-generated
 
     private void givenRunning(final Job... jobs) {

@@ -42,15 +42,15 @@ we edited it by hand afterwards.
 
 ## Token totals
 
-**Grand total, all tools, all members: 100,074,245 tokens** (as of 2026-11-30)
+**Grand total, all tools, all members: 127,863,695 tokens** (as of 2026-12-07)
 
 | Tool | Member | Input | Output | Cache write | Cache read | Total |
 |---|---|---:|---:|---:|---:|---:|
 | Claude Code | Pranati Modumudi | 638 | 259,477 | 797,757 | 33,310,340 | 34,368,212 |
-| Claude Code | Mahsa Mohajeri | 348 | 167,721 | 997,933 | 17,621,247 | 18,787,249 |
+| Claude Code | Mahsa Mohajeri | 602 | 249,193 | 1,884,481 | 31,753,162 | 33,887,438 |
 | Claude (claude.ai app) | Rob Stott | 294 | 146,370 | 1,501,934 | 39,096,729 | 40,745,327 |
 | Claude Code | Nicholas Keung | 394 | 150,227 | 1,194,101 | 17,517,996 | 18,862,718 |
-| **All** | | **1,674** | **723,795** | **4,491,725** | **107,546,312** | **112,763,506** |
+| **All** | | **1,928** | **805,267** | **5,378,273** | **121,678,227** | **127,863,695** |
 
 
 ### How to get your token counts
@@ -389,8 +389,8 @@ cache read / **8,500,851 total**
 - `README.md`: Static Analysis section, tool and report updates
 - `reports/`: refreshed reports, `reports/static-analysis/` before/after
 
-**Tokens:** 118 input / 38,721 output / 155,361 cache write / 4,149,714
-cache read / **4,343,914 total** (as of this commit)
+**Tokens:** 148 / 49,051 / 304,208 / 5,528,538 / **5,881,945** (final, whole
+session, 2026-11-27 to 2026-11-29)
 
 ### 2026-10-19 — Mahsa Mohajeri — Claude Code / Claude Opus 5.5
 **Session ID:** `c4a5740c-c79d-434b-908c-751f243c929c`
@@ -447,8 +447,8 @@ delete job (#5).
 classes. Opened PR #20, which CI passed and 2D-Cone reviewed and approved
 before I merged it. The review's documentation suggestions went into PR #21.
 After the 404 change, `./mvnw verify` passes with 105/105 tests.
-**Tokens:** 138 / 82,749 / 584,120 / 9,875,158 / **10,542,165** (whole
-session, 2026-10-19 to 2026-10-26, measured near the end. The session was
+**Tokens:** 180 / 101,577 / 1,099,948 / 14,757,875 / **15,959,580** (final, whole
+session, 2026-10-19 to 2026-10-28. The session was
 started from the parent folder `~/Projects/dream-team`, so
 `./scripts/ai-token-usage.sh` doesn't find it; these counts use the
 script's formula on that folder's session log.)
@@ -563,11 +563,47 @@ Her original endpoints (#7, #8, #10, commit `48da62c`) carry no AI markers.
 **How we used/checked the output:** Ran `./mvnw clean verify` locally:
 152/152 tests pass (18 new integration tests), 0 Checkstyle and PMD
 violations.
-**Tokens:** 92 / 46,251 / 258,452 / 3,596,375 / **3,901,170** (measured
-2026-11-23 near the end of the session. The session was started from the
+**Tokens:** 104 / 50,241 / 262,144 / 4,325,855 / **4,638,344** (final, whole
+session, 2026-11-07 to 2026-11-23. The session was started from the
 parent folder `~/Projects/dream-team`, so `./scripts/ai-token-usage.sh`
 doesn't find it; these counts use the script's formula on that folder's
 session log.)
+
+### 2026-12-06 to 2026-12-07 — Mahsa Mohajeri — Claude Code / Claude Opus 5.5
+**Session ID:** `9f342ae1-060b-4b5c-8209-b9d1a30b3f6c`
+**Purpose:** Review the last PRs, check what remains, and close the
+integration-test gap on `PATCH /clients/me`.
+
+**Requests (summary):**
+- Review Leila's PR #48 and Pranati's PR #50, and suggest review comments.
+- Check the open issues and branches against `main` and say what remains.
+- Check `docs/INTEGRATION_TESTS.md` on Nick's PR #49 and add what's missing.
+- Bring my token counts up to date.
+
+**What the AI did:**
+- Reviewed #48 and #50 and ran `./mvnw verify` on each (with #50 merged
+  into `main`: 204 tests pass). Found that PR #44 had been merged into
+  `client-usage-limits` after that branch was already merged, so the class
+  tests never reached `main` (fixed by Pranati's #50).
+- Added the integration test
+  `JobLifecycleIT.changedLimitsApplyToQueuedJobsButNeverStopRunningOnes`
+  and updated `docs/INTEGRATION_TESTS.md`.
+- Updated my token counts: final numbers for my earlier sessions, plus
+  this entry.
+
+**Files generated / modified by AI (as marked in the code):**
+- `src/test/java/com/resourceallocator/integration/JobLifecycleIT.java`: new test and helper (part)
+- `docs/INTEGRATION_TESTS.md`: new test, narrowed "Not covered" note (part)
+- `AI_USAGE.md`: my entries, my totals row, the table total
+
+**How we used/checked the output:** I read the review findings and the
+test before using them. To check the new test can fail, the AI removed the
+dispatch from `ClientService.updateLimits`: the test failed ("expected
+RUNNING but was QUEUED"), then passed once the code was restored.
+`./mvnw verify` passes: 183 tests, no Checkstyle, PMD or SpotBugs findings.
+**Tokens:** 170 / 48,324 / 218,181 / 7,140,894 / **7,407,569** (as of this commit. Logged in
+`~/.claude-work/projects/` under the parent folder, so
+`./scripts/ai-token-usage.sh` doesn't find it.)
 
 ### 2026-10-17 — Nicholas Keung — Claude Code / Claude Opus 5.5
 **Purpose:** Generate database setup script for reproducibility
@@ -670,7 +706,7 @@ they run in CI on the PR.
 - Whole file, later edited by us: `docs/INTEGRATION_TESTS.md`, `docs/API_TESTS.md`, `docs/UNIT_TESTS.md`
 - Part (new tests): `ApiExceptionHandlerTest`, `ClientServiceTest`, `ResourceServiceTest`, `JobServiceTest`, `JobQueueServiceTest`, `JobDispatcherTest`
 **How we used/checked the output:** Worked in small steps and reviewed the changes. Chose which suggested API tests to add and wrote those ourselves, along with the `ApiKeyAuthInterceptor` and `ApiKeyHasher` tests and most of the `ApiExceptionHandler` tests. Edited the generated docs. The API tests and unit tests passed after the gaps were addressed. All 229 tests passed.
-**Tokens:** 162 / 67434 / 743434 / 10806471 / 11617501
+**Tokens:** 162 / 67,434 / 743,434 / 10,806,471 / 11,617,501
 
 ### 2026-12-07 — Pranati Modumudi — Claude Code / Claude Opus 5.5
 **Session ID:** aa53fed2-3d95-4232-8f41-856c8a24b81c
@@ -683,7 +719,7 @@ they run in CI on the PR.
 **What the AI did:**
 - Listed the remaining rubric gaps (unmerged PRs, missing CI reports, stale reports, no second-iteration tag, token totals)
 - Cross-checked every test named in PR #49's docs against the test code, and drafted review comments (broken links after moving `DEPLOY.md`, token totals, a merged AI-marker block)
-- Merged PR #49 and PR #50 into this branch and resolved the README conflict
+- Merged PR #49 and PR #50 into this branch and resolved the README and AI_USAGE.md conflicts
 - Wrote `docs/TEST_REUSE.md`, mapping each class test and integration test to the unit or API tests it was built from
 **Files generated / modified by AI:**
 - `docs/TEST_REUSE.md`: new, whole file

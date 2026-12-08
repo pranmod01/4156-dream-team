@@ -96,6 +96,7 @@ integration test integrates with, see [INTEGRATION_TESTS.md](INTEGRATION_TESTS.m
 | `bringingResourceBackOnlineDispatchesWaitingJob` | `ResourceApiTest.updateResourceCanBringOfflineResourceOnline`, `JobQueueApiTest.jobQueueStartsJobThatCanRunBeforeListingIt` | Combined into one sequence |
 | `queuedJobIsDeletedEvenWhenItCouldNowStart` | `JobApiTest.deleteQueuedJobThatCouldNowStartDeletesIt` | Runs on PostgreSQL |
 | `runningJobCannotBeDeletedUntilItsLeaseEnds` | `JobApiTest.deleteRunningJobIsConflict`, `JobApiTest.deleteJobWithExpiredLeaseDeletesIt` | Runs on PostgreSQL |
+| `changedLimitsApplyToQueuedJobsButNeverStopRunningOnes` | `ClientApiTest.raisingLimitStartsWaitingJobsAtOnce`, `ClientApiTest.updateLimitsRejectsLimitBelowAQueuedJob`, `ClientApiTest.loweringLimitKeepsRunningJobsAndHoldsNewOnes` | Combined into one sequence, with the job statuses and the stored limit read straight from PostgreSQL |
 
 ### ConcurrencyIT
 
