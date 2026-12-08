@@ -58,6 +58,7 @@ Tests use JUnit 5 and run through Maven Surefire with `./mvnw test`.
     - *External integration with PostgreSQL* (`PostgresSchemaIT`): the Flyway migrations apply on PostgreSQL, the schema's check and foreign-key constraints are enforced, and the V2 cascade removes a deleted resource's job assignments.
     - *Internal integration, end to end* (`JobLifecycleIT`, `ClientIsolationIT`): a client registers, adds resources and runs jobs through the HTTP API, and each endpoint sees the others' effects (job placement and queueing, blocked reasons, usage limits, resources taken offline, and jobs starting when leases end). The API key issued by `POST /clients` works on every endpoint, only for its own organization.
     - *Concurrency* (`ConcurrencyIT`): parallel requests rely on PostgreSQL row locks, which H2 does not reproduce. Parallel job submissions never double-book a resource or exceed the usage limit, taking a GPU offline while a job is submitted never leaves the job on an offline GPU, and parallel registrations of one name create one organization.
+- **Test reuse:** the class tests re-run unit-test scenarios with the real repositories and dispatcher in place of the mocks, and the integration tests re-run API-test scenarios on PostgreSQL and real HTTP in place of H2 and MockMvc. [TEST_REUSE.md](docs/TEST_REUSE.md) maps each class and integration test to the unit or API tests it was built from.
 
 ### Style Checkers
 - **Checkstyle 12.3.1**, configured by `checkstyle.xml`. It is Checkstyle's Sun ruleset (`sun_checks.xml`) with these changes:
@@ -93,12 +94,13 @@ Both run in `./mvnw verify`, so CI fails on any new finding.
 Tests for the fixes: `RequestParamsTest`, `ResponseListCopyTest`, and a cause check in `ClientServiceTest.createClientTurnsUniqueViolationIntoConflict`.
 
 ### Committed Reports
-Reports from the last `./mvnw clean verify` are committed in `reports/`:
-- `reports/jacoco/index.html`: coverage report (open in a browser). Branch coverage: 94.1% (190 of 202 branches).
+Reports from the last `./mvnw clean verify` are committed in `reports/`. The current ones come from the CI run saved in `reports/ci/2026-12-08-main-5a576f5/`:
+- `reports/jacoco/index.html`: coverage report (open in a browser). Branch coverage: 97.5% (197 of 202 branches).
 - `reports/checkstyle-result.xml`: Checkstyle report. No `<error>` entries means clean.
 - `reports/pmd.xml`: PMD report. No `<violation>` entries means clean.
 - `reports/spotbugs.xml`: SpotBugs report. No `<BugInstance>` entries means clean.
 - `reports/static-analysis/`: before/after bug-finder reports (see [Static Analysis](#static-analysis)).
+- `reports/ci/`: saved CI runs (summary and full log); see [reports/ci/README.md](reports/ci/README.md).
 
 To refresh them after `./mvnw clean verify`:
 ```
@@ -537,6 +539,12 @@ See [client/README.md](client/README.md) for every command, how the service tell
 ## Deviations from the Proposal
 - **Get Resource Status (`GET /resources`)** does not report current utilization, free time slots, or a `RESERVED` status, and does not take a time window. These depend on reservations of future time, which we did not build: a job either runs as soon as resources are free or waits in the queue. Everything else in the proposal is supported: filters by ID, type, and minimum specs; per-resource status and the job using it; and the organization's usage against its limits.
 - **Get Job Status (`GET /jobs/{jobId}`)** returns `404 Not Found` for an unknown job instead of the proposed `400 Bad Request`, to match Delete Job and Update Resource.
+- **Get Job Queue (`GET /jobs/queue`)** can also give the blocked reason `RESOURCES_IN_USE`, besides the two proposed cases (over the usage limit, no matching resource). It means matching resources exist but running jobs hold them all, so the client can tell "wait" apart from "this can never run as things stand".
+- **Add Job (`POST /jobs`)** accepts a request exactly at the usage limit. The proposal said a request must stay "below" the limit; we read the limit as the most an organization may use, so a request equal to it is allowed and only a larger one gets `400 Bad Request`.
+- **Delete Job (`DELETE /jobs/{jobId}`)** has no reservations to release for a queued job, since the service has no reservations (see Get Resource Status above). A queued or finished job is simply removed.
+- **Other organizations' jobs and resources:** the proposal listed a separate "not authorized" error for Delete Job and Delete Resource. Instead, every endpoint that takes a job or resource ID answers `404 Not Found` when the ID belongs to another organization, the same as for an ID that does not exist. Each organization only ever sees its own data, and a client cannot use the difference between "forbidden" and "not found" to learn which IDs other organizations have.
 - **Update Resource (`PATCH /resources/{resourceId}`)** returns `404 Not Found` for an unknown resource instead of the proposed `400 Bad Request`, to match Delete Job and the usual meaning of the status codes. It also returns `409 Conflict` when taking a resource offline while a running job holds it, which the proposal did not cover, so that a running job never loses its resource.
 - **Delete Resource (`DELETE /resources/{resourceId}`)** refuses only resources held by a running job. The proposal also protected resources "reserved for a future job", but there are no reservations, so that case can't occur.
-- **Testing and tooling:** as proposed, integration tests use Testcontainers with PostgreSQL in Docker. The unit and API tests use an in-memory H2 database instead, so `./mvnw test` needs neither Docker nor a running database. There is no Dockerfile yet; the app is run with `./mvnw spring-boot:run` against a local PostgreSQL.
+- **Added endpoint, Update Client Limits (`PATCH /clients/me`):** not in the proposal, where limits could only be set when the organization registered. Without it, an organization whose needs changed would have to register again, getting a new API key and losing access to its existing resources and jobs. Running jobs are never stopped by a lower limit, and a limit below what a queued job requests is refused with `409 Conflict`; see [PATCH /clients/me](#patch-clientsme).
+- **Testing and tooling:** as proposed, integration tests use Testcontainers with PostgreSQL in Docker. The unit and API tests use an in-memory H2 database instead, so `./mvnw test` needs neither Docker nor a running database.
+- **Deployment:** there is no Dockerfile. On GCP, Google Cloud's Buildpacks build the container image from the source (Java version pinned in `project.toml`), and it runs on Cloud Run against a Cloud SQL PostgreSQL database; see [Cloud Deployment on GCP](#cloud-deployment-on-gcp). Locally, the app runs with `./mvnw spring-boot:run` against a local PostgreSQL.

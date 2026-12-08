@@ -5,6 +5,8 @@ checks. The 21 tests are in four `*IT` classes in
 `src/test/java/com/resourceallocator/integration/`. For tests of single
 classes and endpoints, see [UNIT_TESTS.md](UNIT_TESTS.md) and
 [API_TESTS.md](API_TESTS.md).
+For which API and unit tests each integration test was built from, see
+[TEST_REUSE.md](TEST_REUSE.md).
 
 - **Internal**: classes inside the service working together.
 - **External**: the service working with something outside it. PostgreSQL

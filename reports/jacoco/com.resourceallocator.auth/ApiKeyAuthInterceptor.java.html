@@ -52,7 +52,7 @@ public class ApiKeyAuthInterceptor implements HandlerInterceptor {
     public boolean preHandle(final HttpServletRequest request,
             final HttpServletResponse response, final Object handler) {
 <span class="fc" id="L54">        String apiKey = request.getHeader(API_KEY_HEADER);</span>
-<span class="pc bpc" id="L55" title="1 of 4 branches missed.">        if (apiKey == null || apiKey.isBlank()) {</span>
+<span class="fc bfc" id="L55" title="All 4 branches covered.">        if (apiKey == null || apiKey.isBlank()) {</span>
 <span class="fc" id="L56">            throw new UnauthorizedException(</span>
                     &quot;Missing &quot; + API_KEY_HEADER + &quot; header.&quot;);
         }

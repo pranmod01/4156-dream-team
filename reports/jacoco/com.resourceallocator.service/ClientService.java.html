@@ -127,8 +127,8 @@ public class ClientService {
         // during authentication, which may be out of date.
 <span class="fc" id="L128">        Organization locked = organizationRepository</span>
 <span class="fc" id="L129">                .findByIdForUpdate(organization.getId())</span>
-<span class="pc" id="L130">                .orElseThrow(() -&gt; new NotFoundException(&quot;Organization &quot;</span>
-<span class="nc" id="L131">                        + organization.getId() + &quot; was not found.&quot;));</span>
+<span class="fc" id="L130">                .orElseThrow(() -&gt; new NotFoundException(&quot;Organization &quot;</span>
+<span class="fc" id="L131">                        + organization.getId() + &quot; was not found.&quot;));</span>
 <span class="fc bfc" id="L132" title="All 2 branches covered.">        int maxCpus = request.maxCpus() == null</span>
 <span class="fc" id="L133">                ? locked.getMaxCpus() : request.maxCpus();</span>
 <span class="fc bfc" id="L134" title="All 2 branches covered.">        int maxGpus = request.maxGpus() == null</span>

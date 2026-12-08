@@ -119,7 +119,7 @@ public class JobQueueService {
     }
 
     private static void validate(final JobQueueFilter filter) {
-<span class="pc bpc" id="L122" title="1 of 4 branches missed.">        if (filter.start() != null &amp;&amp; filter.end() != null</span>
+<span class="fc bfc" id="L122" title="All 4 branches covered.">        if (filter.start() != null &amp;&amp; filter.end() != null</span>
 <span class="fc bfc" id="L123" title="All 2 branches covered.">                &amp;&amp; filter.end().isBefore(filter.start())) {</span>
 <span class="fc" id="L124">            throw new InvalidRequestException(</span>
                     &quot;end must not be before start.&quot;);
@@ -206,7 +206,7 @@ public class JobQueueService {
     // overlaps the window. A missing bound leaves that side open.
     private static boolean overlapsWindow(final Job job, final Instant start,
             final Instant end) {
-<span class="pc bpc" id="L209" title="1 of 4 branches missed.">        if (start == null &amp;&amp; end == null) {</span>
+<span class="fc bfc" id="L209" title="All 4 branches covered.">        if (start == null &amp;&amp; end == null) {</span>
 <span class="fc" id="L210">            return true;</span>
         }
 <span class="fc" id="L212">        Instant startedAt = job.getStartedAt();</span>
@@ -214,11 +214,11 @@ public class JobQueueService {
 <span class="nc" id="L214">            return false;</span>
         }
 <span class="fc" id="L216">        Instant leaseEnd = job.getLeaseEnd();</span>
-<span class="pc bpc" id="L217" title="1 of 2 branches missed.">        boolean startsBeforeWindowEnds = end == null</span>
-<span class="pc bpc" id="L218" title="1 of 2 branches missed.">                || !startedAt.isAfter(end);</span>
-<span class="pc bpc" id="L219" title="2 of 4 branches missed.">        boolean endsAfterWindowStarts = start == null || leaseEnd == null</span>
+<span class="fc bfc" id="L217" title="All 2 branches covered.">        boolean startsBeforeWindowEnds = end == null</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">                || !startedAt.isAfter(end);</span>
+<span class="pc bpc" id="L219" title="1 of 4 branches missed.">        boolean endsAfterWindowStarts = start == null || leaseEnd == null</span>
 <span class="fc bfc" id="L220" title="All 2 branches covered.">                || !leaseEnd.isBefore(start);</span>
-<span class="pc bpc" id="L221" title="1 of 4 branches missed.">        return startsBeforeWindowEnds &amp;&amp; endsAfterWindowStarts;</span>
+<span class="fc bfc" id="L221" title="All 4 branches covered.">        return startsBeforeWindowEnds &amp;&amp; endsAfterWindowStarts;</span>
     }
 
     private static JobQueueEntry toEntry(final Job job,
