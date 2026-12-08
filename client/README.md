@@ -38,7 +38,7 @@ The client talks to `http://localhost:8080` unless told otherwise. To use anothe
 
 ## Connecting to the Service in the Cloud
 
-The service is deployed on Google Cloud Run (see [DEPLOY.md](../DEPLOY.md)) at:
+The service is deployed on Google Cloud Run (see [DEPLOY.md](../docs/DEPLOY.md)) at:
 
 ```
 https://resource-allocator-869898224303.us-east4.run.app

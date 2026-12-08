@@ -23,7 +23,7 @@ The deployed service will access a database hosted with Cloud SQL. The steps to 
 7. Under connections, leave **Public IP** checked. The socket connector will handle the connection to the database over public IP.
 
 ### Create the Database and User
-The steps below mirror the steps taken in [setup-db.sh](scripts/setup-db.sh). The database password will be stored in the project's secrets manager.
+The steps below mirror the steps taken in [setup-db.sh](../scripts/setup-db.sh). The database password will be stored in the project's secrets manager.
 
 1. On the GCP console, open the Cloud SQL instance that was just created.
 2. Under the Databases tab, create a database with the name `resource_allocator_db`.
@@ -52,9 +52,9 @@ We used Cloud Run and Buildpacks to build a container image and deploy it. The s
 1. Install the gcloud CLI (see https://docs.cloud.google.com/sdk/docs/install).
 2. Initialize the gcloud CLI (see https://docs.cloud.google.com/sdk/docs/initialize).
 3. Set the default project using  `gcloud config set project PROJECT_ID` in the terminal.
-4. The default port for this service is port 8080 in [application.yaml](src/main/resources/application.yaml). The Java version is pinned to 17 in [project.toml](project.toml).
-5. The socket factory dependency in [pom.xml](pom.xml) allows the service to connect to the database without an allowlist.
-6. The [.gcloudignore](.gcloudignore) will keep the specified files out of the upload.
+4. The default port for this service is port 8080 in [application.yaml](../src/main/resources/application.yaml). The Java version is pinned to 17 in [project.toml](../project.toml).
+5. The socket factory dependency in [pom.xml](../pom.xml) allows the service to connect to the database without an allowlist.
+6. The [.gcloudignore](../.gcloudignore) will keep the specified files out of the upload.
 7. Deploy the application with the following flags to set the initial environment variables. 
     - Future deployments will maintain these environment variables unless explicitly changed.
 

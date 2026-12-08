@@ -217,4 +217,58 @@ class JobLifecycleIT extends PostgresIntegrationTest {
                 null).status()).isEqualTo(404);
     }
     // END AI-generated
+
+    // BEGIN AI-generated (Claude Code, Claude Opus 5.5)
+    @Test
+    void changedLimitsApplyToQueuedJobsButNeverStopRunningOnes() {
+        Client client = createClient("acme", 0, 1);
+        addGpu(client.apiKey(), 80);
+        addGpu(client.apiKey(), 80);
+        long firstId = submitGpuJob(client.apiKey(), 1, 40)
+                .longAt("$.jobId");
+        ApiResponse second = submitGpuJob(client.apiKey(), 1, 40);
+        long secondId = second.longAt("$.jobId");
+        // A GPU is free, but the one-GPU limit is used up.
+        assertThat(second.stringAt("$.status")).isEqualTo("QUEUED");
+
+        // Raising the limit dispatches in the same request, so the
+        // waiting job starts on the free GPU straight away.
+        ApiResponse raised = call(HttpMethod.PATCH, "/clients/me",
+                client.apiKey(), "{\"maxGpus\": 2}");
+        assertThat(raised.status()).as(raised.body()).isEqualTo(200);
+        assertThat(raised.<Integer>at("$.maxGpus")).isEqualTo(2);
+        assertThat(jobStatus(secondId)).isEqualTo("RUNNING");
+
+        // A third job waits for a GPU. A limit below what it requests is
+        // refused, and the stored limits stay as they were.
+        long thirdId = submitGpuJob(client.apiKey(), 1, 40)
+                .longAt("$.jobId");
+        ApiResponse refused = call(HttpMethod.PATCH, "/clients/me",
+                client.apiKey(), "{\"maxGpus\": 0}");
+        assertThat(refused.status()).as(refused.body()).isEqualTo(409);
+        assertThat(jdbc.queryForObject(
+                "SELECT max_gpus FROM organization WHERE id = ?",
+                Integer.class, client.id())).isEqualTo(2);
+
+        // Lowering to one GPU is allowed. Both running jobs keep their
+        // GPUs, and the third job now waits on the limit.
+        ApiResponse lowered = call(HttpMethod.PATCH, "/clients/me",
+                client.apiKey(), "{\"maxGpus\": 1}");
+        assertThat(lowered.status()).as(lowered.body()).isEqualTo(200);
+        assertThat(jobStatus(firstId)).isEqualTo("RUNNING");
+        assertThat(jobStatus(secondId)).isEqualTo("RUNNING");
+        ApiResponse queue = call(HttpMethod.GET, "/jobs/queue?status=QUEUED",
+                client.apiKey(), null);
+        assertThat(queue.longAt("$.jobs[0].jobId")).isEqualTo(thirdId);
+        assertThat(queue.stringAt("$.jobs[0].blockedReason"))
+                .isEqualTo("EXCEEDS_USAGE_LIMIT");
+    }
+
+    // Reads the status from the database. GET /jobs/{jobId} would run the
+    // dispatcher itself, hiding whether the PATCH request had started a job.
+    private String jobStatus(final long jobId) {
+        return jdbc.queryForObject("SELECT job_status FROM job WHERE id = ?",
+                String.class, jobId);
+    }
+    // END AI-generated
 }
