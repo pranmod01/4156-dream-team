@@ -86,6 +86,7 @@ Add new sessions at the bottom. Copy the template:
 
 ### 2026-10-15 — Pranati Modumudi — Claude Code / Claude Opus 5.5
 **Session ID:** `3154a290-a93f-466a-8d40-f7803cfc0ef0`
+
 **Purpose:** Orient the AI on the codebase and proposal, set up AI usage
 tracking, and finish the project's build/tooling setup.
 
@@ -139,6 +140,7 @@ PMD passes, 1/1 tests pass, build succeeds.
 
 ### 2026-10-15 — Pranati Modumudi — Claude Code / Claude Opus 5.5
 **Session ID:** `f7093d4f-43d7-4447-8307-277e0247936d`
+
 **Purpose:** Implement the create client (#1) and get resources (#2)
 endpoints.
 
@@ -185,6 +187,7 @@ Ran `./mvnw verify`: 47/47 tests pass (13 new), 0 Checkstyle violations.
 
 ### 2026-10-26 — Pranati Modumudi — Claude Code / Claude Opus 5.5
 **Session ID:** `af5637d8-aeb4-48d3-bcbf-0afaab158dec`
+
 **Purpose:** Address PR review comments on the create client and list
 resources endpoints.
 
@@ -222,6 +225,7 @@ resources endpoints.
 
 ### 2026-10-26 — Pranati Modumudi — Claude Code / Claude Opus 5.5
 **Session ID:** `5c52e294-7473-4cde-ad13-ef2edb65b609`
+
 **Purpose:** Check the project against the grading rubric, fill the README
 and report gaps, and extend `GET /resources` to match the proposal's Get
 Resource Status endpoint (#29).
@@ -290,6 +294,7 @@ coverage.
 
 ### 2026-11-24 — Pranati Modumudi — Claude Code / Claude Opus 5.5
 **Session ID:** `3c793557-e48a-4173-aac0-30036a4c39ee`
+
 **Purpose:** Let registered clients change their usage limits without
 conflicting with dispatches that are running at the same time.
 
@@ -351,6 +356,7 @@ cache read / **8,500,851 total**
 
 ### 2026-11-27 — Mahsa Mohajeri — Claude Code / Claude Opus 5.5
 **Session ID:** `17496cea-b89c-4b5b-b05a-7d211b27d352`
+
 **Purpose:** Run a stricter static analysis bug finder on the service
 (issue #39), fix the real bugs it finds, and commit before/after reports.
 
@@ -398,6 +404,7 @@ session, 2026-11-27 to 2026-11-29)
 
 ### 2026-10-19 — Mahsa Mohajeri — Claude Code / Claude Opus 5.5
 **Session ID:** `c4a5740c-c79d-434b-908c-751f243c929c`
+
 **Purpose:** Implement my endpoints: add job (#3), get job status (#4), and
 delete job (#5).
 
@@ -475,8 +482,10 @@ script's formula on that folder's session log.)
 
 ### 2026-11-29 to 2026-11-30 — Rob Stott — Claude (claude.ai app) / Claude Opus 5.5
 **Session ID:** none (claude.ai chat, not Claude Code)
+
 **Purpose:** Build the sample client and its end-to-end tests for the second
 iteration.
+
 **Requests (summary):**
 - Review the repo and the T4 spec, and explain what the client needs.
 - Build a command-line client for labs sharing CPUs/GPUs (our teammate's
@@ -484,6 +493,7 @@ iteration.
   track jobs.
 - Write end-to-end tests and documentation, including how to connect to the
   cloud deployment and how the service tells client instances apart.
+
 **What the AI did:**
 - Wrote `lab`, a Java CLI that uses only the JDK and calls every service
   endpoint over HTTP. It saves each user's lab and API key in a local
@@ -496,11 +506,13 @@ iteration.
   the cloud service, and the client README.
 - Tested the client against a throwaway stand-in for the service (not
   committed), and checked that `e2e.sh` fails when the service is broken.
+
 **Files generated / modified by AI:**
 - `client/src/labcli/LabCli.java`, `ApiClient.java`, `Profile.java`,
   `Args.java`, `Json.java`: new, whole files
 - `client/lab`, `client/e2e.sh`, `client/README.md`: new, whole files
 - `README.md`: Sample Client section (part)
+
 **How we used/checked the output:** Reviewed the code and docs, fixed the
 README wording, and ran `client/e2e.sh` against the service locally: 30/30
 checks pass. Merged in #46.
@@ -534,6 +546,7 @@ Her original endpoints (#7, #8, #10, commit `48da62c`) carry no AI markers.
 
 ### 2026-11-23 — Mahsa Mohajeri — Claude Code / Claude Opus 5.5
 **Session ID:** `ff141416-53be-40fc-8fb7-5e0869cd7d86`
+
 **Purpose:** Add integration tests (#35).
 
 **Requests (summary):**
@@ -578,6 +591,7 @@ session log.)
 
 ### 2026-12-06 to 2026-12-07 — Mahsa Mohajeri — Claude Code / Claude Opus 5.5
 **Session ID:** `9f342ae1-060b-4b5c-8209-b9d1a30b3f6c`
+
 **Purpose:** Review the last PRs, check what remains, and close the
 integration-test gap on `PATCH /clients/me`.
 
@@ -615,66 +629,84 @@ RUNNING but was QUEUED"), then passed once the code was restored.
 
 ### 2026-10-17 — Nicholas Keung — Claude Code / Claude Opus 5.5
 **Purpose:** Generate database setup script for reproducibility
+
 **Requests (summary):**
 - Review database setup process and write script to make setup reproducible for others
+
 **What the AI did:**
 - Reviewed necessary project dependencies and required Postgres version
 - Set checks to ensure hidden environment variables
+
 **Files generated / modified by AI:**
 - `scripts/setup-db.sh`: new, whole file
+
 **How we used/checked the output:** Verified script matches expectations. Deleted original database 
 and re-ran to double check results.
 
 ### 2026-10-22 — Nicholas Keung — Claude Code / Claude Opus 5.5
 **Purpose:** Extend existing endpoint documentation for all endpoints
+
 **Requests (summary):**
 - Review existing documentation for the currently described endpoints
 - Maintain the same documentation format for the remaining endpoints that have not yet been documented
+
 **What the AI did:**
 - Wrote explanation of each endpoint, including calculations, request formats, and response formats, expected HTTP responses,
 and example requests/responses
+
 **Files generated / modified by AI:** 
 - `README.md`: (part)
+
 **How we used/checked the output:** Double checked generated documentation against existing endpoints and DTOs, tried each example request
 on Postman
 
 ### 2026-10-25 — Nicholas Keung — Claude Code / Claude Opus 5.5
 **Purpose:** Correct concurrency issue where automatic dispatches prevent updates to resources, test fix
+
 **Requests (summary):**
 - Verify existing locks and updates fix concurrency issue, identify potential edge cases missed
 - Write API tests of newly created methods implemented for this fix
+
 **What the AI did:**
 - Confirmed concurrency bug and verified patch
 - Noted an incorrect exception thrown for missing resource (InvalidRequestException rather than NotFoundException)
 - Wrote tests of the job queue logic at the API level
+
 **Files generated / modified by AI:**
 - `src/test/java/com/resourceallocator/controller/ResourceAndJobQueueApiTest.java`: three test methods
+
 **How we used/checked the output:** Reviewed each generated test, checked for missed equivalence classes, 
 and ran `./mvnw verify` with successfully passed tests
 
 ### 2026-11-29 — Nicholas Keung — Claude Code / Claude Opus 5.5
 **Session ID:** e2c26aca-d254-4a1f-99e3-76fc1e31a8d2
+
 **Purpose:** Handle GCP deployment and verify the configuration works with our service
+
 **Requests (summary):**
 - Identify GCP products that work best with our needs without blocking future features
 - Look through GCP documentation for proper setup instructions
 - Clarify and debug issues with IAM management, deployment, etc
+
 **What the AI did:**
 - Looked through multiple GCP setup guides for the most relevant information and clarified important deviations
 - Weighed various connections methods between Cloud Run and Cloud SQL
 - Identified socket connector dependency needed for `pom.xml` file
 - Planned continuous deployment using GCP console, parsed error logs
+
 **Files generated / modified by AI:** 
 No files were directly modified by AI. Changes to the following files were suggested or are relevant to this PR.
 - `project.toml`: new, added to pin Java version on deployment
 - `src/main/resources/application.yaml`: explicitly set default port for our service
 - `pom.xml`: Adding Cloud SQL socket connector
+
 **How we used/checked the output:** The service was deployed on GCP, and failed builds could be tracked on the console. The deployed service was tested using Postman, testing each endpoint and verifying the outputs. The code still builds successfully using `./mvnw verify` with all passed tests.
 
 **Tokens:** 36 / 11632 / 134901 / 925191 / 1071760
 
 ### 2026-12-01 to 2026-12-02 — Leila Erhili — Claude (claude.ai app) / Claude Opus 5.5
 **Session ID:** `session_01RuHeXDUQa5P5kt5ciWAusD`
+
 **Purpose:** Fix issue #37 (deleting a job could start the job instead of
 deleting it).
 
@@ -703,41 +735,51 @@ they run in CI on the PR.
 
 ### 2026-12-01 to 2026-12-06 — Nicholas Keung — Claude Code / Claude Opus 5.5
 **Session ID:** 2e7c53d4-7821-498b-899a-4686e5aed0d8
+
 **Purpose:** Expand the unit and API tests across equivalence partitions and boundaries, and document what each test covers.
+
 **Requests (summary):**
 - Audit the API and unit tests for missing equivalence partitions and boundaries, identify any gaps
 - Document the partitions and the tests that cover them
+
 **What the AI did:**
 - Wrote the unit, API and integration test docs, along with links to them in the README file
 - Listed missing partitions and boundaries to address
 - Wrote unit tests across multiple different services
 - Caught and identified mistakes in existing API tests
+
 **Files generated / modified by AI:**
 - Whole file, later edited by us: `docs/INTEGRATION_TESTS.md`, `docs/API_TESTS.md`, `docs/UNIT_TESTS.md`
 - Part (new tests): `ApiExceptionHandlerTest`, `ClientServiceTest`, `ResourceServiceTest`, `JobServiceTest`, `JobQueueServiceTest`, `JobDispatcherTest`
+
 **How we used/checked the output:** Worked in small steps and reviewed the changes. Chose which suggested API tests to add and wrote those ourselves, along with the `ApiKeyAuthInterceptor` and `ApiKeyHasher` tests and most of the `ApiExceptionHandler` tests. Edited the generated docs. The API tests and unit tests passed after the gaps were addressed. All 229 tests passed.
 
 **Tokens:** 162 / 67,434 / 743,434 / 10,806,471 / 11,617,501
 
 ### 2026-12-07 — Pranati Modumudi — Claude Code / Claude Opus 5.5
 **Session ID:** aa53fed2-3d95-4232-8f41-856c8a24b81c
+
 **Purpose:** Check the repo against the second-iteration rubric, review PR #49, document test reuse, and update the README's deviations.
+
 **Requests (summary):**
 - Compare main and the other branches against the rubric and list what is left
 - Help review PR #49 (equivalence-partition tests and docs)
 - Document how the class and integration tests reuse the unit and API tests
 - Update the README's Deviations from the Proposal for the GCP deployment
 - Compare the implementation with the proposal and explain any differences not yet in the README
+
 **What the AI did:**
 - Listed the remaining rubric gaps (unmerged PRs, missing CI reports, stale reports, no second-iteration tag, token totals)
 - Cross-checked every test named in PR #49's docs against the test code, and drafted review comments (broken links after moving `DEPLOY.md`, token totals, a merged AI-marker block)
 - Merged PR #49 and PR #50 into this branch and resolved the README and AI_USAGE.md conflicts
 - Wrote `docs/TEST_REUSE.md`, mapping each class test and integration test to the unit or API tests it was built from
 - Compared each proposed endpoint with the code and README, and added the missing deviations: the `PATCH /clients/me` endpoint, 404 instead of a separate authorization error, the `RESOURCES_IN_USE` blocked reason, requests exactly at the usage limit, and no reservations to release on Delete Job
+
 **Files generated / modified by AI:**
 - `docs/TEST_REUSE.md`: new, whole file
 - `README.md` (part): Deviations from the Proposal (deployment, the items above), test reuse bullet, merge conflict
 - `docs/INTEGRATION_TESTS.md` (part): link to `TEST_REUSE.md`
+
 **How we used/checked the output:** Checked that every test named in `TEST_REUSE.md` exists, and read the tests behind the pairings that weren't obvious from their names.
 
 **Tokens:** 82 / 30,515 / 97,345 / 3,058,756 / **3,186,698** (from `./scripts/ai-token-usage.sh aa53fed2-3d95-4232-8f41-856c8a24b81c`; the session continued slightly after this count)
