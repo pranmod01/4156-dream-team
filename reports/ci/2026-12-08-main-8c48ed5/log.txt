@@ -1,0 +1,1007 @@
+build	Set up job	﻿2026-12-08T03:36:41.6440265Z Current runner version: '2.338.2'
+build	Set up job	2026-12-08T03:36:41.6464855Z ##[group]Runner Image Provisioner
+build	Set up job	2026-12-08T03:36:41.6466076Z Hosted Compute Agent
+build	Set up job	2026-12-08T03:36:41.6466574Z Version: 20261111.635
+build	Set up job	2026-12-08T03:36:41.6467132Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+build	Set up job	2026-12-08T03:36:41.6467745Z Build Date: 2026-11-11T01:49:01Z
+build	Set up job	2026-12-08T03:36:41.6468449Z Worker ID: {172bcdda-7cb4-439f-8edb-b9a02ac06db8}
+build	Set up job	2026-12-08T03:36:41.6469134Z Region: westus2
+build	Set up job	2026-12-08T03:36:41.6469592Z Cloud: Azure
+build	Set up job	2026-12-08T03:36:41.6470065Z ##[endgroup]
+build	Set up job	2026-12-08T03:36:41.6471273Z ##[group]Operating System
+build	Set up job	2026-12-08T03:36:41.6471792Z Ubuntu
+build	Set up job	2026-12-08T03:36:41.6472308Z 26.04.1
+build	Set up job	2026-12-08T03:36:41.6472732Z LTS
+build	Set up job	2026-12-08T03:36:41.6473140Z ##[endgroup]
+build	Set up job	2026-12-08T03:36:41.6473649Z ##[group]Runner Image
+build	Set up job	2026-12-08T03:36:41.6474177Z Image: ubuntu-26.04
+build	Set up job	2026-12-08T03:36:41.6474708Z Version: 20261129.15.1
+build	Set up job	2026-12-08T03:36:41.6475832Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+build	Set up job	2026-12-08T03:36:41.6477366Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+build	Set up job	2026-12-08T03:36:41.6478182Z ##[endgroup]
+build	Set up job	2026-12-08T03:36:41.6479643Z ##[group]GITHUB_TOKEN Permissions
+build	Set up job	2026-12-08T03:36:41.6481447Z Contents: read
+build	Set up job	2026-12-08T03:36:41.6482015Z Metadata: read
+build	Set up job	2026-12-08T03:36:41.6482479Z Packages: read
+build	Set up job	2026-12-08T03:36:41.6482925Z ##[endgroup]
+build	Set up job	2026-12-08T03:36:41.6484874Z Secret source: Actions
+build	Set up job	2026-12-08T03:36:41.6485912Z Cache mode: write
+build	Set up job	2026-12-08T03:36:41.6486606Z Prepare workflow directory
+build	Set up job	2026-12-08T03:36:41.6778387Z Prepare all required actions
+build	Set up job	2026-12-08T03:36:41.6845035Z Getting action download info
+build	Set up job	2026-12-08T03:36:42.0153044Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+build	Set up job	2026-12-08T03:36:42.1774932Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+build	Set up job	2026-12-08T03:36:42.5089122Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+build	Set up job	2026-12-08T03:36:42.8084308Z Complete job name: build
+build	Run actions/checkout@v4	﻿2026-12-08T03:36:42.8827749Z ##[group]Run actions/checkout@v4
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8828452Z with:
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8828828Z   repository: pranmod01/4156-dream-team
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8832232Z   token: ***
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8832600Z   ssh-strict: true
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8832957Z   ssh-user: git
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8833328Z   persist-credentials: true
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8833725Z   clean: true
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8834089Z   sparse-checkout-cone-mode: true
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8834552Z   fetch-depth: 1
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8834900Z   fetch-tags: false
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8835255Z   show-progress: true
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8835741Z   lfs: false
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8836072Z   submodules: false
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8836430Z   set-safe-directory: true
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8836839Z   allow-unsafe-pr-checkout: false
+build	Run actions/checkout@v4	2026-12-08T03:36:42.8837431Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1024681Z Syncing repository: pranmod01/4156-dream-team
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1027404Z ##[group]Getting Git version info
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1028426Z Working directory is '/home/runner/work/4156-dream-team/4156-dream-team'
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1029978Z [command]/usr/bin/git version
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1038073Z git version 2.56.1
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1056688Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1072858Z Temporarily overriding HOME='/home/runner/work/_temp/c2dbea8c-1f5a-496a-a7b7-725f8fe96434' before making global git config changes
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1074748Z Adding repository directory to the temporary git global config as a safe directory
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1079392Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4156-dream-team/4156-dream-team
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1133386Z Deleting the contents of '/home/runner/work/4156-dream-team/4156-dream-team'
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1136178Z ##[group]Initializing the repository
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1140797Z [command]/usr/bin/git init /home/runner/work/4156-dream-team/4156-dream-team
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1218662Z hint: Using 'master' as the name for the initial branch. This default branch name
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1220207Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1221369Z hint: to use in all of your new repositories, which will suppress this warning,
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1222374Z hint: call:
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1222943Z hint:
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1223654Z hint: 	git config --global init.defaultBranch <name>
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1224513Z hint:
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1225341Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1226734Z hint: 'development'. The just-created branch can be renamed via this command:
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1227785Z hint:
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1228411Z hint: 	git branch -m <name>
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1229087Z hint:
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1229980Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1231497Z Initialized empty Git repository in /home/runner/work/4156-dream-team/4156-dream-team/.git/
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1236928Z [command]/usr/bin/git remote add origin https://github.com/pranmod01/4156-dream-team
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1286724Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1287812Z ##[group]Disabling automatic garbage collection
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1290176Z [command]/usr/bin/git config --local gc.auto 0
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1327885Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1328856Z ##[group]Setting up auth
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1334139Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1370131Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1784968Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Run actions/checkout@v4	2026-12-08T03:36:43.1822833Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Run actions/checkout@v4	2026-12-08T03:36:43.2098418Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Run actions/checkout@v4	2026-12-08T03:36:43.2132931Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Run actions/checkout@v4	2026-12-08T03:36:43.2378177Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	Run actions/checkout@v4	2026-12-08T03:36:43.2414182Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-08T03:36:43.2415216Z ##[group]Fetching the repository
+build	Run actions/checkout@v4	2026-12-08T03:36:43.2421616Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8c48ed548f586d87f42acd85580da7557ea15a6e:refs/remotes/origin/main
+build	Run actions/checkout@v4	2026-12-08T03:36:43.7277899Z From https://github.com/pranmod01/4156-dream-team
+build	Run actions/checkout@v4	2026-12-08T03:36:43.7279071Z  * [new ref]         8c48ed548f586d87f42acd85580da7557ea15a6e -> origin/main
+build	Run actions/checkout@v4	2026-12-08T03:36:43.7286880Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-08T03:36:43.7288364Z ##[group]Determining the checkout info
+build	Run actions/checkout@v4	2026-12-08T03:36:43.7290042Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-08T03:36:43.7294124Z [command]/usr/bin/git sparse-checkout disable
+build	Run actions/checkout@v4	2026-12-08T03:36:43.7856553Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build	Run actions/checkout@v4	2026-12-08T03:36:43.7888989Z ##[group]Checking out the ref
+build	Run actions/checkout@v4	2026-12-08T03:36:43.7893029Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build	Run actions/checkout@v4	2026-12-08T03:36:43.8070098Z Switched to a new branch 'main'
+build	Run actions/checkout@v4	2026-12-08T03:36:43.8449390Z branch 'main' set up to track 'origin/main'.
+build	Run actions/checkout@v4	2026-12-08T03:36:43.8454731Z ##[endgroup]
+build	Run actions/checkout@v4	2026-12-08T03:36:43.8499017Z [command]/usr/bin/git log -1 --format=%H
+build	Run actions/checkout@v4	2026-12-08T03:36:43.8522787Z 8c48ed548f586d87f42acd85580da7557ea15a6e
+build	Set up JDK 17	﻿2026-12-08T03:36:43.8897572Z ##[group]Run actions/setup-java@v4
+build	Set up JDK 17	2026-12-08T03:36:43.8898210Z with:
+build	Set up JDK 17	2026-12-08T03:36:43.8898595Z   distribution: temurin
+build	Set up JDK 17	2026-12-08T03:36:43.8899029Z   java-version: 17
+build	Set up JDK 17	2026-12-08T03:36:43.8899648Z   cache: maven
+build	Set up JDK 17	2026-12-08T03:36:43.8900032Z   java-package: jdk
+build	Set up JDK 17	2026-12-08T03:36:43.8900434Z   check-latest: false
+build	Set up JDK 17	2026-12-08T03:36:43.8900854Z   server-id: github
+build	Set up JDK 17	2026-12-08T03:36:43.8901261Z   server-username: GITHUB_ACTOR
+build	Set up JDK 17	2026-12-08T03:36:43.8901755Z   server-password: GITHUB_TOKEN
+build	Set up JDK 17	2026-12-08T03:36:43.8902241Z   overwrite-settings: true
+build	Set up JDK 17	2026-12-08T03:36:43.8902686Z   job-status: success
+build	Set up JDK 17	2026-12-08T03:36:43.8906866Z   token: ***
+build	Set up JDK 17	2026-12-08T03:36:43.8907255Z ##[endgroup]
+build	Set up JDK 17	2026-12-08T03:36:44.0396310Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+build	Set up JDK 17	2026-12-08T03:36:44.0408507Z ##[group]Installed distributions
+build	Set up JDK 17	2026-12-08T03:36:44.0423738Z Resolved Java 17.0.21+2 from tool-cache
+build	Set up JDK 17	2026-12-08T03:36:44.0424967Z Setting Java 17.0.21+2 as the default
+build	Set up JDK 17	2026-12-08T03:36:44.0432908Z (node:2192) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Set up JDK 17	2026-12-08T03:36:44.0435137Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Set up JDK 17	2026-12-08T03:36:44.0438651Z Creating toolchains.xml for JDK version 17 from temurin
+build	Set up JDK 17	2026-12-08T03:36:44.0499058Z Writing to /home/runner/.m2/toolchains.xml
+build	Set up JDK 17	2026-12-08T03:36:44.0499835Z 
+build	Set up JDK 17	2026-12-08T03:36:44.0500113Z Java configuration:
+build	Set up JDK 17	2026-12-08T03:36:44.0500783Z   Distribution: temurin
+build	Set up JDK 17	2026-12-08T03:36:44.0501455Z   Version: 17.0.21+2
+build	Set up JDK 17	2026-12-08T03:36:44.0502347Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Set up JDK 17	2026-12-08T03:36:44.0503146Z 
+build	Set up JDK 17	2026-12-08T03:36:44.0504116Z ##[endgroup]
+build	Set up JDK 17	2026-12-08T03:36:44.0516402Z Creating settings.xml with server-id: github
+build	Set up JDK 17	2026-12-08T03:36:44.0556651Z Writing to /home/runner/.m2/settings.xml
+build	Set up JDK 17	2026-12-08T03:36:44.3629477Z Cache hit for: setup-java-Linux-x64-maven-828ce6d8a7bb41a991dd2935a42af13ef465cf16ece9d7fb11098fd913727a38
+build	Set up JDK 17	2026-12-08T03:36:44.3714810Z (node:2192) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+build	Set up JDK 17	2026-12-08T03:36:45.6625230Z Received 16777216 of 218820466 (7.7%), 16.0 MBs/sec
+build	Set up JDK 17	2026-12-08T03:36:46.6627895Z Received 134217728 of 218820466 (61.3%), 64.0 MBs/sec
+build	Set up JDK 17	2026-12-08T03:36:47.1942103Z Received 218820466 of 218820466 (100.0%), 82.5 MBs/sec
+build	Set up JDK 17	2026-12-08T03:36:47.1942953Z Cache Size: ~209 MB (218820466 B)
+build	Set up JDK 17	2026-12-08T03:36:47.2014396Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6de330ae-7f66-45d5-b50e-5018bf42e1d7/cache.tzst -P -C /home/runner/work/4156-dream-team/4156-dream-team --use-compress-program unzstd
+build	Set up JDK 17	2026-12-08T03:36:47.5969772Z Cache restored successfully
+build	Set up JDK 17	2026-12-08T03:36:47.6063656Z Cache restored from key: setup-java-Linux-x64-maven-828ce6d8a7bb41a991dd2935a42af13ef465cf16ece9d7fb11098fd913727a38
+build	Build, test, and run static analysis	﻿2026-12-08T03:36:47.6336806Z ##[group]Run ./mvnw -B verify
+build	Build, test, and run static analysis	2026-12-08T03:36:47.6337182Z ^[[36;1m./mvnw -B verify^[[0m
+build	Build, test, and run static analysis	2026-12-08T03:36:47.6372329Z shell: /usr/bin/bash -e {0}
+build	Build, test, and run static analysis	2026-12-08T03:36:47.6372641Z env:
+build	Build, test, and run static analysis	2026-12-08T03:36:47.6372950Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build, test, and run static analysis	2026-12-08T03:36:47.6373399Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build, test, and run static analysis	2026-12-08T03:36:47.6373738Z ##[endgroup]
+build	Build, test, and run static analysis	2026-12-08T03:36:52.1566389Z [INFO] Scanning for projects...
+build	Build, test, and run static analysis	2026-12-08T03:36:52.3944141Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:36:52.3976380Z [INFO] --------------< com.resourceallocator:resource-allocator >--------------
+build	Build, test, and run static analysis	2026-12-08T03:36:52.3987012Z [INFO] Building resource-allocator 0.0.1-SNAPSHOT
+build	Build, test, and run static analysis	2026-12-08T03:36:52.3994290Z [INFO]   from pom.xml
+build	Build, test, and run static analysis	2026-12-08T03:36:52.3995265Z [INFO] --------------------------------[ jar ]---------------------------------
+build	Build, test, and run static analysis	2026-12-08T03:36:53.2802635Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:36:53.2826824Z [INFO] --- checkstyle:3.6.0:check (checkstyle) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:36:55.7588034Z [INFO] Starting audit...
+build	Build, test, and run static analysis	2026-12-08T03:36:55.7596554Z Audit done.
+build	Build, test, and run static analysis	2026-12-08T03:36:55.7701085Z [INFO] You have 0 Checkstyle violations.
+build	Build, test, and run static analysis	2026-12-08T03:36:55.7718927Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:36:55.7721866Z [INFO] --- jacoco:0.8.15:prepare-agent (default) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:36:55.8368630Z [INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/home/runner/work/4156-dream-team/4156-dream-team/target/jacoco.exec,excludes=**/ResourceAllocatorApplication.class
+build	Build, test, and run static analysis	2026-12-08T03:36:55.8386660Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:36:55.8387618Z [INFO] --- resources:3.5.0:resources (default-resources) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:36:55.8753560Z [INFO] Copying 1 resource from src/main/resources to target/classes
+build	Build, test, and run static analysis	2026-12-08T03:36:55.9237922Z [INFO] Copying 2 resources from src/main/resources to target/classes
+build	Build, test, and run static analysis	2026-12-08T03:36:55.9246436Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:36:55.9273988Z [INFO] --- compiler:3.15.0:compile (default-compile) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:36:56.0497010Z [INFO] Recompiling the module because of changed source code.
+build	Build, test, and run static analysis	2026-12-08T03:36:56.0576890Z [INFO] Compiling 59 source files with javac [debug parameters release 17] to target/classes
+build	Build, test, and run static analysis	2026-12-08T03:36:58.0797268Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:36:58.0817383Z [INFO] --- resources:3.5.0:testResources (default-testResources) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:36:58.0844142Z [INFO] Copying 1 resource from src/test/resources to target/test-classes
+build	Build, test, and run static analysis	2026-12-08T03:36:58.0886398Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:36:58.0926439Z [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:36:58.0974571Z [INFO] Recompiling the module because of changed dependency.
+build	Build, test, and run static analysis	2026-12-08T03:36:58.0988420Z [INFO] Compiling 26 source files with javac [debug parameters release 17] to target/test-classes
+build	Build, test, and run static analysis	2026-12-08T03:37:00.1723151Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:00.1724018Z [INFO] --- surefire:3.5.6:test (default-test) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:37:00.2666985Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+build	Build, test, and run static analysis	2026-12-08T03:37:00.3086728Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:00.3087480Z [INFO] -------------------------------------------------------
+build	Build, test, and run static analysis	2026-12-08T03:37:00.3088126Z [INFO]  T E S T S
+build	Build, test, and run static analysis	2026-12-08T03:37:00.3088575Z [INFO] -------------------------------------------------------
+build	Build, test, and run static analysis	2026-12-08T03:37:02.0760130Z [INFO] Running com.resourceallocator.exception.ApiExceptionHandlerTest
+build	Build, test, and run static analysis	2026-12-08T03:37:02.5051953Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+build	Build, test, and run static analysis	2026-12-08T03:37:03.4766181Z [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.340 s -- in com.resourceallocator.exception.ApiExceptionHandlerTest
+build	Build, test, and run static analysis	2026-12-08T03:37:03.4772737Z [INFO] Running com.resourceallocator.controller.JobApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:03.8468432Z 03:37:03.790 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest]: JobApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:04.0416040Z 03:37:04.014 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:04.1851394Z 03:37:04.147 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest]: JobApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:04.1858158Z 03:37:04.155 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:04.1860085Z [INFO] Running POST /jobs
+build	Build, test, and run static analysis	2026-12-08T03:37:04.2421176Z 03:37:04.189 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest$AddJob]: AddJob does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:04.2426537Z 03:37:04.196 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobApiTest$AddJob
+build	Build, test, and run static analysis	2026-12-08T03:37:04.2447902Z 03:37:04.197 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest$AddJob]: AddJob does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:04.2451392Z 03:37:04.198 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest]: JobApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:04.2458701Z 03:37:04.204 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobApiTest$AddJob
+build	Build, test, and run static analysis	2026-12-08T03:37:04.3419962Z 03:37:04.267 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+build	Build, test, and run static analysis	2026-12-08T03:37:05.0486044Z 
+build	Build, test, and run static analysis	2026-12-08T03:37:05.0496662Z   .   ____          _            __ _ _
+build	Build, test, and run static analysis	2026-12-08T03:37:05.0513172Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+build	Build, test, and run static analysis	2026-12-08T03:37:05.0534825Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+build	Build, test, and run static analysis	2026-12-08T03:37:05.0566369Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+build	Build, test, and run static analysis	2026-12-08T03:37:05.0575937Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+build	Build, test, and run static analysis	2026-12-08T03:37:05.0594961Z  =========|_|==============|___/=/_/_/_/
+build	Build, test, and run static analysis	2026-12-08T03:37:05.0616073Z 
+build	Build, test, and run static analysis	2026-12-08T03:37:05.0646718Z  :: Spring Boot ::                (v4.1.1)
+build	Build, test, and run static analysis	2026-12-08T03:37:05.0675915Z 
+build	Build, test, and run static analysis	2026-12-08T03:37:05.1468204Z 2026-12-08T03:37:05.113Z  INFO 2406 --- [           main] c.r.controller.JobApiTest$AddJob         : Starting JobApiTest.AddJob using Java 17.0.21.1 with PID 2406 (started by runner in /home/runner/work/4156-dream-team/4156-dream-team)
+build	Build, test, and run static analysis	2026-12-08T03:37:05.1470280Z 2026-12-08T03:37:05.115Z  INFO 2406 --- [           main] c.r.controller.JobApiTest$AddJob         : No active profile set, falling back to 1 default profile: "default"
+build	Build, test, and run static analysis	2026-12-08T03:37:06.1497094Z 2026-12-08T03:37:06.147Z  INFO 2406 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+build	Build, test, and run static analysis	2026-12-08T03:37:06.3524749Z 2026-12-08T03:37:06.290Z  INFO 2406 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 132 ms. Found 3 JPA repository interfaces.
+build	Build, test, and run static analysis	2026-12-08T03:37:07.3524716Z 2026-12-08T03:37:07.247Z  INFO 2406 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+build	Build, test, and run static analysis	2026-12-08T03:37:07.7543063Z 2026-12-08T03:37:07.735Z  INFO 2406 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+build	Build, test, and run static analysis	2026-12-08T03:37:07.7544769Z 2026-12-08T03:37:07.738Z  INFO 2406 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+build	Build, test, and run static analysis	2026-12-08T03:37:07.8538379Z 2026-12-08T03:37:07.760Z  INFO 2406 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:testdb (H2 2.4)
+build	Build, test, and run static analysis	2026-12-08T03:37:07.9541405Z 2026-12-08T03:37:07.860Z  WARN 2406 --- [           main] o.f.c.internal.database.base.Database    : Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+build	Build, test, and run static analysis	2026-12-08T03:37:07.9547370Z 2026-12-08T03:37:07.899Z  INFO 2406 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+build	Build, test, and run static analysis	2026-12-08T03:37:07.9549068Z 2026-12-08T03:37:07.903Z  INFO 2406 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.022s)
+build	Build, test, and run static analysis	2026-12-08T03:37:07.9550604Z 2026-12-08T03:37:07.916Z  INFO 2406 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+build	Build, test, and run static analysis	2026-12-08T03:37:08.0617214Z 2026-12-08T03:37:07.970Z  INFO 2406 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+build	Build, test, and run static analysis	2026-12-08T03:37:08.0628232Z 2026-12-08T03:37:07.985Z  INFO 2406 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create initial schema"
+build	Build, test, and run static analysis	2026-12-08T03:37:08.0686937Z 2026-12-08T03:37:08.027Z  INFO 2406 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - cascade job resource on resource delete"
+build	Build, test, and run static analysis	2026-12-08T03:37:08.0688711Z 2026-12-08T03:37:08.047Z  INFO 2406 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "PUBLIC", now at version v2 (execution time 00:00.039s)
+build	Build, test, and run static analysis	2026-12-08T03:37:08.2554234Z 2026-12-08T03:37:08.187Z  INFO 2406 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+build	Build, test, and run static analysis	2026-12-08T03:37:08.2557418Z 2026-12-08T03:37:08.247Z  INFO 2406 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+build	Build, test, and run static analysis	2026-12-08T03:37:08.6567126Z 2026-12-08T03:37:08.594Z  INFO 2406 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7586953Z 2026-12-08T03:37:08.694Z  INFO 2406 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7588200Z 	Database JDBC URL [jdbc:h2:mem:testdb]
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7588772Z 	Database driver: H2 JDBC Driver
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7589387Z 	Database dialect: H2Dialect
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7589878Z 	Database version: 2.4.240
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7590405Z 	Default catalog/schema: TESTDB/PUBLIC
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7590940Z 	Autocommit mode: undefined/unknown
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7591559Z 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7592157Z 	JDBC fetch size: 100
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7592652Z 	Pool: DataSourceConnectionProvider
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7593205Z 	Minimum pool size: undefined/unknown
+build	Build, test, and run static analysis	2026-12-08T03:37:08.7593726Z 	Maximum pool size: undefined/unknown
+build	Build, test, and run static analysis	2026-12-08T03:37:09.7598179Z 2026-12-08T03:37:09.712Z  INFO 2406 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+build	Build, test, and run static analysis	2026-12-08T03:37:09.7601183Z 2026-12-08T03:37:09.741Z  INFO 2406 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+build	Build, test, and run static analysis	2026-12-08T03:37:09.8623380Z 2026-12-08T03:37:09.818Z  INFO 2406 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+build	Build, test, and run static analysis	2026-12-08T03:37:11.8732917Z 2026-12-08T03:37:11.853Z  INFO 2406 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+build	Build, test, and run static analysis	2026-12-08T03:37:11.9713035Z 2026-12-08T03:37:11.929Z  INFO 2406 --- [           main] c.r.controller.JobApiTest$AddJob         : Started JobApiTest.AddJob in 7.678 seconds (process running for 11.45)
+build	Build, test, and run static analysis	2026-12-08T03:37:12.2725245Z 2026-12-08T03:37:12.267Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.2727456Z 2026-12-08T03:37:12.268Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.2728655Z 2026-12-08T03:37:12.270Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:12.7752808Z 2026-12-08T03:37:12.717Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.7758272Z 2026-12-08T03:37:12.717Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.7759407Z 2026-12-08T03:37:12.718Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:12.8170401Z 2026-12-08T03:37:12.788Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.8189440Z 2026-12-08T03:37:12.789Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.8190695Z 2026-12-08T03:37:12.790Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:12.8333174Z 2026-12-08T03:37:12.820Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.8340528Z 2026-12-08T03:37:12.820Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.8341754Z 2026-12-08T03:37:12.821Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:12.8758140Z 2026-12-08T03:37:12.836Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.8761824Z 2026-12-08T03:37:12.836Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.8762996Z 2026-12-08T03:37:12.837Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:12.9315353Z 2026-12-08T03:37:12.888Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.9329310Z 2026-12-08T03:37:12.888Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.9330510Z 2026-12-08T03:37:12.889Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:12.9730886Z 2026-12-08T03:37:12.934Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.9746962Z 2026-12-08T03:37:12.934Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.9748279Z 2026-12-08T03:37:12.935Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:12.9863606Z 2026-12-08T03:37:12.975Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.9876375Z 2026-12-08T03:37:12.975Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:12.9877577Z 2026-12-08T03:37:12.976Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0167055Z 2026-12-08T03:37:12.989Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0168605Z 2026-12-08T03:37:12.990Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0169998Z 2026-12-08T03:37:12.991Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0276627Z 2026-12-08T03:37:13.017Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0284994Z 2026-12-08T03:37:13.017Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0304318Z 2026-12-08T03:37:13.018Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0423863Z 2026-12-08T03:37:13.030Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0448065Z 2026-12-08T03:37:13.031Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0454512Z 2026-12-08T03:37:13.031Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0581887Z 2026-12-08T03:37:13.045Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0603635Z 2026-12-08T03:37:13.045Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0609401Z 2026-12-08T03:37:13.046Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0737320Z 2026-12-08T03:37:13.061Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0766088Z 2026-12-08T03:37:13.061Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0780785Z 2026-12-08T03:37:13.062Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0886180Z 2026-12-08T03:37:13.076Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0887728Z 2026-12-08T03:37:13.077Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0888795Z 2026-12-08T03:37:13.078Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.0997672Z 2026-12-08T03:37:13.091Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1002085Z 2026-12-08T03:37:13.092Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1003496Z 2026-12-08T03:37:13.093Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1396691Z [INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.919 s -- in POST /jobs
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1416243Z [INFO] Running DELETE /jobs/{id}
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1447745Z 2026-12-08T03:37:13.105Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest$DeleteJob]: DeleteJob does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1467084Z 2026-12-08T03:37:13.110Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobApiTest$DeleteJob
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1488488Z 2026-12-08T03:37:13.112Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest$DeleteJob]: DeleteJob does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1492005Z 2026-12-08T03:37:13.112Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest]: JobApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1494599Z 2026-12-08T03:37:13.116Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobApiTest$DeleteJob
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1882082Z 2026-12-08T03:37:13.123Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1896655Z 2026-12-08T03:37:13.123Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.1910334Z 2026-12-08T03:37:13.124Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2182572Z 2026-12-08T03:37:13.192Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2196617Z 2026-12-08T03:37:13.192Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2206478Z 2026-12-08T03:37:13.193Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2312382Z 2026-12-08T03:37:13.221Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2318217Z 2026-12-08T03:37:13.221Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2323736Z 2026-12-08T03:37:13.222Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2511005Z 2026-12-08T03:37:13.233Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2536879Z 2026-12-08T03:37:13.233Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2582291Z 2026-12-08T03:37:13.234Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2705663Z 2026-12-08T03:37:13.253Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2724135Z 2026-12-08T03:37:13.253Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2763063Z 2026-12-08T03:37:13.254Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2784450Z 2026-12-08T03:37:13.270Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2808213Z 2026-12-08T03:37:13.270Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.2836302Z 2026-12-08T03:37:13.271Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3302239Z 2026-12-08T03:37:13.296Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3357356Z 2026-12-08T03:37:13.297Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3376765Z 2026-12-08T03:37:13.298Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3559139Z 2026-12-08T03:37:13.333Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3560569Z 2026-12-08T03:37:13.333Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3561785Z 2026-12-08T03:37:13.334Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3857275Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.252 s -- in DELETE /jobs/{id}
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3876398Z [INFO] Running GET /jobs/{id}
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3890577Z 2026-12-08T03:37:13.360Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest$GetJobStatus]: GetJobStatus does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3927308Z 2026-12-08T03:37:13.366Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobApiTest$GetJobStatus
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3957471Z 2026-12-08T03:37:13.367Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest$GetJobStatus]: GetJobStatus does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.3979367Z 2026-12-08T03:37:13.367Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobApiTest]: JobApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4017049Z 2026-12-08T03:37:13.370Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobApiTest$GetJobStatus
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4062080Z 2026-12-08T03:37:13.376Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4076162Z 2026-12-08T03:37:13.376Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4077254Z 2026-12-08T03:37:13.377Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4537034Z 2026-12-08T03:37:13.408Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4566380Z 2026-12-08T03:37:13.408Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4596336Z 2026-12-08T03:37:13.409Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4656690Z 2026-12-08T03:37:13.455Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4662317Z 2026-12-08T03:37:13.455Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4686398Z 2026-12-08T03:37:13.456Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4742241Z 2026-12-08T03:37:13.466Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4744063Z 2026-12-08T03:37:13.466Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.4745255Z 2026-12-08T03:37:13.467Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5221456Z 2026-12-08T03:37:13.492Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5228925Z 2026-12-08T03:37:13.492Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5246810Z 2026-12-08T03:37:13.493Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5423433Z 2026-12-08T03:37:13.524Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5497283Z 2026-12-08T03:37:13.524Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5553163Z 2026-12-08T03:37:13.525Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5623093Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.182 s -- in GET /jobs/{id}
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5717282Z [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.11 s -- in com.resourceallocator.controller.JobApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5718471Z [INFO] Running com.resourceallocator.controller.ResourceApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5720472Z 2026-12-08T03:37:13.544Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest]: ResourceApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5723411Z 2026-12-08T03:37:13.548Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ResourceApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5726333Z 2026-12-08T03:37:13.549Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest]: ResourceApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5729169Z 2026-12-08T03:37:13.553Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ResourceApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5731177Z [INFO] Running POST /resources
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5782445Z 2026-12-08T03:37:13.556Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest$AddResource]: AddResource does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5785343Z 2026-12-08T03:37:13.559Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ResourceApiTest$AddResource
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5788445Z 2026-12-08T03:37:13.560Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest$AddResource]: AddResource does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5792062Z 2026-12-08T03:37:13.560Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest]: ResourceApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5794732Z 2026-12-08T03:37:13.564Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ResourceApiTest$AddResource
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5937015Z 2026-12-08T03:37:13.579Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5938556Z 2026-12-08T03:37:13.580Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.5939756Z 2026-12-08T03:37:13.581Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6016918Z 2026-12-08T03:37:13.590Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6026678Z 2026-12-08T03:37:13.591Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6056538Z 2026-12-08T03:37:13.593Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6203640Z 2026-12-08T03:37:13.601Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6228951Z 2026-12-08T03:37:13.601Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6229933Z 2026-12-08T03:37:13.602Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6361698Z 2026-12-08T03:37:13.622Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6383302Z 2026-12-08T03:37:13.622Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6411356Z 2026-12-08T03:37:13.623Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6486778Z 2026-12-08T03:37:13.636Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6488119Z 2026-12-08T03:37:13.636Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6489534Z 2026-12-08T03:37:13.637Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6491646Z 2026-12-08T03:37:13.644Z  WARN 2406 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize value of type `com.resourceallocator.model.ResourceType` from String "TPU": not one of the values accepted for Enum class: [CPU, GPU]]
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6646928Z 2026-12-08T03:37:13.650Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6664646Z 2026-12-08T03:37:13.650Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6665783Z 2026-12-08T03:37:13.651Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6741868Z 2026-12-08T03:37:13.665Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6743703Z 2026-12-08T03:37:13.665Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6744880Z 2026-12-08T03:37:13.666Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6841736Z 2026-12-08T03:37:13.676Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6866392Z 2026-12-08T03:37:13.676Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.6896603Z 2026-12-08T03:37:13.677Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7347031Z 2026-12-08T03:37:13.686Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7356628Z 2026-12-08T03:37:13.686Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7358166Z 2026-12-08T03:37:13.687Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7359479Z 2026-12-08T03:37:13.699Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7360535Z 2026-12-08T03:37:13.699Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7361513Z 2026-12-08T03:37:13.700Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7362322Z 2026-12-08T03:37:13.708Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7363013Z 2026-12-08T03:37:13.708Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7363622Z 2026-12-08T03:37:13.708Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7364262Z 2026-12-08T03:37:13.719Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7364972Z 2026-12-08T03:37:13.719Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7365756Z 2026-12-08T03:37:13.720Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7470324Z 2026-12-08T03:37:13.735Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7471507Z 2026-12-08T03:37:13.735Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7472113Z 2026-12-08T03:37:13.736Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7626862Z 2026-12-08T03:37:13.749Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7628043Z 2026-12-08T03:37:13.750Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7629074Z 2026-12-08T03:37:13.751Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7816783Z [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.207 s -- in POST /resources
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7845041Z [INFO] Running DELETE /resources/{id}
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7901368Z 2026-12-08T03:37:13.765Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest$DeleteResource]: DeleteResource does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7908625Z 2026-12-08T03:37:13.770Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ResourceApiTest$DeleteResource
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7911258Z 2026-12-08T03:37:13.773Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest$DeleteResource]: DeleteResource does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7914026Z 2026-12-08T03:37:13.773Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest]: ResourceApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.7916622Z 2026-12-08T03:37:13.778Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ResourceApiTest$DeleteResource
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8165111Z 2026-12-08T03:37:13.791Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8166522Z 2026-12-08T03:37:13.792Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8172676Z 2026-12-08T03:37:13.793Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8347966Z 2026-12-08T03:37:13.819Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8352741Z 2026-12-08T03:37:13.819Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8354317Z 2026-12-08T03:37:13.820Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8523245Z 2026-12-08T03:37:13.836Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8556604Z 2026-12-08T03:37:13.836Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8558065Z 2026-12-08T03:37:13.837Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8787007Z 2026-12-08T03:37:13.853Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8796401Z 2026-12-08T03:37:13.854Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.8797229Z 2026-12-08T03:37:13.855Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9030659Z 2026-12-08T03:37:13.894Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9032086Z 2026-12-08T03:37:13.894Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9033273Z 2026-12-08T03:37:13.895Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9207966Z 2026-12-08T03:37:13.905Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9208961Z 2026-12-08T03:37:13.905Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9216402Z 2026-12-08T03:37:13.906Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9330095Z 2026-12-08T03:37:13.922Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9347723Z 2026-12-08T03:37:13.923Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9350285Z 2026-12-08T03:37:13.924Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9352553Z 2026-12-08T03:37:13.930Z  WARN 2406 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'resourceId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: "abc"]
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9472663Z 2026-12-08T03:37:13.935Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9474148Z 2026-12-08T03:37:13.935Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9475363Z 2026-12-08T03:37:13.936Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9601918Z 2026-12-08T03:37:13.948Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9603384Z 2026-12-08T03:37:13.949Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9604482Z 2026-12-08T03:37:13.950Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9744115Z 2026-12-08T03:37:13.961Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9745773Z 2026-12-08T03:37:13.962Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9759992Z 2026-12-08T03:37:13.963Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9878943Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.210 s -- in DELETE /resources/{id}
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9880983Z [INFO] Running GET /resources
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9918036Z 2026-12-08T03:37:13.976Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest$ListResources]: ListResources does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9921169Z 2026-12-08T03:37:13.980Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ResourceApiTest$ListResources
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9924225Z 2026-12-08T03:37:13.981Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest$ListResources]: ListResources does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9927472Z 2026-12-08T03:37:13.981Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest]: ResourceApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:13.9930675Z 2026-12-08T03:37:13.986Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ResourceApiTest$ListResources
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0114935Z 2026-12-08T03:37:13.990Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0116629Z 2026-12-08T03:37:13.990Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0117583Z 2026-12-08T03:37:13.991Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0278590Z 2026-12-08T03:37:14.013Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0279792Z 2026-12-08T03:37:14.014Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0280758Z 2026-12-08T03:37:14.015Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0471785Z 2026-12-08T03:37:14.029Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0473148Z 2026-12-08T03:37:14.029Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0474630Z 2026-12-08T03:37:14.030Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0632113Z 2026-12-08T03:37:14.048Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0633357Z 2026-12-08T03:37:14.049Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0634321Z 2026-12-08T03:37:14.050Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0827138Z 2026-12-08T03:37:14.065Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0828557Z 2026-12-08T03:37:14.065Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.0830214Z 2026-12-08T03:37:14.066Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1040602Z 2026-12-08T03:37:14.086Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1041707Z 2026-12-08T03:37:14.086Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1042594Z 2026-12-08T03:37:14.087Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1126521Z 2026-12-08T03:37:14.106Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1127948Z 2026-12-08T03:37:14.106Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1128966Z 2026-12-08T03:37:14.107Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1320985Z 2026-12-08T03:37:14.114Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1322107Z 2026-12-08T03:37:14.114Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1322730Z 2026-12-08T03:37:14.115Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1443646Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.157 s -- in GET /resources
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1444560Z [INFO] Running PATCH /resources/{id}
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1479586Z 2026-12-08T03:37:14.133Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest$UpdateResource]: UpdateResource does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1487372Z 2026-12-08T03:37:14.138Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ResourceApiTest$UpdateResource
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1497646Z 2026-12-08T03:37:14.139Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest$UpdateResource]: UpdateResource does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1500878Z 2026-12-08T03:37:14.139Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ResourceApiTest]: ResourceApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1503835Z 2026-12-08T03:37:14.143Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ResourceApiTest$UpdateResource
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1609290Z 2026-12-08T03:37:14.148Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1610080Z 2026-12-08T03:37:14.148Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1610714Z 2026-12-08T03:37:14.149Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1745070Z 2026-12-08T03:37:14.162Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1747063Z 2026-12-08T03:37:14.163Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1748519Z 2026-12-08T03:37:14.163Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1898385Z 2026-12-08T03:37:14.176Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1899559Z 2026-12-08T03:37:14.176Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.1900221Z 2026-12-08T03:37:14.177Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2011265Z 2026-12-08T03:37:14.191Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2012078Z 2026-12-08T03:37:14.192Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2012945Z 2026-12-08T03:37:14.192Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2107031Z 2026-12-08T03:37:14.202Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2108126Z 2026-12-08T03:37:14.202Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2108755Z 2026-12-08T03:37:14.203Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2207168Z 2026-12-08T03:37:14.210Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2208620Z 2026-12-08T03:37:14.210Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2211799Z 2026-12-08T03:37:14.211Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2324855Z 2026-12-08T03:37:14.222Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2326466Z 2026-12-08T03:37:14.222Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2327749Z 2026-12-08T03:37:14.223Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2535216Z 2026-12-08T03:37:14.234Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2536783Z 2026-12-08T03:37:14.235Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2538162Z 2026-12-08T03:37:14.236Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2677043Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.121 s -- in PATCH /resources/{id}
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2856004Z [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.711 s -- in com.resourceallocator.controller.ResourceApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2887054Z [INFO] Running com.resourceallocator.controller.RequestParamsTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2907054Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.resourceallocator.controller.RequestParamsTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2908338Z [INFO] Running com.resourceallocator.controller.ClientApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2909673Z 2026-12-08T03:37:14.262Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ClientApiTest]: ClientApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2911640Z 2026-12-08T03:37:14.267Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ClientApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2913203Z 2026-12-08T03:37:14.268Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ClientApiTest]: ClientApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2914740Z 2026-12-08T03:37:14.272Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ClientApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.2916130Z [INFO] Running PATCH /clients/me
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3067662Z 2026-12-08T03:37:14.275Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ClientApiTest$UpdateLimits]: UpdateLimits does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3097391Z 2026-12-08T03:37:14.280Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ClientApiTest$UpdateLimits
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3117744Z 2026-12-08T03:37:14.281Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ClientApiTest$UpdateLimits]: UpdateLimits does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3147783Z 2026-12-08T03:37:14.281Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ClientApiTest]: ClientApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3157355Z 2026-12-08T03:37:14.286Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ClientApiTest$UpdateLimits
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3462474Z 2026-12-08T03:37:14.302Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3471011Z 2026-12-08T03:37:14.302Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3496530Z 2026-12-08T03:37:14.304Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3736864Z 2026-12-08T03:37:14.346Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3751548Z 2026-12-08T03:37:14.346Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3752703Z 2026-12-08T03:37:14.347Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3837260Z 2026-12-08T03:37:14.374Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3838890Z 2026-12-08T03:37:14.374Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.3840384Z 2026-12-08T03:37:14.375Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4052488Z 2026-12-08T03:37:14.385Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4057421Z 2026-12-08T03:37:14.386Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4058876Z 2026-12-08T03:37:14.386Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4538419Z 2026-12-08T03:37:14.407Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4539943Z 2026-12-08T03:37:14.407Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4541125Z 2026-12-08T03:37:14.408Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4630449Z 2026-12-08T03:37:14.456Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4631380Z 2026-12-08T03:37:14.456Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4632015Z 2026-12-08T03:37:14.457Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4711610Z 2026-12-08T03:37:14.465Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4713075Z 2026-12-08T03:37:14.465Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4714390Z 2026-12-08T03:37:14.466Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4819270Z 2026-12-08T03:37:14.473Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4820640Z 2026-12-08T03:37:14.473Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.4821610Z 2026-12-08T03:37:14.474Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.5822720Z 2026-12-08T03:37:14.505Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.5823923Z 2026-12-08T03:37:14.506Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.5824928Z 2026-12-08T03:37:14.507Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.5995888Z 2026-12-08T03:37:14.590Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.5997240Z 2026-12-08T03:37:14.590Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.5998356Z 2026-12-08T03:37:14.591Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6051856Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.324 s -- in PATCH /clients/me
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6053994Z [INFO] Running POST /clients
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6137175Z 2026-12-08T03:37:14.600Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ClientApiTest$CreateClient]: CreateClient does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6139678Z 2026-12-08T03:37:14.604Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ClientApiTest$CreateClient
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6142388Z 2026-12-08T03:37:14.604Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ClientApiTest$CreateClient]: CreateClient does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6144726Z 2026-12-08T03:37:14.605Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.ClientApiTest]: ClientApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6146698Z 2026-12-08T03:37:14.609Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.ClientApiTest$CreateClient
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6313695Z 2026-12-08T03:37:14.613Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6315244Z 2026-12-08T03:37:14.613Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6316678Z 2026-12-08T03:37:14.615Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6478928Z 2026-12-08T03:37:14.633Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6480065Z 2026-12-08T03:37:14.633Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6480982Z 2026-12-08T03:37:14.635Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6626660Z 2026-12-08T03:37:14.650Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6627768Z 2026-12-08T03:37:14.650Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6628753Z 2026-12-08T03:37:14.651Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6725152Z 2026-12-08T03:37:14.665Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6726794Z 2026-12-08T03:37:14.665Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6757125Z 2026-12-08T03:37:14.666Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6827117Z 2026-12-08T03:37:14.674Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6828637Z 2026-12-08T03:37:14.674Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6829925Z 2026-12-08T03:37:14.675Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6929040Z 2026-12-08T03:37:14.684Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6930594Z 2026-12-08T03:37:14.684Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.6931793Z 2026-12-08T03:37:14.685Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7048043Z 2026-12-08T03:37:14.695Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7049490Z 2026-12-08T03:37:14.695Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7050492Z 2026-12-08T03:37:14.696Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7168691Z 2026-12-08T03:37:14.707Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7170293Z 2026-12-08T03:37:14.707Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7205144Z 2026-12-08T03:37:14.708Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7334015Z 2026-12-08T03:37:14.719Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7335643Z 2026-12-08T03:37:14.719Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7336962Z 2026-12-08T03:37:14.720Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7440277Z [INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.135 s -- in POST /clients
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7496671Z [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.473 s -- in com.resourceallocator.controller.ClientApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7501231Z [INFO] Running com.resourceallocator.controller.JobQueueApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7503269Z 2026-12-08T03:37:14.736Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobQueueApiTest]: JobQueueApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7505036Z 2026-12-08T03:37:14.741Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobQueueApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7506854Z 2026-12-08T03:37:14.742Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobQueueApiTest]: JobQueueApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7509034Z 2026-12-08T03:37:14.746Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobQueueApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7510034Z [INFO] Running GET /jobs/queue
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7697556Z 2026-12-08T03:37:14.748Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobQueueApiTest$JobQueue]: JobQueue does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7700580Z 2026-12-08T03:37:14.753Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobQueueApiTest$JobQueue
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7703400Z 2026-12-08T03:37:14.754Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobQueueApiTest$JobQueue]: JobQueue does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7706103Z 2026-12-08T03:37:14.754Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.controller.JobQueueApiTest]: JobQueueApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7708578Z 2026-12-08T03:37:14.758Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.controller.JobQueueApiTest$JobQueue
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7774603Z 2026-12-08T03:37:14.769Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7775903Z 2026-12-08T03:37:14.770Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7776875Z 2026-12-08T03:37:14.771Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7883233Z 2026-12-08T03:37:14.779Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7884085Z 2026-12-08T03:37:14.779Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.7884712Z 2026-12-08T03:37:14.780Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8011528Z 2026-12-08T03:37:14.790Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8020798Z 2026-12-08T03:37:14.790Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8021836Z 2026-12-08T03:37:14.790Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8150489Z 2026-12-08T03:37:14.802Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8151955Z 2026-12-08T03:37:14.802Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8153081Z 2026-12-08T03:37:14.803Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8271495Z 2026-12-08T03:37:14.816Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8273076Z 2026-12-08T03:37:14.817Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8274323Z 2026-12-08T03:37:14.818Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8359887Z 2026-12-08T03:37:14.828Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8383851Z 2026-12-08T03:37:14.829Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8384900Z 2026-12-08T03:37:14.829Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8439565Z 2026-12-08T03:37:14.838Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8441415Z 2026-12-08T03:37:14.838Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8442984Z 2026-12-08T03:37:14.839Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8604530Z 2026-12-08T03:37:14.845Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8607886Z 2026-12-08T03:37:14.845Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8609206Z 2026-12-08T03:37:14.846Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8802031Z 2026-12-08T03:37:14.862Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8803565Z 2026-12-08T03:37:14.862Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8805160Z 2026-12-08T03:37:14.863Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8831736Z 2026-12-08T03:37:14.881Z  INFO 2406 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8833507Z 2026-12-08T03:37:14.881Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+build	Build, test, and run static analysis	2026-12-08T03:37:14.8834867Z 2026-12-08T03:37:14.882Z  INFO 2406 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:14.9001396Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.145 s -- in GET /jobs/queue
+build	Build, test, and run static analysis	2026-12-08T03:37:14.9052373Z [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.158 s -- in com.resourceallocator.controller.JobQueueApiTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.9065852Z [INFO] Running com.resourceallocator.dto.ResponseListCopyTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.9091661Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.resourceallocator.dto.ResponseListCopyTest
+build	Build, test, and run static analysis	2026-12-08T03:37:14.9092637Z [INFO] Running com.resourceallocator.service.ClientServiceTest
+build	Build, test, and run static analysis	2026-12-08T03:37:15.9783643Z [INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.056 s -- in com.resourceallocator.service.ClientServiceTest
+build	Build, test, and run static analysis	2026-12-08T03:37:15.9787338Z [INFO] Running com.resourceallocator.service.JobDispatchSchedulerTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.0107922Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.resourceallocator.service.JobDispatchSchedulerTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.0163527Z [INFO] Running com.resourceallocator.service.JobServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.1407992Z 2026-12-08T03:37:16.019Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.service.JobServiceClassTest]: JobServiceClassTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:16.1427029Z 2026-12-08T03:37:16.108Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.service.JobServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.1517708Z 2026-12-08T03:37:16.114Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.service.JobServiceClassTest]: JobServiceClassTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:16.1607378Z 2026-12-08T03:37:16.135Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.service.JobServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.4135207Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.390 s -- in com.resourceallocator.service.JobServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.4146558Z [INFO] Running com.resourceallocator.service.JobDispatcherTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.6265060Z [INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.206 s -- in com.resourceallocator.service.JobDispatcherTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.6294951Z [INFO] Running com.resourceallocator.service.ResourceServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.6467897Z 2026-12-08T03:37:16.619Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.service.ResourceServiceClassTest]: ResourceServiceClassTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:16.6497188Z 2026-12-08T03:37:16.629Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.service.ResourceServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.6500609Z 2026-12-08T03:37:16.631Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.service.ResourceServiceClassTest]: ResourceServiceClassTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:16.6503493Z 2026-12-08T03:37:16.638Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.service.ResourceServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.8503632Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.221 s -- in com.resourceallocator.service.ResourceServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.8526848Z [INFO] Running com.resourceallocator.service.JobDispatcherClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.8698031Z 2026-12-08T03:37:16.841Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.service.JobDispatcherClassTest]: JobDispatcherClassTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:16.8727570Z 2026-12-08T03:37:16.850Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.service.JobDispatcherClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:16.8730767Z 2026-12-08T03:37:16.852Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.service.JobDispatcherClassTest]: JobDispatcherClassTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:16.8757405Z 2026-12-08T03:37:16.859Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.service.JobDispatcherClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.0628885Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.208 s -- in com.resourceallocator.service.JobDispatcherClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.0646212Z [INFO] Running com.resourceallocator.service.JobQueueServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.0724581Z 2026-12-08T03:37:17.051Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.service.JobQueueServiceClassTest]: JobQueueServiceClassTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:17.0728123Z 2026-12-08T03:37:17.058Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.service.JobQueueServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.0731167Z 2026-12-08T03:37:17.060Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.service.JobQueueServiceClassTest]: JobQueueServiceClassTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:17.0734265Z 2026-12-08T03:37:17.066Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.service.JobQueueServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.2777552Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.207 s -- in com.resourceallocator.service.JobQueueServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.2796628Z [INFO] Running com.resourceallocator.service.ResourceServiceTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.3547585Z [INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s -- in com.resourceallocator.service.ResourceServiceTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.3567049Z [INFO] Running com.resourceallocator.service.JobServiceTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.3954250Z [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.resourceallocator.service.JobServiceTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.3957569Z [INFO] Running com.resourceallocator.service.ClientServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.4232749Z 2026-12-08T03:37:17.393Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.service.ClientServiceClassTest]: ClientServiceClassTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:17.4281885Z 2026-12-08T03:37:17.405Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.service.ClientServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.4315880Z 2026-12-08T03:37:17.407Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.service.ClientServiceClassTest]: ClientServiceClassTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:17.4349081Z 2026-12-08T03:37:17.415Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.service.ClientServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.6207022Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.208 s -- in com.resourceallocator.service.ClientServiceClassTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.6237042Z [INFO] Running com.resourceallocator.service.JobQueueServiceTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.6837538Z [INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in com.resourceallocator.service.JobQueueServiceTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.6867153Z [INFO] Running com.resourceallocator.auth.ApiKeyAuthInterceptorTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.6914451Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.resourceallocator.auth.ApiKeyAuthInterceptorTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.6915883Z [INFO] Running com.resourceallocator.auth.ApiKeyHasherTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.7046843Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.resourceallocator.auth.ApiKeyHasherTest
+build	Build, test, and run static analysis	2026-12-08T03:37:17.7076449Z [INFO] Running com.resourceallocator.ResourceAllocatorApplicationTests
+build	Build, test, and run static analysis	2026-12-08T03:37:17.7364493Z 2026-12-08T03:37:17.699Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.ResourceAllocatorApplicationTests]: ResourceAllocatorApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:17.7375224Z 2026-12-08T03:37:17.717Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.ResourceAllocatorApplicationTests
+build	Build, test, and run static analysis	2026-12-08T03:37:17.7392289Z 2026-12-08T03:37:17.720Z  INFO 2406 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.ResourceAllocatorApplicationTests]: ResourceAllocatorApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:17.7413157Z 2026-12-08T03:37:17.729Z  INFO 2406 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.ResourceAllocatorApplicationTests
+build	Build, test, and run static analysis	2026-12-08T03:37:17.7435024Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.resourceallocator.ResourceAllocatorApplicationTests
+build	Build, test, and run static analysis	2026-12-08T03:37:17.8824926Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:17.8825752Z [INFO] Results:
+build	Build, test, and run static analysis	2026-12-08T03:37:17.8826182Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:17.8828716Z [INFO] Tests run: 254, Failures: 0, Errors: 0, Skipped: 0
+build	Build, test, and run static analysis	2026-12-08T03:37:17.8829254Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:17.8855978Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:17.8856600Z [INFO] --- jacoco:0.8.15:report (report) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:37:17.8897145Z [INFO] Loading execution data file /home/runner/work/4156-dream-team/4156-dream-team/target/jacoco.exec
+build	Build, test, and run static analysis	2026-12-08T03:37:17.9986368Z [INFO] Analyzed bundle 'resource-allocator' with 47 classes
+build	Build, test, and run static analysis	2026-12-08T03:37:18.1830629Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:18.1831554Z [INFO] --- jar:3.5.1:jar (default-jar) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:37:18.3335760Z [INFO] Building jar: /home/runner/work/4156-dream-team/4156-dream-team/target/resource-allocator-0.0.1-SNAPSHOT.jar
+build	Build, test, and run static analysis	2026-12-08T03:37:18.3946534Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:18.6970043Z [INFO] --- spring-boot:4.1.1:repackage (repackage) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:37:18.6971408Z [INFO] Replacing main artifact /home/runner/work/4156-dream-team/4156-dream-team/target/resource-allocator-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+build	Build, test, and run static analysis	2026-12-08T03:37:18.6977875Z [INFO] The original artifact has been renamed to /home/runner/work/4156-dream-team/4156-dream-team/target/resource-allocator-0.0.1-SNAPSHOT.jar.original
+build	Build, test, and run static analysis	2026-12-08T03:37:18.6978832Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:18.6979434Z [INFO] --- failsafe:3.5.6:integration-test (default) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:37:18.7482181Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+build	Build, test, and run static analysis	2026-12-08T03:37:18.7614838Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:18.7615830Z [INFO] -------------------------------------------------------
+build	Build, test, and run static analysis	2026-12-08T03:37:18.7616806Z [INFO]  T E S T S
+build	Build, test, and run static analysis	2026-12-08T03:37:18.7619024Z [INFO] -------------------------------------------------------
+build	Build, test, and run static analysis	2026-12-08T03:37:19.8678408Z [INFO] Running com.resourceallocator.integration.ClientIsolationIT
+build	Build, test, and run static analysis	2026-12-08T03:37:20.1404847Z 03:37:20.126 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.resourceallocator.integration.ClientIsolationIT]: ClientIsolationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:20.3387173Z 03:37:20.309 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.integration.ClientIsolationIT
+build	Build, test, and run static analysis	2026-12-08T03:37:20.5429012Z 03:37:20.443 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.resourceallocator.integration.ClientIsolationIT]: ClientIsolationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:20.5447616Z 03:37:20.443 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.resourceallocator.integration.PostgresIntegrationTest]: PostgresIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:20.5467735Z 03:37:20.449 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.integration.ClientIsolationIT
+build	Build, test, and run static analysis	2026-12-08T03:37:20.5470333Z 03:37:20.524 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+build	Build, test, and run static analysis	2026-12-08T03:37:20.5472294Z 03:37:20.528 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+build	Build, test, and run static analysis	2026-12-08T03:37:20.6389497Z 03:37:20.550 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+build	Build, test, and run static analysis	2026-12-08T03:37:22.9439580Z 03:37:22.912 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+build	Build, test, and run static analysis	2026-12-08T03:37:22.9476260Z 03:37:22.921 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+build	Build, test, and run static analysis	2026-12-08T03:37:23.0446690Z 03:37:22.952 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+build	Build, test, and run static analysis	2026-12-08T03:37:23.0447653Z   Server Version: 29.4.2
+build	Build, test, and run static analysis	2026-12-08T03:37:23.0448193Z   API Version: 1.54
+build	Build, test, and run static analysis	2026-12-08T03:37:23.0448511Z   Operating System: Ubuntu 26.04.1 LTS
+build	Build, test, and run static analysis	2026-12-08T03:37:23.0448869Z   Total Memory: 15983 MB
+build	Build, test, and run static analysis	2026-12-08T03:37:23.1467172Z 03:37:23.099 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling docker image: testcontainers/ryuk:0.14.0. Please be patient; this may take some time but only needs to be done once.
+build	Build, test, and run static analysis	2026-12-08T03:37:24.3469150Z 03:37:24.277 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Starting to pull image
+build	Build, test, and run static analysis	2026-12-08T03:37:24.3469931Z 03:37:24.296 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+build	Build, test, and run static analysis	2026-12-08T03:37:24.8478106Z 03:37:24.757 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  1 pending,  1 downloaded,  0 extracted, (0 bytes/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:24.8479289Z 03:37:24.839 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  2 downloaded,  0 extracted, (0 bytes/0 bytes)
+build	Build, test, and run static analysis	2026-12-08T03:37:24.8480639Z 03:37:24.840 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  2 downloaded,  1 extracted, (0 bytes/0 bytes)
+build	Build, test, and run static analysis	2026-12-08T03:37:24.8481763Z 03:37:24.842 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  2 downloaded,  2 extracted, (0 bytes/0 bytes)
+build	Build, test, and run static analysis	2026-12-08T03:37:24.8482939Z 03:37:24.843 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Image testcontainers/ryuk:0.14.0 pull took PT1.743649481S
+build	Build, test, and run static analysis	2026-12-08T03:37:24.9484714Z 03:37:24.886 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+build	Build, test, and run static analysis	2026-12-08T03:37:25.8495312Z 03:37:25.761 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 7a535a357da0f4c60b1cadcd13d8194be4be58912957af9c94939aa65545f573
+build	Build, test, and run static analysis	2026-12-08T03:37:26.2512855Z 03:37:26.196 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT1.309883788S
+build	Build, test, and run static analysis	2026-12-08T03:37:26.3515259Z 03:37:26.343 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+build	Build, test, and run static analysis	2026-12-08T03:37:26.3516675Z 03:37:26.343 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+build	Build, test, and run static analysis	2026-12-08T03:37:26.3518647Z 03:37:26.344 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+build	Build, test, and run static analysis	2026-12-08T03:37:26.3519766Z 03:37:26.347 [main] INFO tc.postgres:16-alpine -- Pulling docker image: postgres:16-alpine. Please be patient; this may take some time but only needs to be done once.
+build	Build, test, and run static analysis	2026-12-08T03:37:27.1526489Z 03:37:27.087 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Starting to pull image
+build	Build, test, and run static analysis	2026-12-08T03:37:27.1527940Z 03:37:27.088 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.6533521Z 03:37:27.553 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  9 pending,  1 downloaded,  0 extracted, (0 bytes/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.6534398Z 03:37:27.554 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  8 pending,  2 downloaded,  0 extracted, (0 bytes/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.7537250Z 03:37:27.654 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  7 pending,  3 downloaded,  0 extracted, (27 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.7540392Z 03:37:27.655 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  6 pending,  4 downloaded,  0 extracted, (27 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.7542013Z 03:37:27.656 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  5 pending,  5 downloaded,  0 extracted, (30 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.7544914Z 03:37:27.656 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  4 pending,  6 downloaded,  0 extracted, (30 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.7546289Z 03:37:27.657 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  3 pending,  7 downloaded,  0 extracted, (30 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.8537864Z 03:37:27.753 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  2 pending,  8 downloaded,  0 extracted, (63 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.8547825Z 03:37:27.754 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  1 pending,  9 downloaded,  0 extracted, (63 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.9538125Z 03:37:27.854 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  1 pending, 10 downloaded,  0 extracted, (100 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.9539582Z 03:37:27.855 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  1 pending, 10 downloaded,  1 extracted, (100 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.9541091Z 03:37:27.864 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  1 pending, 10 downloaded,  2 extracted, (100 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:27.9542450Z 03:37:27.865 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  1 pending, 10 downloaded,  3 extracted, (100 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:28.0538275Z 03:37:27.954 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  1 pending, 11 downloaded,  3 extracted, (109 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:28.0539226Z 03:37:27.954 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  1 pending, 11 downloaded,  4 extracted, (109 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:28.0540343Z 03:37:27.959 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  1 pending, 11 downloaded,  5 extracted, (109 MB/? MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:28.4544327Z 03:37:28.453 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  0 pending, 12 downloaded,  5 extracted, (109 MB/109 MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:29.8582531Z 03:37:29.854 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  0 pending, 12 downloaded,  6 extracted, (109 MB/109 MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:29.9584313Z 03:37:29.858 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  0 pending, 12 downloaded,  7 extracted, (109 MB/109 MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:29.9586110Z 03:37:29.859 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  0 pending, 12 downloaded,  8 extracted, (109 MB/109 MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:29.9587330Z 03:37:29.943 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  0 pending, 12 downloaded,  9 extracted, (109 MB/109 MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:29.9589341Z 03:37:29.945 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pulling image layers:  0 pending, 12 downloaded, 10 extracted, (109 MB/109 MB)
+build	Build, test, and run static analysis	2026-12-08T03:37:29.9590880Z 03:37:29.946 [docker-java-stream--180489640] INFO tc.postgres:16-alpine -- Pull complete. 12 layers, pulled in 2s (downloaded 109 MB at 54 MB/s)
+build	Build, test, and run static analysis	2026-12-08T03:37:29.9591932Z 03:37:29.946 [main] INFO tc.postgres:16-alpine -- Image postgres:16-alpine pull took PT3.598740877S
+build	Build, test, and run static analysis	2026-12-08T03:37:30.0584809Z 03:37:29.982 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+build	Build, test, and run static analysis	2026-12-08T03:37:31.9615002Z 03:37:31.957 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: 251851bd0991cda07bdd09a92c6e9d43c4d52c9c3ac336d9a0a4d0df9450f426
+build	Build, test, and run static analysis	2026-12-08T03:37:33.5658363Z 03:37:33.555 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT3.573118459S
+build	Build, test, and run static analysis	2026-12-08T03:37:33.5676781Z 03:37:33.556 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:32769/test?loggerLevel=OFF)
+build	Build, test, and run static analysis	2026-12-08T03:37:33.6649218Z 03:37:33.603 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+build	Build, test, and run static analysis	2026-12-08T03:37:33.9695868Z 
+build	Build, test, and run static analysis	2026-12-08T03:37:33.9696489Z   .   ____          _            __ _ _
+build	Build, test, and run static analysis	2026-12-08T03:37:33.9746205Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+build	Build, test, and run static analysis	2026-12-08T03:37:33.9776155Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+build	Build, test, and run static analysis	2026-12-08T03:37:33.9796190Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+build	Build, test, and run static analysis	2026-12-08T03:37:33.9796849Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+build	Build, test, and run static analysis	2026-12-08T03:37:33.9797475Z  =========|_|==============|___/=/_/_/_/
+build	Build, test, and run static analysis	2026-12-08T03:37:33.9797906Z 
+build	Build, test, and run static analysis	2026-12-08T03:37:33.9798317Z  :: Spring Boot ::                (v4.1.1)
+build	Build, test, and run static analysis	2026-12-08T03:37:33.9798722Z 
+build	Build, test, and run static analysis	2026-12-08T03:37:34.0677118Z 2026-12-08T03:37:34.023Z  INFO 2493 --- [           main] c.r.integration.ClientIsolationIT        : Starting ClientIsolationIT using Java 17.0.21.1 with PID 2493 (started by runner in /home/runner/work/4156-dream-team/4156-dream-team)
+build	Build, test, and run static analysis	2026-12-08T03:37:34.0706535Z 2026-12-08T03:37:34.025Z  INFO 2493 --- [           main] c.r.integration.ClientIsolationIT        : No active profile set, falling back to 1 default profile: "default"
+build	Build, test, and run static analysis	2026-12-08T03:37:34.9680299Z 2026-12-08T03:37:34.927Z  INFO 2493 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+build	Build, test, and run static analysis	2026-12-08T03:37:35.0679749Z 2026-12-08T03:37:34.992Z  INFO 2493 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 54 ms. Found 3 JPA repository interfaces.
+build	Build, test, and run static analysis	2026-12-08T03:37:35.7695121Z 2026-12-08T03:37:35.750Z  INFO 2493 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+build	Build, test, and run static analysis	2026-12-08T03:37:35.7697810Z 2026-12-08T03:37:35.765Z  INFO 2493 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+build	Build, test, and run static analysis	2026-12-08T03:37:35.7700190Z 2026-12-08T03:37:35.766Z  INFO 2493 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+build	Build, test, and run static analysis	2026-12-08T03:37:35.8720563Z 2026-12-08T03:37:35.808Z  INFO 2493 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1751 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:36.2728450Z 2026-12-08T03:37:36.173Z  INFO 2493 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+build	Build, test, and run static analysis	2026-12-08T03:37:36.5738426Z 2026-12-08T03:37:36.530Z  INFO 2493 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@76e6c44
+build	Build, test, and run static analysis	2026-12-08T03:37:36.5740193Z 2026-12-08T03:37:36.532Z  INFO 2493 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+build	Build, test, and run static analysis	2026-12-08T03:37:36.5741812Z 2026-12-08T03:37:36.563Z  INFO 2493 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32769/test?loggerLevel=OFF (PostgreSQL 16.16)
+build	Build, test, and run static analysis	2026-12-08T03:37:36.6742813Z 2026-12-08T03:37:36.637Z  INFO 2493 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+build	Build, test, and run static analysis	2026-12-08T03:37:36.6745783Z 2026-12-08T03:37:36.642Z  INFO 2493 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.022s)
+build	Build, test, and run static analysis	2026-12-08T03:37:36.6747169Z 2026-12-08T03:37:36.664Z  INFO 2493 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+build	Build, test, and run static analysis	2026-12-08T03:37:36.7750248Z 2026-12-08T03:37:36.719Z  INFO 2493 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+build	Build, test, and run static analysis	2026-12-08T03:37:36.7752266Z 2026-12-08T03:37:36.732Z  INFO 2493 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create initial schema"
+build	Build, test, and run static analysis	2026-12-08T03:37:36.8767134Z 2026-12-08T03:37:36.790Z  INFO 2493 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - cascade job resource on resource delete"
+build	Build, test, and run static analysis	2026-12-08T03:37:36.8776774Z 2026-12-08T03:37:36.814Z  INFO 2493 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.052s)
+build	Build, test, and run static analysis	2026-12-08T03:37:36.9845953Z 2026-12-08T03:37:36.938Z  INFO 2493 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+build	Build, test, and run static analysis	2026-12-08T03:37:37.0852152Z 2026-12-08T03:37:37.021Z  INFO 2493 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+build	Build, test, and run static analysis	2026-12-08T03:37:37.5879132Z 2026-12-08T03:37:37.573Z  INFO 2493 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+build	Build, test, and run static analysis	2026-12-08T03:37:37.7917435Z 2026-12-08T03:37:37.694Z  INFO 2493 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+build	Build, test, and run static analysis	2026-12-08T03:37:37.7946308Z 	Database JDBC URL [jdbc:postgresql://localhost:32769/test?loggerLevel=OFF]
+build	Build, test, and run static analysis	2026-12-08T03:37:37.7947149Z 	Database driver: PostgreSQL JDBC Driver
+build	Build, test, and run static analysis	2026-12-08T03:37:37.7966179Z 	Database dialect: PostgreSQLDialect
+build	Build, test, and run static analysis	2026-12-08T03:37:37.8006922Z 	Database version: 16.16
+build	Build, test, and run static analysis	2026-12-08T03:37:37.8028575Z 	Default catalog/schema: test/public
+build	Build, test, and run static analysis	2026-12-08T03:37:37.8036053Z 	Autocommit mode: undefined/unknown
+build	Build, test, and run static analysis	2026-12-08T03:37:37.8043953Z 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+build	Build, test, and run static analysis	2026-12-08T03:37:37.8044528Z 	JDBC fetch size: none
+build	Build, test, and run static analysis	2026-12-08T03:37:37.8044966Z 	Pool: DataSourceConnectionProvider
+build	Build, test, and run static analysis	2026-12-08T03:37:37.8045583Z 	Minimum pool size: undefined/unknown
+build	Build, test, and run static analysis	2026-12-08T03:37:37.8046067Z 	Maximum pool size: undefined/unknown
+build	Build, test, and run static analysis	2026-12-08T03:37:38.7896594Z 2026-12-08T03:37:38.767Z  INFO 2493 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+build	Build, test, and run static analysis	2026-12-08T03:37:38.8917519Z 2026-12-08T03:37:38.817Z  INFO 2493 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+build	Build, test, and run static analysis	2026-12-08T03:37:38.9902572Z 2026-12-08T03:37:38.905Z  INFO 2493 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+build	Build, test, and run static analysis	2026-12-08T03:37:40.5043547Z 2026-12-08T03:37:40.468Z  INFO 2493 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+build	Build, test, and run static analysis	2026-12-08T03:37:40.6008704Z 2026-12-08T03:37:40.539Z  INFO 2493 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 32813 (http) with context path '/'
+build	Build, test, and run static analysis	2026-12-08T03:37:40.6010596Z 2026-12-08T03:37:40.551Z  INFO 2493 --- [           main] c.r.integration.ClientIsolationIT        : Started ClientIsolationIT in 6.959 seconds (process running for 21.752)
+build	Build, test, and run static analysis	2026-12-08T03:37:40.8357611Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+build	Build, test, and run static analysis	2026-12-08T03:37:41.4071999Z 2026-12-08T03:37:41.368Z  INFO 2493 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+build	Build, test, and run static analysis	2026-12-08T03:37:41.4086863Z 2026-12-08T03:37:41.368Z  INFO 2493 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+build	Build, test, and run static analysis	2026-12-08T03:37:41.4113764Z 2026-12-08T03:37:41.369Z  INFO 2493 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+build	Build, test, and run static analysis	2026-12-08T03:37:42.6396786Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.73 s -- in com.resourceallocator.integration.ClientIsolationIT
+build	Build, test, and run static analysis	2026-12-08T03:37:42.6426171Z [INFO] Running com.resourceallocator.integration.PostgresSchemaIT
+build	Build, test, and run static analysis	2026-12-08T03:37:42.6428153Z 2026-12-08T03:37:42.590Z  INFO 2493 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.integration.PostgresSchemaIT]: PostgresSchemaIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:42.6430921Z 2026-12-08T03:37:42.595Z  INFO 2493 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.integration.PostgresSchemaIT
+build	Build, test, and run static analysis	2026-12-08T03:37:42.6433607Z 2026-12-08T03:37:42.596Z  INFO 2493 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.integration.PostgresSchemaIT]: PostgresSchemaIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:42.6436814Z 2026-12-08T03:37:42.596Z  INFO 2493 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.integration.PostgresIntegrationTest]: PostgresIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:42.6439601Z 2026-12-08T03:37:42.600Z  INFO 2493 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.integration.PostgresSchemaIT
+build	Build, test, and run static analysis	2026-12-08T03:37:42.8176979Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.214 s -- in com.resourceallocator.integration.PostgresSchemaIT
+build	Build, test, and run static analysis	2026-12-08T03:37:42.8196466Z [INFO] Running com.resourceallocator.integration.JobLifecycleIT
+build	Build, test, and run static analysis	2026-12-08T03:37:42.8220283Z 2026-12-08T03:37:42.806Z  INFO 2493 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.integration.JobLifecycleIT]: JobLifecycleIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:42.8247546Z 2026-12-08T03:37:42.811Z  INFO 2493 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.integration.JobLifecycleIT
+build	Build, test, and run static analysis	2026-12-08T03:37:42.8250564Z 2026-12-08T03:37:42.812Z  INFO 2493 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.integration.JobLifecycleIT]: JobLifecycleIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:42.8253998Z 2026-12-08T03:37:42.813Z  INFO 2493 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.integration.PostgresIntegrationTest]: PostgresIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:42.8257550Z 2026-12-08T03:37:42.817Z  INFO 2493 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.integration.JobLifecycleIT
+build	Build, test, and run static analysis	2026-12-08T03:37:43.7304198Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.915 s -- in com.resourceallocator.integration.JobLifecycleIT
+build	Build, test, and run static analysis	2026-12-08T03:37:43.7305804Z [INFO] Running com.resourceallocator.integration.ConcurrencyIT
+build	Build, test, and run static analysis	2026-12-08T03:37:43.7363949Z 2026-12-08T03:37:43.723Z  INFO 2493 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.integration.ConcurrencyIT]: ConcurrencyIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:43.7366838Z 2026-12-08T03:37:43.728Z  INFO 2493 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.integration.ConcurrencyIT
+build	Build, test, and run static analysis	2026-12-08T03:37:43.7368645Z 2026-12-08T03:37:43.729Z  INFO 2493 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.integration.ConcurrencyIT]: ConcurrencyIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:43.7370899Z 2026-12-08T03:37:43.729Z  INFO 2493 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.resourceallocator.integration.PostgresIntegrationTest]: PostgresIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+build	Build, test, and run static analysis	2026-12-08T03:37:43.7373563Z 2026-12-08T03:37:43.733Z  INFO 2493 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.resourceallocator.ResourceAllocatorApplication for test class com.resourceallocator.integration.ConcurrencyIT
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3980442Z 2026-12-08T03:37:44.377Z  WARN 2493 --- [o-auto-1-exec-2] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3984259Z 2026-12-08T03:37:44.377Z  WARN 2493 --- [o-auto-1-exec-2] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "organization_org_name_key"
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3985767Z   Detail: Key (org_name)=(acme) already exists.
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3986657Z 2026-12-08T03:37:44.378Z  WARN 2493 --- [o-auto-1-exec-9] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3987979Z 2026-12-08T03:37:44.378Z  WARN 2493 --- [o-auto-1-exec-9] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "organization_org_name_key"
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3989291Z   Detail: Key (org_name)=(acme) already exists.
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3990154Z 2026-12-08T03:37:44.378Z  WARN 2493 --- [o-auto-1-exec-6] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3992675Z 2026-12-08T03:37:44.378Z  WARN 2493 --- [o-auto-1-exec-8] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3994006Z 2026-12-08T03:37:44.378Z  WARN 2493 --- [o-auto-1-exec-6] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "organization_org_name_key"
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3995052Z   Detail: Key (org_name)=(acme) already exists.
+build	Build, test, and run static analysis	2026-12-08T03:37:44.3996131Z 2026-12-08T03:37:44.378Z  WARN 2493 --- [o-auto-1-exec-8] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "organization_org_name_key"
+build	Build, test, and run static analysis	2026-12-08T03:37:44.4002158Z   Detail: Key (org_name)=(acme) already exists.
+build	Build, test, and run static analysis	2026-12-08T03:37:44.4003159Z 2026-12-08T03:37:44.378Z  WARN 2493 --- [o-auto-1-exec-7] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+build	Build, test, and run static analysis	2026-12-08T03:37:44.4004701Z 2026-12-08T03:37:44.378Z  WARN 2493 --- [o-auto-1-exec-1] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+build	Build, test, and run static analysis	2026-12-08T03:37:44.4006207Z 2026-12-08T03:37:44.378Z  WARN 2493 --- [o-auto-1-exec-7] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "organization_org_name_key"
+build	Build, test, and run static analysis	2026-12-08T03:37:44.4007259Z   Detail: Key (org_name)=(acme) already exists.
+build	Build, test, and run static analysis	2026-12-08T03:37:44.4008223Z 2026-12-08T03:37:44.378Z  WARN 2493 --- [o-auto-1-exec-1] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "organization_org_name_key"
+build	Build, test, and run static analysis	2026-12-08T03:37:44.4009242Z   Detail: Key (org_name)=(acme) already exists.
+build	Build, test, and run static analysis	2026-12-08T03:37:44.5137413Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.785 s -- in com.resourceallocator.integration.ConcurrencyIT
+build	Build, test, and run static analysis	2026-12-08T03:37:44.9238544Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:44.9238884Z [INFO] Results:
+build	Build, test, and run static analysis	2026-12-08T03:37:44.9239185Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:44.9242773Z [INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+build	Build, test, and run static analysis	2026-12-08T03:37:44.9243224Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:44.9280972Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:44.9281424Z [INFO] --- failsafe:3.5.6:verify (default) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:37:45.9697123Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:45.9697734Z [INFO] >>> pmd:3.28.0:check (pmd) > :pmd @ resource-allocator >>>
+build	Build, test, and run static analysis	2026-12-08T03:37:46.0216561Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:46.0217184Z [INFO] --- pmd:3.28.0:pmd (pmd) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:37:46.2267499Z [WARNING] Unable to locate Source XRef to link to -- DISABLED
+build	Build, test, and run static analysis	2026-12-08T03:37:46.2268436Z [WARNING] Unable to locate Source XRef to link to -- DISABLED
+build	Build, test, and run static analysis	2026-12-08T03:37:46.2369965Z [INFO] PMD version: 7.28.0
+build	Build, test, and run static analysis	2026-12-08T03:37:46.7653645Z [WARNING] Warning at /home/runner/work/4156-dream-team/4156-dream-team/target/pmd/rulesets/001-maven-pmd-plugin-default.xml:64:5
+build	Build, test, and run static analysis	2026-12-08T03:37:46.7679537Z  62|     <rule ref="category/java/errorprone.xml/AvoidUsingOctalValues" />
+build	Build, test, and run static analysis	2026-12-08T03:37:46.7726705Z  63|     <rule ref="category/java/errorprone.xml/BrokenNullCheck" />
+build	Build, test, and run static analysis	2026-12-08T03:37:46.7727642Z  64|     <rule ref="category/java/errorprone.xml/CheckSkipResult" />
+build	Build, test, and run static analysis	2026-12-08T03:37:46.7756739Z          ^^^^^ Discontinue using Rule name category/java/errorprone.xml/CheckSkipResult as it is scheduled for removal from PMD. PMD 8.0.0 will remove support for this Rule.
+build	Build, test, and run static analysis	2026-12-08T03:37:46.7785738Z 
+build	Build, test, and run static analysis	2026-12-08T03:37:46.7816224Z  65|     <rule ref="category/java/errorprone.xml/ClassCastExceptionWithToArray" />
+build	Build, test, and run static analysis	2026-12-08T03:37:46.7817167Z  66|     <rule ref="category/java/errorprone.xml/DontUseFloatTypeForLoopIndices" />
+build	Build, test, and run static analysis	2026-12-08T03:37:46.8957153Z [WARNING] Warning at /home/runner/work/4156-dream-team/4156-dream-team/target/pmd/rulesets/001-maven-pmd-plugin-default.xml:75:5
+build	Build, test, and run static analysis	2026-12-08T03:37:46.8961564Z  73|     <rule ref="category/java/errorprone.xml/UnnecessaryConversionTemporary" />
+build	Build, test, and run static analysis	2026-12-08T03:37:46.8962689Z  74|     <rule ref="category/java/errorprone.xml/UnusedNullCheckInEquals" />
+build	Build, test, and run static analysis	2026-12-08T03:37:46.8963571Z  75|     <rule ref="category/java/errorprone.xml/UselessPureMethodCall" />
+build	Build, test, and run static analysis	2026-12-08T03:37:46.8964879Z          ^^^^^ Discontinue using Rule name category/java/errorprone.xml/UselessPureMethodCall as it is scheduled for removal from PMD. PMD 8.0.0 will remove support for this Rule.
+build	Build, test, and run static analysis	2026-12-08T03:37:46.8966072Z 
+build	Build, test, and run static analysis	2026-12-08T03:37:46.8966323Z  76| 
+build	Build, test, and run static analysis	2026-12-08T03:37:46.8966853Z  77|     <rule ref="category/java/multithreading.xml/AvoidThreadGroup" />
+build	Build, test, and run static analysis	2026-12-08T03:37:47.3147537Z [WARNING] Warning at /home/runner/work/4156-dream-team/4156-dream-team/target/pmd/rulesets/001-maven-pmd-plugin-default.xml:64:5
+build	Build, test, and run static analysis	2026-12-08T03:37:47.3166621Z  62|     <rule ref="category/java/errorprone.xml/AvoidUsingOctalValues" />
+build	Build, test, and run static analysis	2026-12-08T03:37:47.3186324Z  63|     <rule ref="category/java/errorprone.xml/BrokenNullCheck" />
+build	Build, test, and run static analysis	2026-12-08T03:37:47.3206563Z  64|     <rule ref="category/java/errorprone.xml/CheckSkipResult" />
+build	Build, test, and run static analysis	2026-12-08T03:37:47.3208335Z          ^^^^^ Discontinue using Rule name category/java/errorprone.xml/CheckSkipResult as it is scheduled for removal from PMD. PMD 8.0.0 will remove support for this Rule.
+build	Build, test, and run static analysis	2026-12-08T03:37:47.3209396Z 
+build	Build, test, and run static analysis	2026-12-08T03:37:47.3209954Z  65|     <rule ref="category/java/errorprone.xml/ClassCastExceptionWithToArray" />
+build	Build, test, and run static analysis	2026-12-08T03:37:47.3210863Z  66|     <rule ref="category/java/errorprone.xml/DontUseFloatTypeForLoopIndices" />
+build	Build, test, and run static analysis	2026-12-08T03:37:47.4357021Z [WARNING] Warning at /home/runner/work/4156-dream-team/4156-dream-team/target/pmd/rulesets/001-maven-pmd-plugin-default.xml:75:5
+build	Build, test, and run static analysis	2026-12-08T03:37:47.4386468Z  73|     <rule ref="category/java/errorprone.xml/UnnecessaryConversionTemporary" />
+build	Build, test, and run static analysis	2026-12-08T03:37:47.4396389Z  74|     <rule ref="category/java/errorprone.xml/UnusedNullCheckInEquals" />
+build	Build, test, and run static analysis	2026-12-08T03:37:47.4438266Z  75|     <rule ref="category/java/errorprone.xml/UselessPureMethodCall" />
+build	Build, test, and run static analysis	2026-12-08T03:37:47.4464512Z          ^^^^^ Discontinue using Rule name category/java/errorprone.xml/UselessPureMethodCall as it is scheduled for removal from PMD. PMD 8.0.0 will remove support for this Rule.
+build	Build, test, and run static analysis	2026-12-08T03:37:47.4497399Z 
+build	Build, test, and run static analysis	2026-12-08T03:37:47.4497991Z  76| 
+build	Build, test, and run static analysis	2026-12-08T03:37:47.4526591Z  77|     <rule ref="category/java/multithreading.xml/AvoidThreadGroup" />
+build	Build, test, and run static analysis	2026-12-08T03:37:47.5753479Z [WARNING] Adding current platform /usr/lib/jvm/temurin-17-jdk-amd64/lib/jrt-fs.jar to auxClasspath, which could be the wrong java version. Please add the correct jrt-fs.jar explicitly to the auxClasspath. See https://docs.pmd-code.org/latest/pmd_languages_java.html#providing-the-auxiliary-classpath Set env var PMD_JAVA_DISABLE_AUX_CLASSPATH_WARNINGS=true to disable this warning.
+build	Build, test, and run static analysis	2026-12-08T03:37:49.7928354Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.1.1/spring-boot-starter-parent-4.1.1-site.xml
+build	Build, test, and run static analysis	2026-12-08T03:37:50.0840721Z [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.1.1/spring-boot-dependencies-4.1.1-site.xml
+build	Build, test, and run static analysis	2026-12-08T03:37:50.1223969Z [WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+build	Build, test, and run static analysis	2026-12-08T03:37:50.1246329Z [INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+build	Build, test, and run static analysis	2026-12-08T03:37:50.4561385Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:50.4576388Z [INFO] <<< pmd:3.28.0:check (pmd) < :pmd @ resource-allocator <<<
+build	Build, test, and run static analysis	2026-12-08T03:37:50.4577164Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:50.4577588Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:50.4578122Z [INFO] --- pmd:3.28.0:check (pmd) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:37:50.4595240Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:50.4596135Z [INFO] >>> spotbugs:4.9.3.0:check (spotbugs) > :spotbugs @ resource-allocator >>>
+build	Build, test, and run static analysis	2026-12-08T03:37:50.4614164Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:50.4614832Z [INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:37:51.2246706Z [INFO] Fork Value is true
+build	Build, test, and run static analysis	2026-12-08T03:37:58.3841362Z      [java] The following classes needed for analysis were missing:
+build	Build, test, and run static analysis	2026-12-08T03:37:58.3841876Z      [java]   toString
+build	Build, test, and run static analysis	2026-12-08T03:37:58.3842146Z      [java]   equals
+build	Build, test, and run static analysis	2026-12-08T03:37:58.3842319Z      [java]   hashCode
+build	Build, test, and run static analysis	2026-12-08T03:37:58.3842548Z      [java]   apply
+build	Build, test, and run static analysis	2026-12-08T03:37:58.3842764Z      [java]   test
+build	Build, test, and run static analysis	2026-12-08T03:37:58.3842984Z      [java]   makeConcatWithConstants
+build	Build, test, and run static analysis	2026-12-08T03:37:58.3843217Z      [java]   applyAsInt
+build	Build, test, and run static analysis	2026-12-08T03:37:58.3843412Z      [java]   get
+build	Build, test, and run static analysis	2026-12-08T03:37:58.4210977Z [INFO] Done SpotBugs Analysis....
+build	Build, test, and run static analysis	2026-12-08T03:37:58.7237492Z [WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+build	Build, test, and run static analysis	2026-12-08T03:37:58.7266744Z [INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+build	Build, test, and run static analysis	2026-12-08T03:37:59.0976538Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1016641Z [INFO] <<< spotbugs:4.9.3.0:check (spotbugs) < :spotbugs @ resource-allocator <<<
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1025798Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1056003Z [INFO] 
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1076251Z [INFO] --- spotbugs:4.9.3.0:check (spotbugs) @ resource-allocator ---
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1416848Z [INFO] BugInstance size is 0
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1430522Z [INFO] Error size is 0
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1456066Z [INFO] No errors/warnings found
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1486279Z [INFO] ------------------------------------------------------------------------
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1506151Z [INFO] BUILD SUCCESS
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1506633Z [INFO] ------------------------------------------------------------------------
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1507105Z [INFO] Total time:  01:07 min
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1507423Z [INFO] Finished at: 2026-12-08T03:37:59Z
+build	Build, test, and run static analysis	2026-12-08T03:37:59.1507859Z [INFO] ------------------------------------------------------------------------
+build	Upload reports	﻿2026-12-08T03:37:59.2913675Z ##[group]Run actions/upload-artifact@v4
+build	Upload reports	2026-12-08T03:37:59.2913936Z with:
+build	Upload reports	2026-12-08T03:37:59.2914103Z   name: reports
+build	Upload reports	2026-12-08T03:37:59.2914557Z   path: target/site/jacoco/
+build	Upload reports	target/checkstyle-result.xml
+build	Upload reports	target/pmd.xml
+build	Upload reports	target/spotbugsXml.xml
+build	Upload reports	target/surefire-reports/
+build	Upload reports	target/failsafe-reports/
+build	Upload reports	
+build	Upload reports	2026-12-08T03:37:59.2915081Z   if-no-files-found: ignore
+build	Upload reports	2026-12-08T03:37:59.2915286Z   compression-level: 6
+build	Upload reports	2026-12-08T03:37:59.2915680Z   overwrite: false
+build	Upload reports	2026-12-08T03:37:59.2915866Z   include-hidden-files: false
+build	Upload reports	2026-12-08T03:37:59.2916069Z env:
+build	Upload reports	2026-12-08T03:37:59.2916307Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Upload reports	2026-12-08T03:37:59.2916687Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Upload reports	2026-12-08T03:37:59.2916984Z ##[endgroup]
+build	Upload reports	2026-12-08T03:37:59.4391339Z (node:3321) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Upload reports	2026-12-08T03:37:59.4391980Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Upload reports	2026-12-08T03:37:59.4711280Z Multiple search paths detected. Calculating the least common ancestor of all paths
+build	Upload reports	2026-12-08T03:37:59.4722633Z The least common ancestor is /home/runner/work/4156-dream-team/4156-dream-team/target. This will be the root directory of the artifact
+build	Upload reports	2026-12-08T03:37:59.4723497Z With the provided path, there will be 184 files uploaded
+build	Upload reports	2026-12-08T03:37:59.4724123Z Artifact name is valid!
+build	Upload reports	2026-12-08T03:37:59.4724416Z Root directory input is valid!
+build	Upload reports	2026-12-08T03:37:59.8565860Z Beginning upload of artifact content to blob storage
+build	Upload reports	2026-12-08T03:38:00.0152773Z (node:3321) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+build	Upload reports	2026-12-08T03:38:00.6710325Z Uploaded bytes 540628
+build	Upload reports	2026-12-08T03:38:00.7502280Z Finished uploading artifact content to blob storage!
+build	Upload reports	2026-12-08T03:38:00.7503060Z SHA256 digest of uploaded artifact zip is f5caddd609f03ad63477d6022a51e3c0c10d9f07e614cbc23e82d54a0cabb2c4
+build	Upload reports	2026-12-08T03:38:00.7503990Z Finalizing artifact upload
+build	Upload reports	2026-12-08T03:38:01.1228162Z Artifact reports.zip successfully finalized. Artifact ID 16130484978
+build	Upload reports	2026-12-08T03:38:01.1229031Z Artifact reports has been successfully uploaded! Final size is 540628 bytes. Artifact ID is 16130484978
+build	Upload reports	2026-12-08T03:38:01.1234614Z Artifact download URL: https://github.com/pranmod01/4156-dream-team/actions/runs/47980084595/artifacts/16130484978
+build	Post Set up JDK 17	﻿2026-12-08T03:38:01.1427648Z Post job cleanup.
+build	Post Set up JDK 17	2026-12-08T03:38:01.2558760Z (node:3334) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Post Set up JDK 17	2026-12-08T03:38:01.2559431Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Post Set up JDK 17	2026-12-08T03:38:01.2562951Z Cache hit occurred on the primary key setup-java-Linux-x64-maven-828ce6d8a7bb41a991dd2935a42af13ef465cf16ece9d7fb11098fd913727a38, not saving cache.
+build	Post Run actions/checkout@v4	﻿2026-12-08T03:38:01.2741040Z Post job cleanup.
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.3553704Z [command]/usr/bin/git version
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.3584460Z git version 2.56.1
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.3624997Z Temporarily overriding HOME='/home/runner/work/_temp/ed966e62-c56e-4dce-82ab-e7ce337848f1' before making global git config changes
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.3626675Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.3631413Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4156-dream-team/4156-dream-team
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.3699429Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.3745708Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.4078961Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.4120886Z http.https://github.com/.extraheader
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.4143542Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.4216862Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.4559158Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Run actions/checkout@v4	2026-12-08T03:38:01.4589737Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Complete job	﻿2026-12-08T03:38:01.4964199Z Cleaning up orphan processes
+build	Complete job	2026-12-08T03:38:01.5271868Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
