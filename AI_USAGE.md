@@ -42,7 +42,7 @@ we edited it by hand afterwards.
 
 ## Token totals
 
-**Grand total, all tools, all members: 127,863,695 tokens** (as of 2026-12-07)
+**Grand total, all tools, all members: 138,678,386 tokens** (as of 2026-12-07)
 
 | Tool | Member | Input | Output | Cache write | Cache read | Total |
 |---|---|---:|---:|---:|---:|---:|
@@ -50,7 +50,8 @@ we edited it by hand afterwards.
 | Claude Code | Mahsa Mohajeri | 602 | 249,193 | 1,884,481 | 31,753,162 | 33,887,438 |
 | Claude (claude.ai app) | Rob Stott | 294 | 146,370 | 1,501,934 | 39,096,729 | 40,745,327 |
 | Claude Code | Nicholas Keung | 394 | 150,227 | 1,194,101 | 17,517,996 | 18,862,718 |
-| **All** | | **1,928** | **805,267** | **5,378,273** | **121,678,227** | **127,863,695** |
+| Claude (claude.ai app) | Leila Erhili | 146 | 34,320 | 195,068 | 10,585,157 | 10,814,691 |
+| **All** | | **2,074** | **839,587** | **5,573,341** | **132,263,384** | **138,678,386** |
 
 
 ### How to get your token counts
@@ -730,8 +731,8 @@ deleting it).
 0 Checkstyle/PMD/SpotBugs findings. The integration tests need Docker, so
 they run in CI on the PR.
 
-**Tokens (estimate):** ~40,000 / ~10,000 / 0 / 0 / **~50,000**
-(the claude.ai app doesn't report tokens; estimated as characters ÷ 4)
+**Tokens:** 146 / 34,320 / 195,068 / 10,585,157 / **10,814,691**
+(measured with the claude.ai app's usage report at the end of the session)
 
 ### 2026-12-01 to 2026-12-06 — Nicholas Keung — Claude Code / Claude Opus 5.5
 **Session ID:** 2e7c53d4-7821-498b-899a-4686e5aed0d8
