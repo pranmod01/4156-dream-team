@@ -133,6 +133,7 @@ tracking, and finish the project's build/tooling setup.
 **How we used/checked the output:** Reviewed the design gaps as a team
 discussion list. Ran `./mvnw clean verify` locally: 0 Checkstyle violations,
 PMD passes, 1/1 tests pass, build succeeds.
+
 **Tokens:** 88 / 33,564 / 67,993 / 3,400,497 / **3,502,142** (final, from
 `./scripts/ai-token-usage.sh`)
 
@@ -178,6 +179,7 @@ endpoints.
 **How we used/checked the output:** Pranati Modumudi reviewed every line of
 the generated code and tests on 2026-10-15 and accepted it without changes.
 Ran `./mvnw verify`: 47/47 tests pass (13 new), 0 Checkstyle violations.
+
 **Tokens:** 116 / 39,996 / 177,905 / 4,825,069 / **5,043,086** (final, from
 `./scripts/ai-token-usage.sh f7093d4f-43d7-4447-8307-277e0247936d`).
 
@@ -214,6 +216,7 @@ resources endpoints.
 
 **How we used/checked the output:** Ran `./mvnw verify`: 49/49 tests pass
 (2 new), 0 Checkstyle violations. Pending review by Pranati Modumudi.
+
 **Tokens:** 44 / 12,774 / 40,723 / 1,428,328 / **1,481,869** (final, from
 `./scripts/ai-token-usage.sh af5637d8-aeb4-48d3-bcbf-0afaab158dec`). 
 
@@ -281,6 +284,7 @@ Resource Status endpoint (#29).
 approved by Pranati Modumudi before it was made. Ran `./mvnw clean verify`:
 120/120 tests pass, 0 Checkstyle and 0 PMD violations, 93.7% branch
 coverage.
+
 **Tokens:** 238 / 96,938 / 352,117 / 15,390,971 / **15,840,264** (final, from
 `./scripts/ai-token-usage.sh 5c52e294-7473-4cde-ad13-ef2edb65b609`).
 
@@ -447,6 +451,7 @@ delete job (#5).
 classes. Opened PR #20, which CI passed and 2D-Cone reviewed and approved
 before I merged it. The review's documentation suggestions went into PR #21.
 After the 404 change, `./mvnw verify` passes with 105/105 tests.
+
 **Tokens:** 180 / 101,577 / 1,099,948 / 14,757,875 / **15,959,580** (final, whole
 session, 2026-10-19 to 2026-10-28. The session was
 started from the parent folder `~/Projects/dream-team`, so
@@ -499,6 +504,7 @@ iteration.
 **How we used/checked the output:** Reviewed the code and docs, fixed the
 README wording, and ran `client/e2e.sh` against the service locally: 30/30
 checks pass. Merged in #46.
+
 **Tokens:** 200 / 90,000 / 650,000 / 21,259,800 / **22,000,000**
 
 ### 2026-10-17 to 2026-10-22 — Leila Erhili — Claude Code / Claude Opus 5.5
@@ -563,6 +569,7 @@ Her original endpoints (#7, #8, #10, commit `48da62c`) carry no AI markers.
 **How we used/checked the output:** Ran `./mvnw clean verify` locally:
 152/152 tests pass (18 new integration tests), 0 Checkstyle and PMD
 violations.
+
 **Tokens:** 104 / 50,241 / 262,144 / 4,325,855 / **4,638,344** (final, whole
 session, 2026-11-07 to 2026-11-23. The session was started from the
 parent folder `~/Projects/dream-team`, so `./scripts/ai-token-usage.sh`
@@ -601,6 +608,7 @@ test before using them. To check the new test can fail, the AI removed the
 dispatch from `ClientService.updateLimits`: the test failed ("expected
 RUNNING but was QUEUED"), then passed once the code was restored.
 `./mvnw verify` passes: 183 tests, no Checkstyle, PMD or SpotBugs findings.
+
 **Tokens:** 170 / 48,324 / 218,181 / 7,140,894 / **7,407,569** (as of this commit. Logged in
 `~/.claude-work/projects/` under the parent folder, so
 `./scripts/ai-token-usage.sh` doesn't find it.)
@@ -662,6 +670,7 @@ No files were directly modified by AI. Changes to the following files were sugge
 - `src/main/resources/application.yaml`: explicitly set default port for our service
 - `pom.xml`: Adding Cloud SQL socket connector
 **How we used/checked the output:** The service was deployed on GCP, and failed builds could be tracked on the console. The deployed service was tested using Postman, testing each endpoint and verifying the outputs. The code still builds successfully using `./mvnw verify` with all passed tests.
+
 **Tokens:** 36 / 11632 / 134901 / 925191 / 1071760
 
 ### 2026-12-01 to 2026-12-02 — Leila Erhili — Claude (claude.ai app) / Claude Opus 5.5
@@ -688,6 +697,7 @@ deleting it).
 `./mvnw clean verify -DskipITs` locally: 159/159 unit and API tests pass,
 0 Checkstyle/PMD/SpotBugs findings. The integration tests need Docker, so
 they run in CI on the PR.
+
 **Tokens (estimate):** ~40,000 / ~10,000 / 0 / 0 / **~50,000**
 (the claude.ai app doesn't report tokens; estimated as characters ÷ 4)
 
@@ -706,6 +716,7 @@ they run in CI on the PR.
 - Whole file, later edited by us: `docs/INTEGRATION_TESTS.md`, `docs/API_TESTS.md`, `docs/UNIT_TESTS.md`
 - Part (new tests): `ApiExceptionHandlerTest`, `ClientServiceTest`, `ResourceServiceTest`, `JobServiceTest`, `JobQueueServiceTest`, `JobDispatcherTest`
 **How we used/checked the output:** Worked in small steps and reviewed the changes. Chose which suggested API tests to add and wrote those ourselves, along with the `ApiKeyAuthInterceptor` and `ApiKeyHasher` tests and most of the `ApiExceptionHandler` tests. Edited the generated docs. The API tests and unit tests passed after the gaps were addressed. All 229 tests passed.
+
 **Tokens:** 162 / 67,434 / 743,434 / 10,806,471 / 11,617,501
 
 ### 2026-12-07 — Pranati Modumudi — Claude Code / Claude Opus 5.5
@@ -728,4 +739,5 @@ they run in CI on the PR.
 - `README.md` (part): Deviations from the Proposal (deployment, the items above), test reuse bullet, merge conflict
 - `docs/INTEGRATION_TESTS.md` (part): link to `TEST_REUSE.md`
 **How we used/checked the output:** Checked that every test named in `TEST_REUSE.md` exists, and read the tests behind the pairings that weren't obvious from their names.
+
 **Tokens:** 82 / 30,515 / 97,345 / 3,058,756 / **3,186,698** (from `./scripts/ai-token-usage.sh aa53fed2-3d95-4232-8f41-856c8a24b81c`; the session continued slightly after this count)
